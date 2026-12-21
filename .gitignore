@@ -1,0 +1,9 @@
+# Not uploaded to GitHub
+.claude/
+.wrangler/
+node_modules/
+backups/
+*.zip
+*.bak*
+# Student certificates (children's names) stay on this computer
+KG3A-*

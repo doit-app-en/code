@@ -1,0 +1,9 @@
+// Upload settings for the student site. The name keeps the same public link.
+{
+  "name": "floral-breeze-28ca",
+  "account_id": "6500fd42897754edfbdaed8a72c3192e",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": true,
+  "routes": [{ "pattern": "mdoitenglish.com", "custom_domain": true }],
+  "assets": { "directory": "../do-it-english-site" }
+}
