@@ -16583,6 +16583,7 @@ function renderSkill(lid, sk, n) {
   app.innerHTML = `<div class="crumbs"><a href="#/">Home</a> › <a href="${lvHref(lid)}">${L.name}</a> › ${S0.name}</div>
   <div class="banner photo slim" style="--ac:${S0.color};--img:url(photos/${lid === 'px' || lid === 'step' || lid === 'hdw1' || lid === 'hdw2' || lid === 'health' || lid === 'ev1' || lid === 'ev2' ? 'lessons' : 'level-' + lid}.jpg)"><div class="bi">${S0.icon}</div><div><h1>${S0.name}</h1><p>${L.name} · ${S0.how}</p></div></div>
   <div class="skbar">${skillsFor(lid).map(s => `<a class="btn sm ${s.id === sk ? '' : 'ghost'}" href="#/skill/${lid}/${s.id}" style="${s.id === sk ? `background:${s.color}` : ''}">${s.icon} ${s.name}</a>`).join('')}</div>
+  ${sk === 'reading' ? `<div class="rsearch" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0"><button class="btn sm ghost" id="rsBtn" aria-label="Search the reading texts" title="Search the reading texts">🔍 Search</button><input class="in" id="rsIn" type="search" placeholder="Search by title or by a word in the text…" aria-label="Search the reading texts" autocomplete="off" style="display:none;flex:1;min-width:200px;max-width:380px"><span class="lbl" id="rsCount"></span></div>` : ''}
   ${isLvSec(lid, sk) ? stepChooser(lid) : ''}
   ${ls.length && quick.length ? '<div class="sec-h"><h2>⚡ Quick practice</h2></div>' : ''}
   ${quick.length || !ls.length ? `<div class="sksets">${quick.map(([s, i], k) => { if (isLvSec(lid, sk) && !stepHas(s, lid)) return ''; const v = isLvSec(lid, sk) ? stepView(s, lid) : s; return v.items.length || T ? skCardHTML(lid, sk, S0, v, i, T, k + 1) : ''; }).join('') || '<div class="lempty">Coming soon! 📚</div>'}</div>` : ''}
@@ -16594,6 +16595,15 @@ function renderSkill(lid, sk, n) {
   ${T ? skAddToolHTML(sk) : '<div class="note">🧑‍🏫 Teachers: switch to <b>Teacher</b> mode (top right) to add or edit activities.</div>'}`;
   app.querySelectorAll('[data-go]').forEach(el => el.onclick = e => { if (!e.target.closest('button')) go(el.dataset.go); });
   if (isLvSec(lid, sk)) bindStepChooser(() => renderSkill(lid, sk), lid);
+  if (sk === 'reading' && $('#rsBtn')) {   // search icon at the top of Reading: filters the cards by title, text or word
+    const rb = $('#rsBtn'), ri = $('#rsIn'), rc = $('#rsCount');
+    const hay = i => { const s = sets[i] || {}; return [s.title, typeof s.text === 'string' ? s.text : '', (s.items || []).map(x => x.v || '').join(' ')].join(' ').toLowerCase(); };
+    const filter = () => { const ws = ri.value.trim().toLowerCase().split(/\s+/).filter(Boolean); let shown = 0, total = 0;
+      app.querySelectorAll('.sksets .skset').forEach(c => { const i = parseInt(String(c.dataset.go).split('/').pop()) - 1, ok = !ws.length || ws.every(w => hay(i).includes(w)); total++; c.style.display = ok ? '' : 'none'; if (ok) shown++; });
+      rc.textContent = ws.length ? (shown ? `${shown} of ${total}` : 'Nothing found. Try another word.') : ''; };
+    rb.onclick = () => { const open = ri.style.display === 'none'; ri.style.display = open ? '' : 'none'; if (open) ri.focus(); else { ri.value = ''; filter(); } };
+    ri.oninput = filter; ri.onkeydown = e => { if (e.key === 'Escape') rb.click(); };
+  }
   if (T) bindSkTeacher(lid, sk, sets, () => renderSkill(lid, sk));
   if (T && $('#mqBox')) bindMcqUpload(lid, sk, sets);
 }
