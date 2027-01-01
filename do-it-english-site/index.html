@@ -304,6 +304,8 @@ audio{width:100%;margin-bottom:16px}
 .lstage.photo{aspect-ratio:16/9;background-size:cover;background-position:center;background-repeat:no-repeat}
 .lstage.photo .lperson .pe1{display:inline-block;width:5cqw;height:5cqw;font-size:0;border-radius:50%;border:.6cqw solid #fff;background:rgba(255,255,255,.3);box-shadow:0 0 0 .3cqw rgba(29,43,83,.55),0 2px 8px rgba(0,0,0,.25)}
 .lstage.photo .lperson .pe2{display:none}
+.lobj img{display:block;width:1em;height:1em;object-fit:cover;border-radius:14%;border:.06em solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35);pointer-events:none;user-select:none}
+.ltray .lobj img{width:1.35em;height:1.35em}
 .lstage.photo .lperson{background:none;box-shadow:none;padding:4px}
 .lstage.photo .lperson .pt{background:rgba(255,255,255,.93);border-radius:8px;padding:.3cqw 1cqw;margin-top:.8cqw;box-shadow:0 1px 4px rgba(0,0,0,.3)}
 .bg-desert{background:linear-gradient(#ffe7b3 0 44%,#efc477 44%)}
@@ -2882,38 +2884,38 @@ const LTYPES = {
   number: {icon:'🔢', name:'Listen and number',  how:'Listen and match the picture with what you hear. Tap a number, then tap the picture.'},
 };
 const LEX = [
-  {type:'move', title:'In the living room', icon:'🛋️', bg:'room',
+  {type:'move', title:'In the living room', icon:'🛋️', bg:'room', photo:'photos/move/room_living.jpg',
    items:[{k:'window',x:50,y:22,w:13},{e:'🖼️',x:16,y:20,s:8},{e:'🛋️',x:20,y:62,s:22},{k:'table',x:55,y:70,w:24},{e:'📦',x:86,y:76,s:12},{e:'🌻',x:93,y:42,s:7}],
-   zones:[{id:'on-sofa',x:20,y:50},{id:'next-sofa',x:37,y:78},{id:'on-table',x:55,y:51},{id:'under-table',x:55,y:74},{id:'in-box',x:86,y:70},{id:'next-box',x:74,y:82}],
-   objects:[{id:'cat',e:'🐱'},{id:'ball',e:'⚽'},{id:'book',e:'📕'},{id:'teddy',e:'🧸'},{id:'shoe',e:'👟'}],
+   zones:[{id:'on-sofa',x:18,y:50},{id:'next-sofa',x:26,y:86},{id:'on-table',x:46,y:52},{id:'under-table',x:46,y:80},{id:'in-box',x:89,y:62},{id:'next-box',x:73,y:82}],
+   objects:[{id:'cat',e:'🐱',p:'photos/words/cat.jpg'},{id:'ball',e:'⚽',p:'photos/move/o_ball.jpg'},{id:'book',e:'📕',p:'photos/move/o_book.jpg'},{id:'teddy',e:'🧸',p:'photos/move/o_teddy.jpg'},{id:'shoe',e:'👟',p:'photos/move/o_shoes.jpg'}],
    steps:[{say:"Look at the cat. It's on the sofa.",o:'cat',z:'on-sofa'},{say:'Can you see the ball? Put the ball under the table.',o:'ball',z:'under-table'},
      {say:'Now the book. Put the book on the table, please.',o:'book',z:'on-table'},{say:'Where is the teddy? Put the teddy in the box.',o:'teddy',z:'in-box'},
      {say:"And the shoe? Put it next to the sofa.",o:'shoe',z:'next-sofa'}]},
-  {type:'move', title:'My bedroom', icon:'🛏️', bg:'bedroom',
+  {type:'move', title:'My bedroom', icon:'🛏️', bg:'bedroom', photo:'photos/move/room_bed.jpg',
    items:[{e:'🛏️',x:24,y:62,s:26},{k:'shelf',x:74,y:34,w:24},{e:'🪑',x:57,y:70,s:14},{e:'🎒',x:87,y:76,s:11},{k:'window',x:30,y:20,w:12}],
-   zones:[{id:'on-bed',x:28,y:55},{id:'next-bed',x:44,y:80},{id:'on-chair',x:57,y:56},{id:'under-chair',x:57,y:84},{id:'in-bag',x:87,y:72},{id:'on-shelf',x:74,y:24}],
-   objects:[{id:'teddy',e:'🧸'},{id:'shoes',e:'👟'},{id:'book',e:'📘'},{id:'pencil',e:'✏️'},{id:'clock',e:'⏰'}],
+   zones:[{id:'on-bed',x:20,y:46},{id:'next-bed',x:38,y:88},{id:'on-chair',x:52,y:56},{id:'under-chair',x:52,y:84},{id:'in-bag',x:86,y:66},{id:'on-shelf',x:84,y:9}],
+   objects:[{id:'teddy',e:'🧸',p:'photos/move/o_teddy.jpg'},{id:'shoes',e:'👟',p:'photos/move/o_shoes.jpg'},{id:'book',e:'📘',p:'photos/move/o_book.jpg'},{id:'pencil',e:'✏️',p:'photos/move/o_pencil.jpg'},{id:'clock',e:'⏰',p:'photos/move/o_clock.jpg'}],
    steps:[{say:"This is my bedroom. My teddy is on the bed.",o:'teddy',z:'on-bed'},{say:'Put my shoes under the chair, please.',o:'shoes',z:'under-chair'},
      {say:'Can you put the book on the shelf?',o:'book',z:'on-shelf'},{say:'My pencil goes in my bag.',o:'pencil',z:'in-bag'},
      {say:'And put the clock next to the bed.',o:'clock',z:'next-bed'}]},
-  {type:'move', title:'In the kitchen', icon:'🍳', bg:'kitchen',
+  {type:'move', title:'In the kitchen', icon:'🍳', bg:'kitchen', photo:'photos/move/room_kitchen.jpg',
    items:[{k:'table',x:40,y:70,w:30},{e:'🥣',x:34,y:53,s:9},{e:'🧺',x:84,y:78,s:12},{k:'window',x:78,y:24,w:13},{e:'🕰️',x:14,y:22,s:8}],
-   zones:[{id:'in-bowl',x:34,y:48},{id:'on-table',x:48,y:51},{id:'under-table',x:40,y:76},{id:'in-basket',x:84,y:72},{id:'next-basket',x:68,y:82},{id:'next-table',x:12,y:78}],
-   objects:[{id:'apple',e:'🍎'},{id:'dog',e:'🐶'},{id:'cup',e:'☕'},{id:'bread',e:'🍞'},{id:'milk',e:'🥛'}],
-   steps:[{say:"Look! The apple is in the bowl.",o:'apple',z:'in-bowl'},{say:'Oh no! The dog is under the table. Put the dog under the table.',o:'dog',z:'under-table'},
+   zones:[{id:'in-bowl',x:46,y:43},{id:'on-table',x:63,y:44},{id:'under-table',x:50,y:82},{id:'in-basket',x:91,y:68},{id:'next-basket',x:80,y:88},{id:'next-table',x:12,y:84}],
+   objects:[{id:'apple',e:'🍎',p:'photos/move/o_apple.jpg'},{id:'ball',e:'⚽',p:'photos/move/o_ball.jpg'},{id:'cup',e:'☕',p:'photos/move/o_cup.jpg'},{id:'bread',e:'🍞',p:'photos/move/o_bread.jpg'},{id:'milk',e:'🥛',p:'photos/move/o_milk.jpg'}],
+   steps:[{say:"Look! The apple is in the bowl.",o:'apple',z:'in-bowl'},{say:'Oh no! The ball is under the table. Put the ball under the table.',o:'ball',z:'under-table'},
      {say:"Put Mum's cup on the table.",o:'cup',z:'on-table'},{say:'The bread goes in the basket.',o:'bread',z:'in-basket'},
      {say:'And the milk? Put the milk next to the basket.',o:'milk',z:'next-basket'}]},
-  {type:'move', title:'In the park', icon:'🌳', bg:'park',
+  {type:'move', title:'In the park', icon:'🌳', bg:'park', photo:'photos/move/room_park.jpg',
    items:[{e:'🌳',x:22,y:48,s:34},{k:'bench',x:60,y:74,w:24},{k:'pond',x:87,y:82,w:22},{e:'☀️',x:88,y:16,s:9}],
-   zones:[{id:'in-tree',x:22,y:32},{id:'under-tree',x:30,y:84},{id:'on-bench',x:60,y:60},{id:'under-bench',x:60,y:84},{id:'in-pond',x:87,y:80},{id:'next-bench',x:44,y:70}],
-   objects:[{id:'bird',e:'🐦'},{id:'dog',e:'🐕'},{id:'ball',e:'⚽'},{id:'duck',e:'🦆'},{id:'icecream',e:'🍦'}],
-   steps:[{say:'There is a bird in the tree.',o:'bird',z:'in-tree'},{say:'The dog is sleeping under the tree.',o:'dog',z:'under-tree'},
-     {say:'Put the ball under the bench.',o:'ball',z:'under-bench'},{say:'Can you see the duck? It is in the water.',o:'duck',z:'in-pond'},
+   zones:[{id:'in-tree',x:16,y:20},{id:'under-tree',x:20,y:76},{id:'on-bench',x:44,y:49},{id:'under-bench',x:44,y:72},{id:'in-pond',x:80,y:88},{id:'next-bench',x:63,y:62}],
+   objects:[{id:'bird',e:'🐦',p:'photos/words/bird.jpg'},{id:'kite',e:'🪁',p:'photos/move/o_kite.jpg'},{id:'ball',e:'⚽',p:'photos/move/o_ball.jpg'},{id:'boat',e:'⛵',p:'photos/move/o_boat.jpg'},{id:'icecream',e:'🍦',p:'photos/move/o_icecream.jpg'}],
+   steps:[{say:'There is a bird in the tree.',o:'bird',z:'in-tree'},{say:'The kite is under the tree.',o:'kite',z:'under-tree'},
+     {say:'Put the ball under the bench.',o:'ball',z:'under-bench'},{say:'Can you see the boat? It is on the water.',o:'boat',z:'in-pond'},
      {say:"And my ice cream is on the bench.",o:'icecream',z:'on-bench'}]},
-  {type:'move', title:'In the classroom', icon:'🏫', bg:'class',
+  {type:'move', title:'In the classroom', icon:'🏫', bg:'class', photo:'photos/move/room_class.jpg',
    items:[{k:'board',x:56,y:24,w:40},{k:'table',x:32,y:72,w:28},{e:'🪑',x:70,y:72,s:14},{e:'🗑️',x:91,y:80,s:9}],
-   zones:[{id:'on-desk',x:32,y:53},{id:'under-desk',x:32,y:77},{id:'on-chair',x:70,y:58},{id:'under-chair',x:70,y:86},{id:'in-bin',x:91,y:76},{id:'next-bin',x:82,y:62}],
-   objects:[{id:'book',e:'📗'},{id:'bag',e:'🎒'},{id:'pencil',e:'✏️'},{id:'paper',e:'📄'},{id:'ruler',e:'📏'}],
+   zones:[{id:'on-desk',x:29,y:49},{id:'under-desk',x:29,y:80},{id:'on-chair',x:70,y:56},{id:'under-chair',x:70,y:86},{id:'in-bin',x:91,y:62},{id:'next-bin',x:83,y:82}],
+   objects:[{id:'book',e:'📗',p:'photos/move/o_book.jpg'},{id:'bag',e:'🎒',p:'photos/move/o_bag.jpg'},{id:'pencil',e:'✏️',p:'photos/move/o_pencil.jpg'},{id:'paper',e:'📄',p:'photos/move/o_paper.jpg'},{id:'ruler',e:'📏',p:'photos/move/o_ruler.jpg'}],
    steps:[{say:"Your book is on the desk.",o:'book',z:'on-desk'},{say:'Put your bag under the chair.',o:'bag',z:'under-chair'},
      {say:'Put the pencil on the chair.',o:'pencil',z:'on-chair'},{say:'This paper is old. Put it in the bin.',o:'paper',z:'in-bin'},
      {say:'And the ruler goes under the desk.',o:'ruler',z:'under-desk'}]},
@@ -4991,13 +4993,14 @@ function lsActInner(ex, s, g) {
   const stepOf = (key, val) => ex.steps.findIndex(st => st[key] === val);
   if (ex.type === 'move') {
     const tray = ex.objects.filter(o => !s.placed[o.id]);
-    return `<div class="lstage bg-${ex.bg} ${s.sel ? 'picking' : ''}" id="lStage">
-        ${ex.items.map(pieceHTML).join('')}
+    const oh = o => o.p ? `<img src="${esc(o.p)}" alt="${esc(o.id)}" draggable="false">` : o.e;
+    return `<div class="lstage bg-${ex.bg}${ex.photo ? ' photo' : ''} ${s.sel ? 'picking' : ''}" id="lStage"${ex.photo ? ` style="background-image:url('${esc(ex.photo)}')"` : ''}>
+        ${ex.photo ? '' : ex.items.map(pieceHTML).join('')}
         ${ex.zones.map(z => `<div class="lzone" data-z="${z.id}" style="left:${z.x}%;top:${z.y}%"></div>`).join('')}
         ${ex.objects.filter(o => s.placed[o.id]).map(o => { const z = ex.zones.find(z => z.id === s.placed[o.id]), i = stepOf('o', o.id), ex0 = i === 0;
-          return `<div class="lobj onstage ${ex0 ? 'ex' : ''} ${s.sel === o.id ? 'sel' : ''}" data-o="${o.id}" style="left:${z.x}%;top:${z.y}%">${o.e}${i > 0 ? mark(i) : ''}</div>`; }).join('')}
+          return `<div class="lobj onstage ${ex0 ? 'ex' : ''} ${s.sel === o.id ? 'sel' : ''}" data-o="${o.id}" style="left:${z.x}%;top:${z.y}%">${oh(o)}${i > 0 ? mark(i) : ''}</div>`; }).join('')}
       </div>
-      <div class="ltray" id="lTray">${tray.length ? tray.map(o => `<div class="lobj ${s.sel === o.id ? 'sel' : ''}" data-o="${o.id}">${o.e}</div>`).join('') : '<span class="lbl">All the things are in the picture.</span>'}</div>`;
+      <div class="ltray" id="lTray">${tray.length ? tray.map(o => `<div class="lobj ${s.sel === o.id ? 'sel' : ''}" data-o="${o.id}">${oh(o)}</div>`).join('') : '<span class="lbl">All the things are in the picture.</span>'}</div>`;
   }
   if (ex.type === 'lines') {
     return `<div class="lwrap" id="lWrap">
@@ -5222,12 +5225,12 @@ function maslowSort(list, full) {
 function setNeeds(list) { list.forEach(e => { if (!e.need && MASLOW_RANK[e.title]) e.need = MASLOW_RANK[e.title].need; }); return list; }
 function defaultListen() { return maslowSort(setNeeds(JSON.parse(JSON.stringify(LEX)).sort((a, b) => (a.v || 1) - (b.v || 1)).map(ex => ({id: uid(), group: LS_GROUP, ...ex}))), true); }
 const LISTEN_V = 63;   // bump when new default exercises are added, so existing courses get them too
-const PHOTO_V = 8;   // (v8: nine picture-card exercises become photo grids; v7: nine more people-scene photos; v6: seaside + market photos remade without dogs)   // bump when more listening pictures are changed to photos
+const PHOTO_V = 9;   // (v9: five drag-and-drop room exercises become photo rooms with photo objects; v8: nine picture-card exercises become photo grids; v7: nine more people-scene photos; v6: seaside + market photos remade without dogs)   // bump when more listening pictures are changed to photos
 const PHOTO_REDO = ['People at the seaside', 'People at the Saturday market'];   // photos remade (no dogs): replace the old photo too
 function upgradeListen() { const v = state.listen.v || 1; let ch = false;
   if (v < LISTEN_V) { state.listen.exercises.push(...defaultListen().filter(e => (e.v || 1) > v)); state.listen.v = LISTEN_V; ch = true; }
   if ((state.listen.pv || 0) < PHOTO_V) {   // exercises that already exist get their photo (same id, so scores stay)
-    LEX.filter(p => p.photo).forEach(p => { const ex = state.listen.exercises.find(e => e.title === p.title && e.type === p.type && (!e.photo || (PHOTO_REDO.includes(p.title) && e.photo !== p.photo))); if (ex) Object.assign(ex, JSON.parse(JSON.stringify({photo: p.photo, items: p.items || [], people: p.people, steps: p.steps, names: p.names}))); });
+    LEX.filter(p => p.photo).forEach(p => { const ex = state.listen.exercises.find(e => e.title === p.title && e.type === p.type && (!e.photo || (PHOTO_REDO.includes(p.title) && e.photo !== p.photo))); if (ex) Object.assign(ex, JSON.parse(JSON.stringify({photo: p.photo, items: p.items || [], people: p.people, steps: p.steps, names: p.names, ...(p.type === 'move' ? {zones: p.zones, objects: p.objects} : {})}))); });
     state.listen.pv = PHOTO_V; ch = true; }
   return ch; }
 const ZTHING = {pond: 'water', tv: 'TV'};
