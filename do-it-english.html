@@ -300,6 +300,7 @@ audio{width:100%;margin-bottom:16px}
 .bg-bathroom{background-color:#dff3ff;background-image:linear-gradient(transparent 0 66%,#f4f6fb 66%),repeating-linear-gradient(0deg,#c7e7fa 0 2px,transparent 2px 9%),repeating-linear-gradient(90deg,#c7e7fa 0 2px,transparent 2px 7%)}
 .bg-street{background:linear-gradient(#bde7ff 0 58%,#8ccf6b 58% 66%,#a3a8b0 66% 100%);background-image:linear-gradient(90deg,transparent 0 46%,#fff 46% 54%,transparent 54%),linear-gradient(#bde7ff 0 58%,#8ccf6b 58% 66%,#a3a8b0 66% 100%);background-size:12% 3%,auto;background-position:0 92%,0 0;background-repeat:repeat-x,no-repeat}
 .bg-snow{background:linear-gradient(#cfe6ff 0 46%,#f4f9ff 46%)}
+.lscene{aspect-ratio:16/9;max-height:300px;width:100%;border-radius:18px;background-size:cover;background-position:center;background-repeat:no-repeat;margin:0 0 14px;box-shadow:0 2px 10px rgba(29,43,83,.18)}
 .lstage.photo{aspect-ratio:16/9;background-size:cover;background-position:center;background-repeat:no-repeat}
 .lstage.photo .lperson .pe1{display:inline-block;width:5cqw;height:5cqw;font-size:0;border-radius:50%;border:.6cqw solid #fff;background:rgba(255,255,255,.3);box-shadow:0 0 0 .3cqw rgba(29,43,83,.55),0 2px 8px rgba(0,0,0,.25)}
 .lstage.photo .lperson .pe2{display:none}
@@ -4848,7 +4849,26 @@ function renderListenEx(n) {
   bindListen(ex, s);
   if (mode === 'teacher') bindLsEditor(ex, n);
 }
-function lsActHTML(ex, s, g) {
+const LSCENE = {   // one real photo at the top of a tick / write exercise (matched by title, so stored courses get it too)
+  'Study tips 1: new words': 'photos/listen/a1study1.jpg',
+  'Study tips 2: multiple choice': 'photos/listen/a1study2.jpg',
+  'Study tips 3: Mia or Sam?': 'photos/listen/a1study3.jpg',
+  'Conversations 1: home and out': 'photos/listen/a1conv1.jpg',
+  'Conversations 2: shopping and helping': 'photos/listen/a1conv2.jpg',
+  'Conversations 3: days and holidays': 'photos/listen/a1conv3.jpg',
+  'Conversations 16: food and presents': 'photos/listen/a1conv16.jpg',
+  'Conversations 17: people and places': 'photos/listen/a1conv17.jpg',
+  'Conversations 18: sport, work and travel': 'photos/listen/a1conv18.jpg',
+  'Conversations 19: yesterday and today': 'photos/listen/a1conv19.jpg',
+  'Conversations 20: food, farms and pets': 'photos/listen/a1conv20.jpg',
+  'Conversations 21: books, sport and plans': 'photos/listen/a1conv21.jpg',
+  'Conversations 22: family and outings': 'photos/listen/a1conv22.jpg',
+  'Conversations 23: feeling ill and photos': 'photos/listen/a1conv23.jpg',
+  'Conversations 24: pets, games and days': 'photos/listen/a1conv24.jpg'
+};
+function lsSceneHTML(ex) { const p = LSCENE[ex.title]; return p ? `<div class="lscene" role="img" aria-label="${esc(ex.title)}" style="background-image:url('${esc(p)}')"></div>` : ''; }
+function lsActHTML(ex, s, g) { return (ex.type === 'tick' || ex.type === 'write' ? lsSceneHTML(ex) : '') + lsActInner(ex, s, g); }
+function lsActInner(ex, s, g) {
   const mark = (i, extra = '') => g ? `<span class="lmark ${g.res[i - 1] ? 'ok' : 'no'}" ${extra}>${g.res[i - 1] ? '✓' : '✗'}</span>` : '';
   const stepOf = (key, val) => ex.steps.findIndex(st => st[key] === val);
   if (ex.type === 'move') {
