@@ -4894,7 +4894,22 @@ const LSCENE = {   // one real photo at the top of a tick / write exercise (matc
   "Daily conversations 11: Jack's computer": 'photos/listen/daily11.jpg',
   'Daily conversations 12: a day at Hill Park': 'photos/listen/daily12.jpg',
   "Lucy's birthday": 'photos/listen/lucybday.jpg',
-  "Ben's new house": 'photos/listen/bennewhouse.jpg'
+  "Ben's new house": 'photos/listen/bennewhouse.jpg',
+  'A2 Test 1 · Part 1: five short conversations': 'photos/listen/a2t1p1.jpg',
+  "A2 Test 1 · Part 3: Lucy's weekend visit": 'photos/listen/a2t1p3.jpg',
+  'A2 Test 1 · Part 4: a phone message': 'photos/listen/a2t1p4.jpg',
+  'A2 Test 1 · Part 5: Sunshine Travel': 'photos/listen/a2t1p5.jpg',
+  'A2 Test 2 · Part 1: six short conversations': 'photos/listen/a2t2p1.jpg',
+  'A2 Test 2 · Part 3: a job in a bookshop': 'photos/listen/a2t2p3.jpg',
+  'A2 Test 2 · Part 4: City Dance School': 'photos/listen/a2t2p4.jpg',
+  'A2 Test 2 · Part 5: a visit to Castleton': 'photos/listen/a2t2p5.jpg',
+  'A2 Test 3 · Part 1: six short conversations': 'photos/listen/a2t3p1.jpg',
+  'A2 Test 3 · Part 3: joining the library': 'photos/listen/a2t3p3.jpg',
+  "A2 Test 3 · Part 4: Miller's Garage": 'photos/listen/a2t3p4.jpg',
+  'A2 Test 3 · Part 5: Find Your Friends': 'photos/listen/a2t3p5.jpg',
+  'B1 Test 1 · Part 1: seven short recordings': 'photos/listen/b1t1p1.jpg',
+  'B1 Test 1 · Part 2: an interview with a singer': 'photos/listen/b1t1p2.jpg',
+  'B1 Test 1 · Part 3: a Saturday course': 'photos/listen/b1t1p3.jpg'
 };
 function lsSceneHTML(ex) { const p = LSCENE[ex.title]; return p ? `<div class="lscene" role="img" aria-label="${esc(ex.title)}" style="background-image:url('${esc(p)}')"></div>` : ''; }
 function lsActHTML(ex, s, g) { return (ex.type === 'tick' || ex.type === 'write' ? lsSceneHTML(ex) : '') + lsActInner(ex, s, g); }
