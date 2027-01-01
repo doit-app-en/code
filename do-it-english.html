@@ -549,6 +549,9 @@ footer{text-align:center;color:var(--muted);padding:20px;font-weight:600}
 .dspot:hover{background:rgba(255,255,255,.9);border-color:var(--navy)}
 .dspot.filled{border-style:solid;border-color:#3a86ff;background:rgba(255,255,255,.88)}
 .dspot .dse{font-size:6cqw;line-height:1}
+.dspot .dse.ph{display:block;width:100%;height:100%;border-radius:50%;overflow:hidden}
+.dspot .dse.ph img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.lstage.photo .dspot.filled{border-color:#fff;border-width:.4cqw;box-shadow:0 0 0 .25cqw rgba(29,43,83,.55),0 2px 8px rgba(0,0,0,.35);background:#fff}
 .dspot .lmark{top:-8px;right:-8px}
 /* speaking */
 .chip.formal{background:#4361ee}.chip.informal{background:#fb8500}.chip.any{background:#8a93ab}
@@ -3350,38 +3353,38 @@ const LEX = [
      {q:'What did John buy at the shops?', o:['👟','🧤','👕'], a:2, say:"What did you buy at the shops, John? Some trainers? — No, I didn't buy any shoes. I bought a T-shirt. — Gloves? — No, it isn't cold."},
      {q:'Which film did Kim see on Tuesday?', o:['🚀','🦁','🦈'], a:0, say:"Which film did you see, Kim? The one about sharks? — No, I saw the one about space. — The lion film? — That's on Saturday."}]},
   // A1 · Words, colours and describing things: listen, colour some things and draw others (one example).
-  {type:'cdraw', title:'Colour and draw: the garden', icon:'🌳', bg:'park', v:24,
+  {type:'cdraw', title:'Colour and draw: the garden', icon:'🌳', bg:'park', v:24, photo:'photos/move/room_park.jpg',
    items:[{e:'🌳',x:20,y:48,s:30},{k:'bench',x:62,y:74,w:24},{e:'☀️',x:90,y:12,s:7}],
-   things:[{id:'t1',k:'kite',lbl:'in the sky',x:50,y:20,w:9},{id:'t2',k:'ball',lbl:'on the bench',x:62,y:60,w:7},{id:'t3',k:'hat',lbl:'under the tree',x:28,y:86,w:7},{id:'t4',k:'flower',lbl:'next to the bench',x:84,y:82,w:6}],
-   spots:[{id:'in-tree',x:20,y:30},{id:'under-bench',x:62,y:87},{id:'next-tree',x:42,y:70},{id:'in-sky',x:80,y:30}],
-   draws:[{id:'bird',e:'🐦'},{id:'dog',e:'🐶'},{id:'cat',e:'🐱'},{id:'butterfly',e:'🦋'}],
+   things:[{id:'t1',k:'kite',lbl:'in the sky',x:55,y:14,w:9},{id:'t2',k:'ball',lbl:'on the bench',x:44,y:49,w:7},{id:'t3',k:'hat',lbl:'under the tree',x:20,y:78,w:7},{id:'t4',k:'flower',lbl:'next to the bench',x:64,y:62,w:6}],
+   spots:[{id:'in-tree',x:16,y:26},{id:'under-bench',x:44,y:76},{id:'next-tree',x:34,y:62},{id:'in-sky',x:80,y:18}],
+   draws:[{id:'balloon',p:'photos/draw/balloon.jpg'},{id:'basket',p:'photos/draw/basket.jpg'},{id:'cup',p:'photos/draw/cup.jpg'},{id:'book',p:'photos/draw/book.jpg'}],
    steps:[{say:"Look at the kite in the sky. It's red.",s:'t1',c:'red'},
      {say:'Colour the ball on the bench blue.',s:'t2',c:'blue'},
-     {say:'Can you see the big tree? Draw a bird in the tree.',o:'bird',z:'in-tree'},
+     {say:'Can you see the big tree? Draw a balloon in the tree.',o:'balloon',z:'in-tree'},
      {say:'The hat under the tree is yellow.',s:'t3',c:'yellow'},
-     {say:'Now draw a dog under the bench.',o:'dog',z:'under-bench'},
+     {say:'Now draw a basket under the bench.',o:'basket',z:'under-bench'},
      {say:'And colour the flower next to the bench orange.',s:'t4',c:'orange'}]},
-  {type:'cdraw', title:'Colour and draw: the bedroom', icon:'🛏️', bg:'bedroom', v:24,
+  {type:'cdraw', title:'Colour and draw: the bedroom', icon:'🛏️', bg:'bedroom', v:24, photo:'photos/move/room_bed.jpg',
    items:[{e:'🛏️',x:24,y:62,s:26},{k:'shelf',x:74,y:34,w:24},{e:'🪑',x:57,y:70,s:14},{e:'🎒',x:87,y:76,s:11},{k:'window',x:30,y:20,w:12}],
-   things:[{id:'t1',k:'hat',lbl:'on the shelf',x:70,y:24,w:9},{id:'t2',k:'sock',lbl:'on the bed',x:30,y:58,w:7},{id:'t3',k:'ball',lbl:'on the chair',x:57,y:57,w:6},{id:'t4',k:'shoe',lbl:'next to the bed',x:43,y:84,w:8}],
-   spots:[{id:'on-bed',x:15,y:52},{id:'under-chair',x:57,y:88},{id:'in-bag',x:87,y:66},{id:'next-shelf',x:93,y:42}],
-   draws:[{id:'teddy',e:'🧸'},{id:'book',e:'📕'},{id:'clock',e:'⏰'},{id:'lamp',e:'💡'}],
+   things:[{id:'t1',k:'hat',lbl:'on the shelf',x:84,y:7,w:9},{id:'t2',k:'sock',lbl:'on the bed',x:12,y:44,w:7},{id:'t3',k:'ball',lbl:'on the chair',x:52,y:54,w:6},{id:'t4',k:'shoe',lbl:'next to the bed',x:36,y:86,w:8}],
+   spots:[{id:'on-bed',x:28,y:50},{id:'under-chair',x:52,y:84},{id:'in-bag',x:86,y:62},{id:'next-shelf',x:84,y:26}],
+   draws:[{id:'teddy',p:'photos/draw/teddy.jpg'},{id:'book',p:'photos/draw/book.jpg'},{id:'clock',p:'photos/draw/clock.jpg'},{id:'cup',p:'photos/draw/cup.jpg'}],
    steps:[{say:"Look at the hat on the shelf. It's brown.",s:'t1',c:'brown'},
      {say:'Colour the sock on the bed purple.',s:'t2',c:'purple'},
      {say:'Draw a teddy bear on the bed, please.',o:'teddy',z:'on-bed'},
      {say:'The ball on the chair is green.',s:'t3',c:'green'},
      {say:'Now draw a book under the chair.',o:'book',z:'under-chair'},
      {say:'And colour the shoe next to the bed pink.',s:'t4',c:'pink'}]},
-  {type:'cdraw', title:'Colour and draw: the kitchen', icon:'🍳', bg:'kitchen', v:24,
+  {type:'cdraw', title:'Colour and draw: the kitchen', icon:'🍳', bg:'kitchen', v:24, photo:'photos/move/room_kitchen.jpg',
    items:[{k:'table',x:40,y:70,w:30},{e:'🥣',x:30,y:53,s:9},{e:'🧺',x:84,y:78,s:12},{k:'window',x:78,y:24,w:13},{e:'🕰️',x:14,y:22,s:8}],
-   things:[{id:'t1',k:'apple',lbl:'in the bowl',x:30,y:45,w:6},{id:'t2',k:'star',lbl:'next to the window',x:64,y:24,w:6},{id:'t3',k:'hat',lbl:'under the table',x:40,y:77,w:7},{id:'t4',k:'bag',lbl:'in the basket',x:84,y:69,w:6}],
-   spots:[{id:'on-table',x:52,y:52},{id:'next-clock',x:28,y:22},{id:'under-window',x:78,y:46},{id:'next-basket',x:66,y:87}],
-   draws:[{id:'cup',e:'☕'},{id:'cat',e:'🐱'},{id:'flower',e:'🌸'},{id:'bread',e:'🍞'}],
+   things:[{id:'t1',k:'apple',lbl:'in the bowl',x:46,y:42,w:6},{id:'t2',k:'star',lbl:'next to the window',x:78,y:22,w:6},{id:'t3',k:'hat',lbl:'under the table',x:50,y:82,w:7},{id:'t4',k:'bag',lbl:'in the basket',x:91,y:66,w:6}],
+   spots:[{id:'on-table',x:62,y:48},{id:'next-clock',x:24,y:24},{id:'under-window',x:78,y:42},{id:'next-basket',x:76,y:84}],
+   draws:[{id:'cup',p:'photos/draw/cup.jpg'},{id:'bread',p:'photos/draw/bread.jpg'},{id:'book',p:'photos/draw/book.jpg'},{id:'clock',p:'photos/draw/clock.jpg'}],
    steps:[{say:'The apple in the bowl is green.',s:'t1',c:'green'},
      {say:'Colour the star next to the window yellow.',s:'t2',c:'yellow'},
      {say:'Draw a cup on the table, please.',o:'cup',z:'on-table'},
      {say:'Find the hat under the table. Colour it blue.',s:'t3',c:'blue'},
-     {say:'Now draw a cat next to the basket.',o:'cat',z:'next-basket'},
+     {say:'Now draw some bread next to the basket.',o:'bread',z:'next-basket'},
      {say:'And the bag in the basket is pink.',s:'t4',c:'pink'}]},
   // A1 listening: "Study tips" — Mia and Sam talk about how to study (original conversation; lesson format: preparation, multiple choice, grouping, gap fill)
   {type:'tick', group:'A1 listening', title:'Study tips 1: new words', icon:'🗂️', v:25, how:'PREPARATION — Listen to the word and the sentence. Tick (✓) the right picture.',
@@ -3639,37 +3642,37 @@ const LEX = [
      {q:'What does Lily do on Monday evening?', o:['💃','🏊','🎹'], a:2, say:[{w:'w',t:'Do you go swimming on Monday evening, Lily?'},{w:'g',t:'No, I go swimming on Friday. On Monday evening I have a piano lesson.'}]},
      {q:'What does Sam want for breakfast?', o:['🥐','🥞','🍞'], a:1, say:[{w:'w',t:'Do you want some toast, Sam?'},{w:'b',t:'We had toast yesterday, Mum. Can I have pancakes, please?'}]}]},
   // A1 listening: listen and colour and draw (two of the same thing in each picture; original scenes)
-  {type:'cdraw', group:'A1 listening', title:'Colour and draw: on the farm', icon:'🐑', bg:'park', v:36, how:'Listen and colour and draw. Choose a colour, then tap the thing. To draw, tap a picture below, then tap the place.',
-   items:[{e:'🏔️',x:22,y:20,s:24},{e:'☁️',x:52,y:10,s:9},{e:'🌳',x:46,y:42,s:24},{e:'👧',x:20,y:62,s:15},{e:'🐑',x:68,y:60,s:12},{e:'👨‍🌾',x:84,y:56,s:15},{k:'pond',x:52,y:86,w:28}],
-   things:[{id:'t1',k:'balloon',lbl:"in the girl's hand",x:30,y:42,w:8},{id:'t2',k:'hat',lbl:"the farmer's hat",x:84,y:43,w:9},{id:'t3',k:'fish',lbl:'the big fish in the pond',x:46,y:86,w:9},{id:'t4',k:'fish',lbl:'the small fish in the pond',x:60,y:88,w:5}],
-   spots:[{id:'in-sky',x:84,y:12},{id:'next-girl',x:8,y:70},{id:'in-tree',x:46,y:30},{id:'under-tree',x:34,y:72}],
-   draws:[{id:'sun',e:'☀️'},{id:'dog',e:'🐶'},{id:'bird',e:'🐦'},{id:'butterfly',e:'🦋'}],
-   steps:[{say:[{w:'w',t:"Look at the girl. She's holding a balloon. It's pink."}],s:'t1',c:'pink'},
-     {say:[{w:'b',t:'Can I colour the farmer?'},{w:'w',t:"Colour the farmer's hat. Make it brown."}],s:'t2',c:'brown'},
+  {type:'cdraw', group:'A1 listening', title:'Colour and draw: on the farm', icon:'🚜', bg:'park', v:36, photo:'photos/scene/farm.jpg', how:'Listen and colour and draw. Choose a colour, then tap the thing. To draw, tap a picture below, then tap the place.',
+   items:[],
+   things:[{id:'t1',k:'balloon',lbl:'next to the tractor',x:66,y:62,w:8},{id:'t2',k:'hat',lbl:'the hat on the barn',x:85,y:12,w:9},{id:'t3',k:'fish',lbl:'the big fish in the pond',x:42,y:86,w:9},{id:'t4',k:'fish',lbl:'the small fish in the pond',x:62,y:87,w:5}],
+   spots:[{id:'in-sky',x:50,y:12},{id:'next-tree',x:30,y:74},{id:'in-tree',x:18,y:32},{id:'under-tree',x:10,y:84}],
+   draws:[{id:'sun',p:'photos/draw/sun.jpg'},{id:'basket',p:'photos/draw/basket.jpg'},{id:'cup',p:'photos/draw/cup.jpg'},{id:'book',p:'photos/draw/book.jpg'}],
+   steps:[{say:[{w:'w',t:"Look at the tractor. There's a balloon next to it. It's pink."}],s:'t1',c:'pink'},
+     {say:[{w:'b',t:'Can I colour the barn?'},{w:'w',t:'Colour the hat on the barn. Make it brown.'}],s:'t2',c:'brown'},
      {say:[{w:'b',t:'There are two fish in the pond. Which one?'},{w:'w',t:'The big fish. Colour it orange.'}],s:'t3',c:'orange'},
-     {say:[{w:'w',t:'Now draw a sun in the sky.'},{w:'b',t:'Above the mountain?'},{w:'w',t:'No, not there. Draw it above the farmer.'}],o:'sun',z:'in-sky'},
+     {say:[{w:'w',t:'Now draw a sun in the sky.'},{w:'b',t:'Above the barn?'},{w:'w',t:'No, not there. Draw it above the tractor.'}],o:'sun',z:'in-sky'},
      {say:[{w:'w',t:'Look at the small fish.'},{w:'b',t:'Can I colour it green?'},{w:'w',t:'No, colour it purple, please.'}],s:'t4',c:'purple'},
-     {say:[{w:'w',t:"The girl hasn't got a pet. Draw a dog next to her."},{w:'b',t:'OK! A happy dog.'}],o:'dog',z:'next-girl'}]},
-  {type:'cdraw', group:'A1 listening', title:'Colour and draw: dinner time', icon:'🍽️', bg:'kitchen', v:36, how:'Listen and colour and draw. Choose a colour, then tap the thing. To draw, tap a picture below, then tap the place.',
-   items:[{k:'window',x:50,y:20,w:14},{k:'table',x:50,y:70,w:40},{e:'🧒',x:20,y:58,s:16},{e:'👩',x:82,y:56,s:16},{e:'🐈',x:12,y:88,s:10}],
-   things:[{id:'t1',k:'apple',lbl:'on the table',x:40,y:53,w:7},{id:'t2',k:'apple',lbl:'under the table',x:60,y:88,w:8},{id:'t3',k:'bag',lbl:"Mum's bag",x:92,y:78,w:10},{id:'t4',k:'shoe',lbl:'next to the cat',x:26,y:90,w:8}],
-   spots:[{id:'in-window',x:55,y:20},{id:'on-table',x:58,y:54},{id:'next-boy',x:6,y:56}],
-   draws:[{id:'moon',e:'🌙'},{id:'cup',e:'☕'},{id:'bird',e:'🐦'}],
+     {say:[{w:'w',t:"There is no picnic basket. Draw a basket next to the tree."},{w:'b',t:'OK! A big basket.'}],o:'basket',z:'next-tree'}]},
+  {type:'cdraw', group:'A1 listening', title:'Colour and draw: dinner time', icon:'🍽️', bg:'kitchen', v:36, photo:'photos/scene/dining.jpg', how:'Listen and colour and draw. Choose a colour, then tap the thing. To draw, tap a picture below, then tap the place.',
+   items:[],
+   things:[{id:'t1',k:'apple',lbl:'on the table',x:36,y:47,w:7},{id:'t2',k:'apple',lbl:'under the table',x:52,y:82,w:8},{id:'t3',k:'bag',lbl:'on the sideboard',x:12,y:40,w:8},{id:'t4',k:'shoe',lbl:'next to the sideboard',x:24,y:82,w:8}],
+   spots:[{id:'in-window',x:84,y:30},{id:'on-table',x:51,y:53},{id:'next-sideboard',x:7,y:74}],
+   draws:[{id:'moon',p:'photos/draw/moon.jpg'},{id:'cup',p:'photos/draw/cup.jpg'},{id:'bread',p:'photos/draw/bread.jpg'}],
    steps:[{say:[{w:'w',t:'Look at the apple on the table. It is green.'}],s:'t1',c:'green'},
      {say:[{w:'b',t:"There's another apple. Where is it?"},{w:'w',t:"It's under the table. Colour that apple red."}],s:'t2',c:'red'},
-     {say:[{w:'b',t:"It's night. Can I draw a moon in the sky?"},{w:'w',t:"There isn't any sky in this picture! Draw the moon in the window."}],o:'moon',z:'in-window'},
-     {say:[{w:'w',t:"Can you see Mum's bag? Colour it blue."},{w:'b',t:'Blue. OK.'}],s:'t3',c:'blue'},
+     {say:[{w:'b',t:"It's night. Can I draw a moon?"},{w:'w',t:'Yes! Draw the moon in the window.'}],o:'moon',z:'in-window'},
+     {say:[{w:'w',t:'Can you see the bag on the sideboard? Colour it blue.'},{w:'b',t:'Blue. OK.'}],s:'t3',c:'blue'},
      {say:[{w:'b',t:'Is there a cup on the table?'},{w:'w',t:"No, there isn't. Draw a cup on the table, please."}],o:'cup',z:'on-table'},
-     {say:[{w:'w',t:'Now look at the shoe next to the cat.'},{w:'b',t:'Can I colour it black?'},{w:'w',t:'Yes, black is good.'}],s:'t4',c:'black'}]},
-  {type:'cdraw', group:'A1 listening', title:'Colour and draw: the living room', icon:'📺', bg:'room', v:36, how:'Listen and colour and draw. Choose a colour, then tap the thing. To draw, tap a picture below, then tap the place.',
-   items:[{e:'🛋️',x:30,y:62,s:28},{e:'👴',x:20,y:48,s:13},{e:'👵',x:40,y:48,s:13},{e:'📺',x:76,y:44,s:22},{k:'shelf',x:80,y:16,w:24}],
-   things:[{id:'t1',k:'fish',lbl:'on the TV',x:76,y:40,w:7},{id:'t2',k:'fish',lbl:'on the shelf',x:88,y:8,w:6},{id:'t3',k:'sock',lbl:"Grandpa's sock",x:12,y:84,w:9},{id:'t4',k:'ball',lbl:'next to the sofa',x:56,y:84,w:8},{id:'t5',k:'car',lbl:'on the shelf',x:72,y:8,w:7}],
-   spots:[{id:'on-sofa',x:30,y:62},{id:'next-tv',x:95,y:58},{id:'under-shelf',x:62,y:30}],
-   draws:[{id:'cat',e:'🐱'},{id:'book',e:'📕'},{id:'cup',e:'☕'}],
-   steps:[{say:[{w:'m',t:"Look at the TV. There's a fish on the TV. It's yellow."}],s:'t1',c:'yellow'},
-     {say:[{w:'g',t:'There are two fish. Which one now?'},{w:'m',t:'The fish on the shelf, next to the car. Colour it blue.'}],s:'t2',c:'blue'},
-     {say:[{w:'m',t:"Grandpa's feet are cold. Can you see his sock?"},{w:'g',t:'Can I colour it red?'},{w:'m',t:'Yes, red, please.'}],s:'t3',c:'red'},
-     {say:[{w:'m',t:'Now draw a cat on the sofa, between Grandma and Grandpa.'}],o:'cat',z:'on-sofa'},
+     {say:[{w:'w',t:'Now look at the shoe next to the sideboard.'},{w:'b',t:'Can I colour it black?'},{w:'w',t:'Yes, black is good.'}],s:'t4',c:'black'}]},
+  {type:'cdraw', group:'A1 listening', title:'Colour and draw: the living room', icon:'📺', bg:'room', v:36, photo:'photos/scene/living2.jpg', how:'Listen and colour and draw. Choose a colour, then tap the thing. To draw, tap a picture below, then tap the place.',
+   items:[],
+   things:[{id:'t1',k:'star',lbl:'on the TV',x:84,y:36,w:7},{id:'t2',k:'star',lbl:'on the shelf',x:92,y:9,w:6},{id:'t3',k:'sock',lbl:'on the rug',x:50,y:76,w:9},{id:'t4',k:'ball',lbl:'next to the sofa',x:42,y:86,w:8},{id:'t5',k:'car',lbl:'on the shelf',x:76,y:11,w:7}],
+   spots:[{id:'on-sofa',x:28,y:55},{id:'next-tv',x:66,y:40},{id:'under-shelf',x:62,y:22}],
+   draws:[{id:'teddy',p:'photos/draw/teddy.jpg'},{id:'book',p:'photos/draw/book.jpg'},{id:'cup',p:'photos/draw/cup.jpg'}],
+   steps:[{say:[{w:'m',t:"Look at the TV. There's a star on the TV. It's yellow."}],s:'t1',c:'yellow'},
+     {say:[{w:'g',t:'There are two stars. Which one now?'},{w:'m',t:'The star on the shelf, next to the car. Colour it blue.'}],s:'t2',c:'blue'},
+     {say:[{w:'m',t:'Can you see the sock on the rug?'},{w:'g',t:'Can I colour it red?'},{w:'m',t:'Yes, red, please.'}],s:'t3',c:'red'},
+     {say:[{w:'m',t:'Now draw a teddy bear on the sofa.'}],o:'teddy',z:'on-sofa'},
      {say:[{w:'g',t:'What about the ball next to the sofa?'},{w:'m',t:'Colour it green. Oh, sorry, no. Colour it orange.'}],s:'t4',c:'orange'},
      {say:[{w:'m',t:'And draw a book next to the TV.'},{w:'g',t:'On the shelf?'},{w:'m',t:'No, next to the TV.'}],o:'book',z:'next-tv'}]},
   // A1 listening: describing people (draw lines from the names to the people; one name and one person are not used)
@@ -5055,9 +5058,9 @@ function lsActInner(ex, s, g) {
           if (ex.photo) return `<button class="lthing pch ${i === 0 ? 'ex' : ''}" data-s="${th.id}" title="${esc(SHAPE_NAME[th.k] + ' ' + th.lbl)}" style="left:${th.x}%;top:${th.y}%;width:${Math.max(th.w * 1.3, 7)}%"><span class="pchip"><img src="${esc(CHIP[th.k])}" alt="${esc(SHAPE_NAME[th.k])}" draggable="false">${c ? `<i style="--c:${CLR[c]}"></i>` : ''}</span>${i > 0 && c ? mark(i) : ''}</button>`;
           return `<button class="lthing ${i === 0 ? 'ex' : ''}" data-s="${th.id}" title="${esc(SHAPE_NAME[th.k] + ' ' + th.lbl)}" style="left:${th.x}%;top:${th.y}%;width:${th.w}%"><svg viewBox="0 0 100 100">${SHAPES[th.k](c ? CLR[c] : '#fff')}</svg>${i > 0 && c ? mark(i) : ''}</button>`; }).join('')}
         ${(ex.spots || []).map(sp => { const who = Object.keys(s.placed).find(k => s.placed[k] === sp.id), o = who && (ex.draws || []).find(d => d.id === who), i = who ? ex.steps.findIndex(st => st.o === who) : -1;
-          return `<button class="dspot ${o ? 'filled' : ''}" data-z="${sp.id}" style="left:${sp.x}%;top:${sp.y}%" title="${esc(zoneLabel(sp.id))}">${o ? `<span class="dse">${o.e}</span>${i > 0 ? mark(i) : ''}` : ''}</button>`; }).join('')}
+          return `<button class="dspot ${o ? 'filled' : ''}" data-z="${sp.id}" style="left:${sp.x}%;top:${sp.y}%" title="${esc(zoneLabel(sp.id))}">${o ? (o.p ? `<span class="dse ph"><img src="${esc(o.p)}" alt="${esc(o.id)}" draggable="false"></span>` : `<span class="dse">${o.e}</span>`) + (i > 0 ? mark(i) : '') : ''}</button>`; }).join('')}
       </div>
-      ${(ex.draws || []).length ? `<div class="ltray" id="lTray">${ex.draws.filter(d => !s.placed[d.id]).map(d => `<div class="lobj dobj ${s.sel === d.id ? 'sel' : ''}" data-o="${d.id}">${d.e}</div>`).join('') || '<span class="lbl">Everything is drawn in the picture.</span>'}</div>` : ''}`;
+      ${(ex.draws || []).length ? `<div class="ltray" id="lTray">${ex.draws.filter(d => !s.placed[d.id]).map(d => `<div class="lobj dobj ${s.sel === d.id ? 'sel' : ''}" data-o="${d.id}">${d.p ? `<img src="${esc(d.p)}" alt="${esc(d.id)}" draggable="false">` : d.e}</div>`).join('') || '<span class="lbl">Everything is drawn in the picture.</span>'}</div>` : ''}`;
   }
   if (ex.type === 'number') {
     const used = Object.values(s.nums);
@@ -5231,12 +5234,12 @@ function maslowSort(list, full) {
 function setNeeds(list) { list.forEach(e => { if (!e.need && MASLOW_RANK[e.title]) e.need = MASLOW_RANK[e.title].need; }); return list; }
 function defaultListen() { return maslowSort(setNeeds(JSON.parse(JSON.stringify(LEX)).sort((a, b) => (a.v || 1) - (b.v || 1)).map(ex => ({id: uid(), group: LS_GROUP, ...ex}))), true); }
 const LISTEN_V = 63;   // bump when new default exercises are added, so existing courses get them too
-const PHOTO_V = 10;   // (v10: fifteen "Colours in..." exercises become photo scenes with white photo objects that take the colour; v9: five drag-and-drop room exercises become photo rooms with photo objects; v8: nine picture-card exercises become photo grids; v7: nine more people-scene photos; v6: seaside + market photos remade without dogs)   // bump when more listening pictures are changed to photos
+const PHOTO_V = 11;   // (v11: six "Colour and draw" exercises become photo scenes with photo things to draw; v10: fifteen "Colours in..." exercises become photo scenes with white photo objects that take the colour; v9: five drag-and-drop room exercises become photo rooms with photo objects; v8: nine picture-card exercises become photo grids; v7: nine more people-scene photos; v6: seaside + market photos remade without dogs)   // bump when more listening pictures are changed to photos
 const PHOTO_REDO = ['People at the seaside', 'People at the Saturday market'];   // photos remade (no dogs): replace the old photo too
 function upgradeListen() { const v = state.listen.v || 1; let ch = false;
   if (v < LISTEN_V) { state.listen.exercises.push(...defaultListen().filter(e => (e.v || 1) > v)); state.listen.v = LISTEN_V; ch = true; }
   if ((state.listen.pv || 0) < PHOTO_V) {   // exercises that already exist get their photo (same id, so scores stay)
-    LEX.filter(p => p.photo).forEach(p => { const ex = state.listen.exercises.find(e => e.title === p.title && e.type === p.type && (!e.photo || (PHOTO_REDO.includes(p.title) && e.photo !== p.photo))); if (ex) Object.assign(ex, JSON.parse(JSON.stringify({photo: p.photo, items: p.items || [], people: p.people, steps: p.steps, names: p.names, ...(p.type === 'move' ? {zones: p.zones, objects: p.objects} : {}), ...(p.things ? {things: p.things} : {})}))); });
+    LEX.filter(p => p.photo).forEach(p => { const ex = state.listen.exercises.find(e => e.title === p.title && e.type === p.type && (!e.photo || (PHOTO_REDO.includes(p.title) && e.photo !== p.photo))); if (ex) Object.assign(ex, JSON.parse(JSON.stringify({photo: p.photo, items: p.items || [], people: p.people, steps: p.steps, names: p.names, ...(p.type === 'move' ? {zones: p.zones, objects: p.objects} : {}), ...(p.things ? {things: p.things} : {}), ...(p.spots ? {spots: p.spots, draws: p.draws} : {})}))); });
     state.listen.pv = PHOTO_V; ch = true; }
   return ch; }
 const ZTHING = {pond: 'water', tv: 'TV'};
