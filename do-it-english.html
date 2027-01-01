@@ -4969,7 +4969,17 @@ const LSCENE = {   // one real photo at the top of a tick / write exercise (matc
   'Jill and Ben at school': 'photos/listen/f1_jillben.jpg',
   "Kim's comic": 'photos/listen/f1_kimcomic.jpg',
   "Fred's evening": 'photos/listen/f1_fred.jpg',
-  'My sister Kate': 'photos/listen/f1_kate.jpg'
+  'My sister Kate': 'photos/listen/f1_kate.jpg',
+  "Tim's birthday": 'photos/listen/f1_tim.jpg',
+  "Ella's favourite things": 'photos/listen/f1_ella.jpg',
+  'My homework diary': 'photos/listen/f1_homework.jpg',
+  'City Sports Centre': 'photos/listen/f1_sportscentre.jpg',
+  'Hill School Library': 'photos/listen/f1_library.jpg',
+  'Lost and found': 'photos/listen/f1_lostfound.jpg',
+  'Things to do on Saturday': 'photos/listen/f1_saturday.jpg',
+  'The Seaside Café': 'photos/listen/f1_cafe.jpg',
+  'The school trip': 'photos/listen/f1_schooltrip.jpg',
+  'My favourite day out': 'photos/listen/f1_dayout.jpg'
 };
 function lsSceneHTML(ex) { const p = LSCENE[ex.title]; return p ? `<div class="lscene" role="img" aria-label="${esc(ex.title)}" style="background-image:url('${esc(p)}')"></div>` : ''; }
 function lsActHTML(ex, s, g) { return (ex.type === 'tick' || ex.type === 'write' ? lsSceneHTML(ex) : '') + lsActInner(ex, s, g); }
