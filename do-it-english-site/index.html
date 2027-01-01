@@ -4879,7 +4879,22 @@ const LSCENE = {   // one real photo at the top of a tick / write exercise (matc
   'Conversations 15: home and the school bus': 'photos/listen/a2conv15.jpg',
   'Names and spelling 1: Hannah': 'photos/listen/a1names1.jpg',
   'Names and spelling 2: Rosa': 'photos/listen/a1names2.jpg',
-  'Names and spelling 3: Tom': 'photos/listen/a1names3.jpg'
+  'Names and spelling 3: Tom': 'photos/listen/a1names3.jpg',
+  'Study tips 4: gap fill': 'photos/listen/a1study4.jpg',
+  "Daily conversations 1: Tom's new job": 'photos/listen/daily1.jpg',
+  "Daily conversations 2: Jake's shopping trip": 'photos/listen/daily2.jpg',
+  "Daily conversations 3: Nora's weekend walk": 'photos/listen/daily3.jpg',
+  'Daily conversations 4: the basketball game': 'photos/listen/daily4.jpg',
+  "Daily conversations 5: Amy's birthday at the theatre": 'photos/listen/daily5.jpg',
+  "Daily conversations 6: Ollie's afternoon": 'photos/listen/daily6.jpg',
+  'Daily conversations 7: the art lesson': 'photos/listen/daily7.jpg',
+  "Daily conversations 8: Sam's sports day": 'photos/listen/daily8.jpg',
+  "Daily conversations 9: Ben's birthday plan": 'photos/listen/daily9.jpg',
+  'Daily conversations 10: a busy week for Lucas': 'photos/listen/daily10.jpg',
+  "Daily conversations 11: Jack's computer": 'photos/listen/daily11.jpg',
+  'Daily conversations 12: a day at Hill Park': 'photos/listen/daily12.jpg',
+  "Lucy's birthday": 'photos/listen/lucybday.jpg',
+  "Ben's new house": 'photos/listen/bennewhouse.jpg'
 };
 function lsSceneHTML(ex) { const p = LSCENE[ex.title]; return p ? `<div class="lscene" role="img" aria-label="${esc(ex.title)}" style="background-image:url('${esc(p)}')"></div>` : ''; }
 function lsActHTML(ex, s, g) { return (ex.type === 'tick' || ex.type === 'write' ? lsSceneHTML(ex) : '') + lsActInner(ex, s, g); }
