@@ -3713,16 +3713,16 @@ const LEX = [
      {say:"Two people have got cameras. Is Amira the boy? — No! Amira is the woman in the white T-shirt. She's taking photos of the horse.",n:'Amira',to:'p4'},
      {say:"Who's that boy? He's running after the chickens. — I think that's Ali. — Yes, you're right. It's Ali.",n:'Ali',to:'p5'},
      {say:"And Rosie? — She's holding a baby lamb. It's so cute!",n:'Rosie',to:'p6'}]},
-  {type:'lines', group:'A1 listening', title:'People at the seaside', icon:'🏄', bg:'beach', photo:'photos/listen/seaside.jpg', voices:['b','g'], v:38, how:'Listen and draw lines from the names to the people.',
+  {type:'lines', group:'A1 listening', title:'People at the seaside', icon:'🏄', bg:'beach', photo:'photos/listen/seaside2.jpg', voices:['b','g'], v:38, how:'Listen and draw lines from the names to the people.',
    names:['Jamie','Ben','Nina','Josh','Grandma Pat','Lily','Fred'],
    items:[],
-   people:[{id:'p1',e:'🏄',x:92,y:32},{id:'p2',e:'🚣',x:62,y:26},{id:'p3',e:'👧',x:44,y:66},{id:'p4',e:'👦',x:73,y:42},{id:'p5',e:'👵',x:7,y:49},{id:'p6',e:'👧',x:28,y:38},{id:'p7',e:'👦',x:65,y:62}],
+   people:[{id:'p1',e:'🏄',x:92,y:32},{id:'p2',e:'🚣',x:56,y:34},{id:'p3',e:'👧',x:53,y:77},{id:'p4',e:'👦',x:82,y:50},{id:'p5',e:'👵',x:8,y:55},{id:'p6',e:'👧',x:28,y:42},{id:'p7',e:'👦',x:38,y:55}],
    steps:[{say:"Who's that on the surfboard? — That's Jamie. He's really good!",n:'Jamie',to:'p1'},
      {say:"Is Ben surfing too? — No, he's in the little boat. Look, he's rowing near the sailboat.",n:'Ben',to:'p2'},
-     {say:"Which girl is Nina? — Nina is the girl looking at the crab on the sand. She isn't scared of it!",n:'Nina',to:'p3'},
+     {say:"Which girl is Nina? — Nina is the girl looking at a shell on the sand. She loves shells!",n:'Nina',to:'p3'},
      {say:"Is Josh the boy eating the watermelon? — No, that's his cousin. Josh has got an ice cream.",n:'Josh',to:'p4'},
      {say:"Where's Grandma Pat? — She's sitting under the umbrella. She's reading her book.",n:'Grandma Pat',to:'p5'},
-     {say:"And Lily? Is she swimming? — No, she's running on the sand with her dog.",n:'Lily',to:'p6'}]},
+     {say:"And Lily? Is she swimming? — No, she's running on the sand with her kite.",n:'Lily',to:'p6'}]},
   {type:'lines', group:'A1 listening', title:'People at the summer camp', icon:'⛺', bg:'beach', photo:'photos/listen/camp.jpg', voices:['m','g'], v:39, how:'Listen and draw lines from the names to the people.',
    names:['Emma','Noah','Kai','Freya','Ivy','Jay','Poppy'],
    items:[],
@@ -3763,12 +3763,12 @@ const LEX = [
      {say:"Who's that girl by the fire? Is she writing a postcard? — No, she's writing in her diary. That's Lily.",n:'Lily',to:'p4'},
      {say:"And Ben? — He's the boy with the cap, near the fire. — Not too close, Ben!",n:'Ben',to:'p5'},
      {say:"Who's got new boots? — That's Grandpa Ted. He bought them for the holiday.",n:'Grandpa Ted',to:'p6'}]},
-  {type:'lines', group:'A1 listening', title:'People at the Saturday market', icon:'🍎', bg:'street', photo:'photos/listen/market.jpg', voices:['m','g'], v:40, how:'Listen and draw lines from the names to the people.',
+  {type:'lines', group:'A1 listening', title:'People at the Saturday market', icon:'🍎', bg:'street', photo:'photos/listen/market2.jpg', voices:['m','g'], v:40, how:'Listen and draw lines from the names to the people.',
    names:['Officer Brown','Mrs Lee','Mr Patel','Hana','Dina','Josh','Rita'],
    items:[],
-   people:[{id:'p1',e:'👮',x:23,y:50},{id:'p2',e:'👩',x:91,y:50},{id:'p3',e:'👨',x:66,y:38},{id:'p4',e:'👧',x:81,y:71},{id:'p5',e:'👩',x:11,y:50},{id:'p6',e:'👦',x:29,y:54},{id:'p7',e:'👩',x:41,y:44}],
+   people:[{id:'p1',e:'👮',x:38,y:44},{id:'p2',e:'👩',x:95,y:44},{id:'p3',e:'👨',x:65,y:42},{id:'p4',e:'👧',x:68,y:70},{id:'p5',e:'👩',x:28,y:44},{id:'p6',e:'👦',x:46,y:56},{id:'p7',e:'👩',x:13,y:44}],
    steps:[{say:"Who's that police officer? — That's Officer Brown. He's at the market every Saturday.",n:'Officer Brown',to:'p1'},
-     {say:"Who's the woman with the dog? — That's Mrs Lee. She's standing next to the tree.",n:'Mrs Lee',to:'p2'},
+     {say:"Who's the woman looking at her phone? — That's Mrs Lee. She's standing next to the tree.",n:'Mrs Lee',to:'p2'},
      {say:"Is that man buying apples? — No, he isn't. He's selling them. That's Mr Patel.",n:'Mr Patel',to:'p3'},
      {say:"Oh no! Who dropped her bag? — That's my friend Hana. All her things are on the ground!",n:'Hana',to:'p4'},
      {say:"There are two women with shopping bags. Which one is Dina? — Not the woman near the shop. Dina is the other one, next to the red car.",n:'Dina',to:'p5'},
@@ -5084,11 +5084,12 @@ function maslowSort(list, full) {
 function setNeeds(list) { list.forEach(e => { if (!e.need && MASLOW_RANK[e.title]) e.need = MASLOW_RANK[e.title].need; }); return list; }
 function defaultListen() { return maslowSort(setNeeds(JSON.parse(JSON.stringify(LEX)).sort((a, b) => (a.v || 1) - (b.v || 1)).map(ex => ({id: uid(), group: LS_GROUP, ...ex}))), true); }
 const LISTEN_V = 63;   // bump when new default exercises are added, so existing courses get them too
-const PHOTO_V = 5;   // (v5: + 15 more Foundation 1 line exercises)   // bump when more listening pictures are changed to photos
+const PHOTO_V = 6;   // (v6: seaside + market photos remade without dogs)   // bump when more listening pictures are changed to photos
+const PHOTO_REDO = ['People at the seaside', 'People at the Saturday market'];   // photos remade (no dogs): replace the old photo too
 function upgradeListen() { const v = state.listen.v || 1; let ch = false;
   if (v < LISTEN_V) { state.listen.exercises.push(...defaultListen().filter(e => (e.v || 1) > v)); state.listen.v = LISTEN_V; ch = true; }
   if ((state.listen.pv || 0) < PHOTO_V) {   // exercises that already exist get their photo (same id, so scores stay)
-    LEX.filter(p => p.photo).forEach(p => { const ex = state.listen.exercises.find(e => e.title === p.title && e.type === p.type && !e.photo); if (ex) Object.assign(ex, JSON.parse(JSON.stringify({photo: p.photo, items: p.items || [], people: p.people, steps: p.steps, names: p.names}))); });
+    LEX.filter(p => p.photo).forEach(p => { const ex = state.listen.exercises.find(e => e.title === p.title && e.type === p.type && (!e.photo || (PHOTO_REDO.includes(p.title) && e.photo !== p.photo))); if (ex) Object.assign(ex, JSON.parse(JSON.stringify({photo: p.photo, items: p.items || [], people: p.people, steps: p.steps, names: p.names}))); });
     state.listen.pv = PHOTO_V; ch = true; }
   return ch; }
 const ZTHING = {pond: 'water', tv: 'TV'};
