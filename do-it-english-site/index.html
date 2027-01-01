@@ -4909,7 +4909,22 @@ const LSCENE = {   // one real photo at the top of a tick / write exercise (matc
   'A2 Test 3 · Part 5: Find Your Friends': 'photos/listen/a2t3p5.jpg',
   'B1 Test 1 · Part 1: seven short recordings': 'photos/listen/b1t1p1.jpg',
   'B1 Test 1 · Part 2: an interview with a singer': 'photos/listen/b1t1p2.jpg',
-  'B1 Test 1 · Part 3: a Saturday course': 'photos/listen/b1t1p3.jpg'
+  'B1 Test 1 · Part 3: a Saturday course': 'photos/listen/b1t1p3.jpg',
+  'B1 Test 1 · Part 4: the sports-day poster': 'photos/listen/b1t1p4.jpg',
+  'B1 Test 2 · Part 1: seven short recordings': 'photos/listen/b1t2p1.jpg',
+  'B1 Test 2 · Part 2: a day at the ski centre': 'photos/listen/b1t2p2.jpg',
+  'B1 Test 2 · Part 4: sharing a bedroom': 'photos/listen/b1t2p4.jpg',
+  'B1 Test 3 · Part 1: seven short recordings': 'photos/listen/b1t3p1.jpg',
+  'B1 Test 3 · Part 2: a young swimming champion': 'photos/listen/b1t3p2.jpg',
+  'B1 Test 3 · Part 3: a story competition': 'photos/listen/b1t3p3.jpg',
+  'B1 Test 3 · Part 4: after the concert': 'photos/listen/b1t3p4.jpg',
+  'B1 Test 4 · Part 1: seven short recordings': 'photos/listen/b1t4p1.jpg',
+  'B1 Test 4 · Part 2: the arts festival': 'photos/listen/b1t4p2.jpg',
+  'B1 Test 4 · Part 3: the Language Fair': 'photos/listen/b1t4p3.jpg',
+  "B1 Test 4 · Part 4: Kate's cough": 'photos/listen/b1t4p4.jpg',
+  'B1 Test 5 · Part 1: seven short recordings': 'photos/listen/b1t5p1.jpg',
+  'B1 Test 5 · Part 2: at the Toy Museum': 'photos/listen/b1t5p2.jpg',
+  'B1 Test 5 · Part 3: the writer Rosa Lane': 'photos/listen/b1t5p3.jpg'
 };
 function lsSceneHTML(ex) { const p = LSCENE[ex.title]; return p ? `<div class="lscene" role="img" aria-label="${esc(ex.title)}" style="background-image:url('${esc(p)}')"></div>` : ''; }
 function lsActHTML(ex, s, g) { return (ex.type === 'tick' || ex.type === 'write' ? lsSceneHTML(ex) : '') + lsActInner(ex, s, g); }
