@@ -4939,7 +4939,22 @@ const LSCENE = {   // one real photo at the top of a tick / write exercise (matc
   'B1 Test 8 · Part 3: what is on at the museum': 'photos/listen/b1t8p3.jpg',
   'B1 Test 8 · Part 4: Sam and Ella talk about school': 'photos/listen/b1t8p4.jpg',
   'B1 Test 9 · Part 1: seven short recordings': 'photos/listen/b1t9p1.jpg',
-  'B1 Test 9 · Part 2: Sarah the painter': 'photos/listen/b1t9p2.jpg'
+  'B1 Test 9 · Part 2: Sarah the painter': 'photos/listen/b1t9p2.jpg',
+  'B1 Test 9 · Part 3: a day in Bridgeton': 'photos/listen/b1t9p3.jpg',
+  'B1 Test 9 · Part 4: in the music shop': 'photos/listen/b1t9p4.jpg',
+  'B1 Test 10 · Part 1: seven short recordings': 'photos/listen/b1t10p1.jpg',
+  'B1 Test 10 · Part 2: the international summer camp': 'photos/listen/b1t10p2.jpg',
+  "B1 Test 10 · Part 3: Emma's job interview": 'photos/listen/b1t10p3.jpg',
+  "B1 Test 10 · Part 4: Sonia's eighteenth birthday": 'photos/listen/b1t10p4.jpg',
+  'B1 Test 11 · Part 1: seven short recordings': 'photos/listen/b1t11p1.jpg',
+  'B1 Test 11 · Part 2: looking for old ships': 'photos/listen/b1t11p2.jpg',
+  'B1 Test 11 · Part 3: the theatre trip': 'photos/listen/b1t11p3.jpg',
+  'B1 Test 11 · Part 4: where shall we eat?': 'photos/listen/b1t11p4.jpg',
+  'B1 Test 12 · Part 1: seven short recordings': 'photos/listen/b1t12p1.jpg',
+  "B1 Test 12 · Part 2: Rachel's puppet shows": 'photos/listen/b1t12p2.jpg',
+  'B1 Test 12 · Part 3: the evening language course': 'photos/listen/b1t12p3.jpg',
+  'B1 Test 12 · Part 4: the summer camping trip': 'photos/listen/b1t12p4.jpg',
+  'B1 Test 13 · Part 1: seven short recordings': 'photos/listen/b1t13p1.jpg'
 };
 function lsSceneHTML(ex) { const p = LSCENE[ex.title]; return p ? `<div class="lscene" role="img" aria-label="${esc(ex.title)}" style="background-image:url('${esc(p)}')"></div>` : ''; }
 function lsActHTML(ex, s, g) { return (ex.type === 'tick' || ex.type === 'write' ? lsSceneHTML(ex) : '') + lsActInner(ex, s, g); }
