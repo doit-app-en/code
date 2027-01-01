@@ -300,6 +300,9 @@ audio{width:100%;margin-bottom:16px}
 .bg-bathroom{background-color:#dff3ff;background-image:linear-gradient(transparent 0 66%,#f4f6fb 66%),repeating-linear-gradient(0deg,#c7e7fa 0 2px,transparent 2px 9%),repeating-linear-gradient(90deg,#c7e7fa 0 2px,transparent 2px 7%)}
 .bg-street{background:linear-gradient(#bde7ff 0 58%,#8ccf6b 58% 66%,#a3a8b0 66% 100%);background-image:linear-gradient(90deg,transparent 0 46%,#fff 46% 54%,transparent 54%),linear-gradient(#bde7ff 0 58%,#8ccf6b 58% 66%,#a3a8b0 66% 100%);background-size:12% 3%,auto;background-position:0 92%,0 0;background-repeat:repeat-x,no-repeat}
 .bg-snow{background:linear-gradient(#cfe6ff 0 46%,#f4f9ff 46%)}
+.lstage.photo{aspect-ratio:16/9;background-size:cover;background-position:center;background-repeat:no-repeat}
+.lstage.photo .lperson .pe1{display:inline-block;width:5cqw;height:5cqw;font-size:0;border-radius:50%;border:.6cqw solid #fff;background:rgba(255,255,255,.3);box-shadow:0 0 0 .3cqw rgba(29,43,83,.55),0 2px 8px rgba(0,0,0,.25)}
+.lstage.photo .lperson .pe2{display:none}
 .bg-desert{background:linear-gradient(#ffe7b3 0 44%,#efc477 44%)}
 .bg-beach{background:linear-gradient(#bde7ff 0 40%,#4cb6e8 40% 58%,#f6dfa4 58%)}
 .bg-party{background:linear-gradient(#ffe0ef 0 66%,#f2c879 66%);background-image:radial-gradient(#ffb3d1 2px,transparent 2px),linear-gradient(#ffe0ef 0 66%,#f2c879 66%);background-size:28px 28px,auto}
@@ -3660,16 +3663,16 @@ const LEX = [
      {say:[{w:'g',t:'What about the ball next to the sofa?'},{w:'m',t:'Colour it green. Oh, sorry, no. Colour it orange.'}],s:'t4',c:'orange'},
      {say:[{w:'m',t:'And draw a book next to the TV.'},{w:'g',t:'On the shelf?'},{w:'m',t:'No, next to the TV.'}],o:'book',z:'next-tv'}]},
   // A1 listening: describing people (draw lines from the names to the people; one name and one person are not used)
-  {type:'lines', group:'A1 listening', title:'People in the snow', icon:'⛄', bg:'snow', voices:['b','g'], v:37, how:'Listen and draw lines from the names to the people.',
+  {type:'lines', group:'A1 listening', title:'People in the snow', icon:'⛄', bg:'snow', photo:'photos/listen/snow.jpg', voices:['b','g'], v:37, how:'Listen and draw lines from the names to the people.',
    names:['Holly','Sam','Ruby','Jake','Mrs Hill','Leo','Anna'],
-   items:[{e:'🌲',x:7,y:28,s:16},{e:'🌲',x:94,y:26,s:13},{e:'⛄',x:50,y:52,s:15}],
-   people:[{id:'p1',e:'👧',p:'🥕',x:38,y:64},{id:'p2',e:'👦',p:'🛷',x:20,y:40},{id:'p3',e:'👧',p:'🧣',x:66,y:74},{id:'p4',e:'👦',p:'👓',x:60,y:40},{id:'p5',e:'👩',p:'📷',x:86,y:58},{id:'p6',e:'🧒',p:'❄️',x:22,y:82},{id:'p7',e:'👧',p:'🧤',x:84,y:86}],
-   steps:[{say:"Who's the girl next to the snowman? — That's Holly. She's making it. Look, she's got a carrot for its nose!",n:'Holly',to:'p1'},
-     {say:"Where's Sam? — He's on the hill. He's pulling his sledge up. — Oh yes, I can see him.",n:'Sam',to:'p2'},
-     {say:"There are two girls over there. Which one is Ruby? — Ruby is the girl with the scarf. — Not the girl with the gloves? — No, that's her sister.",n:'Ruby',to:'p3'},
-     {say:"Is that Jake in front of the snowman? — No, Jake is behind the snowman. He's wearing glasses.",n:'Jake',to:'p4'},
-     {say:"Who's taking photos? — That's our teacher, Mrs Hill. She loves the snow!",n:'Mrs Hill',to:'p5'},
-     {say:"And Leo? Is he making a snowman too? — No, he isn't. He's throwing snowballs at his friends!",n:'Leo',to:'p6'}]},
+   items:[],
+   people:[{id:'p1',e:'👧',x:37,y:62},{id:'p2',e:'👦',x:13,y:58},{id:'p3',e:'👧',x:94,y:43},{id:'p4',e:'🧒',x:23,y:42},{id:'p5',e:'👩',x:80,y:56},{id:'p6',e:'🧒',x:50,y:52},{id:'p7',e:'👩',x:64,y:43}],
+   steps:[{say:"Who's the girl in the front? — That's Holly. She's wearing a pink coat and a green scarf.",n:'Holly',to:'p1'},
+     {say:"Where's Sam? — He's on the left. He's the boy in the yellow jacket. — Oh yes, I can see him.",n:'Sam',to:'p2'},
+     {say:"Which girl is Ruby? — Ruby is the girl on the right. She's wearing a pink scarf. — Not the woman in the red coat? — No, she's just a visitor.",n:'Ruby',to:'p3'},
+     {say:"Is that Jake at the back? — Yes, he's the tall boy in the orange hat. He's standing behind Holly.",n:'Jake',to:'p4'},
+     {say:"Who's the older lady? — That's our teacher, Mrs Hill. She's wearing a brown hat and a blue scarf.",n:'Mrs Hill',to:'p5'},
+     {say:"And Leo? Where is he? — He's the little boy in the blue snowsuit. He's holding a snowball!",n:'Leo',to:'p6'}]},
   {type:'lines', group:'A1 listening', title:'People on a desert trip', icon:'🐪', bg:'desert', voices:['b','g'], v:37, how:'Listen and draw lines from the names to the people.',
    names:['Uncle Tom','Maya','Aunt Lucy','Omar','Grace','Grandpa Joe','Ben'],
    items:[{e:'🌵',x:38,y:34,s:12},{e:'🌵',x:52,y:28,s:8},{e:'🌴',x:90,y:42,s:15},{e:'☀️',x:9,y:12,s:9}],
@@ -4861,7 +4864,7 @@ function lsActHTML(ex, s, g) {
   if (ex.type === 'lines') {
     return `<div class="lwrap" id="lWrap">
       <div class="lnames">${ex.names.map(nm => { const i = stepOf('n', nm); return `<button class="lname ${s.sel === nm ? 'sel' : ''} ${s.links[nm] ? 'linked' : ''} ${i === 0 ? 'ex' : ''}" data-n="${esc(nm)}">${esc(nm)}${i > 0 && s.links[nm] ? mark(i) : ''}</button>`; }).join('')}</div>
-      <div class="lstage bg-${ex.bg}" id="lStage">${(ex.items || []).map(pieceHTML).join('')}
+      <div class="lstage bg-${ex.bg}${ex.photo ? ' photo' : ''}" id="lStage"${ex.photo ? ` style="background-image:url('${esc(ex.photo)}')"` : ''}>${ex.photo ? '' : (ex.items || []).map(pieceHTML).join('')}
         ${ex.people.map(p => `<div class="lperson" data-p="${p.id}" style="left:${p.x}%;top:${p.y}%"><span class="pe1">${p.e}</span>${p.p ? `<span class="pe2">${p.p}</span>` : ''}${p.t ? `<span class="pt">${esc(p.t)}</span>` : ''}</div>`).join('')}
       </div>
       <svg class="llines" id="lLines"></svg></div>`;
@@ -5081,7 +5084,13 @@ function maslowSort(list, full) {
 function setNeeds(list) { list.forEach(e => { if (!e.need && MASLOW_RANK[e.title]) e.need = MASLOW_RANK[e.title].need; }); return list; }
 function defaultListen() { return maslowSort(setNeeds(JSON.parse(JSON.stringify(LEX)).sort((a, b) => (a.v || 1) - (b.v || 1)).map(ex => ({id: uid(), group: LS_GROUP, ...ex}))), true); }
 const LISTEN_V = 63;   // bump when new default exercises are added, so existing courses get them too
-function upgradeListen() { const v = state.listen.v || 1; if (v < LISTEN_V) { state.listen.exercises.push(...defaultListen().filter(e => (e.v || 1) > v)); state.listen.v = LISTEN_V; return true; } return false; }
+const PHOTO_V = 1;   // bump when more listening pictures are changed to photos
+function upgradeListen() { const v = state.listen.v || 1; let ch = false;
+  if (v < LISTEN_V) { state.listen.exercises.push(...defaultListen().filter(e => (e.v || 1) > v)); state.listen.v = LISTEN_V; ch = true; }
+  if ((state.listen.pv || 0) < PHOTO_V) {   // exercises that already exist get their photo (same id, so scores stay)
+    LEX.filter(p => p.photo).forEach(p => { const ex = state.listen.exercises.find(e => e.title === p.title && e.type === p.type && !e.photo); if (ex) Object.assign(ex, JSON.parse(JSON.stringify({photo: p.photo, items: p.items || [], people: p.people, steps: p.steps, names: p.names}))); });
+    state.listen.pv = PHOTO_V; ch = true; }
+  return ch; }
 const ZTHING = {pond: 'water', tv: 'TV'};
 function zoneLabel(id) { const i = id.indexOf('-'), p = id.slice(0, i), t = id.slice(i + 1); return ({on: 'on the', under: 'under the', 'in': 'in the', next: 'next to the'}[p] || p) + ' ' + (ZTHING[t] || t); }
 const MOVE_SCENES = LEX.filter(e => e.type === 'move').map(e => ({name: e.title, bg: e.bg, items: e.items, zones: e.zones}));
