@@ -396,6 +396,10 @@ audio{width:100%;margin-bottom:16px}
 .lthing{position:absolute;transform:translate(-50%,-50%);background:none;border:0;padding:0;cursor:pointer;z-index:3;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25));transition:transform .15s}
 .lthing:hover{transform:translate(-50%,-50%) scale(1.12)}
 .lthing svg{width:100%;height:auto;display:block}
+.lthing.pch{filter:none}
+.lthing .pchip{display:block;position:relative;width:100%;aspect-ratio:1;border-radius:50%;overflow:hidden;background:#fff;border:.4cqw solid #fff;box-shadow:0 0 0 .25cqw rgba(29,43,83,.55),0 2px 8px rgba(0,0,0,.35)}
+.lthing .pchip img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.lthing .pchip i{position:absolute;inset:0;background:var(--c);mix-blend-mode:multiply}
 .lthing svg *{stroke:#2b2b2b;stroke-width:5;stroke-linejoin:round;stroke-linecap:round}
 .lthing.ex{cursor:default}
 .lthing .lmark{top:-10px;right:-12px}
@@ -4507,90 +4511,90 @@ const LEX = [
      {q:'Mrs Hill has asked Ella to look after her horse.', o:['YES','NO'], a:0, say:[{w:'g',t:'Mrs Hill asked me to look after her horse in August!'}]},
      {q:'Dad wants Ella to have a relaxing holiday.', o:['YES','NO'], a:0, say:[{w:'m',t:'Most of all, I want you to relax and have fun.'}]}]},
   // Words, colours and prepositions (set 2)
-  {type:'scolour', title:'Colours in the living room', icon:'⭐', bg:'room', v:5,
+  {type:'scolour', title:'Colours in the living room', icon:'⭐', bg:'room', v:5, photo:'photos/move/room_living.jpg',
    items:[{e:'🛋️',x:22,y:62,s:22},{k:'table',x:58,y:70,w:24},{e:'📦',x:87,y:76,s:12},{k:'window',x:50,y:22,w:13},{e:'🖼️',x:14,y:20,s:8}],
-   things:[{id:'t1',k:'star',lbl:'next to the window',x:66,y:20,w:7},{id:'t2',k:'star',lbl:'on the box',x:87,y:60,w:7},{id:'t3',k:'car',lbl:'under the table',x:58,y:77,w:9},
-     {id:'t4',k:'car',lbl:'on the sofa',x:22,y:51,w:9},{id:'t5',k:'balloon',lbl:'next to the sofa',x:40,y:58,w:6},{id:'t6',k:'hat',lbl:'on the table',x:58,y:52,w:8}],
+   things:[{id:'t1',k:'star',lbl:'next to the window',x:24,y:22,w:7},{id:'t2',k:'star',lbl:'on the box',x:89,y:40,w:7},{id:'t3',k:'car',lbl:'under the table',x:46,y:80,w:9},
+     {id:'t4',k:'car',lbl:'on the sofa',x:18,y:49,w:9},{id:'t5',k:'balloon',lbl:'next to the sofa',x:27,y:84,w:6},{id:'t6',k:'hat',lbl:'on the table',x:46,y:50,w:8}],
    steps:[{say:"Look at the star next to the window. It's yellow.",s:'t1',c:'yellow'},{say:'Can you see the star on the box? Colour it purple.',s:'t2',c:'purple'},
      {say:'Now find the car under the table. Colour it red.',s:'t3',c:'red'},{say:"There's a car on the sofa too. Colour that car green.",s:'t4',c:'green'},
      {say:'Colour the balloon next to the sofa blue.',s:'t5',c:'blue'},{say:'And the hat on the table is brown.',s:'t6',c:'brown'}]},
-  {type:'scolour', title:'Colours at school', icon:'🎒', bg:'class', v:5,
+  {type:'scolour', title:'Colours at school', icon:'🎒', bg:'class', v:5, photo:'photos/move/room_class.jpg',
    items:[{k:'board',x:50,y:24,w:40},{k:'table',x:30,y:72,w:26},{e:'🪑',x:68,y:72,s:13},{e:'🗑️',x:89,y:80,s:9}],
-   things:[{id:'t1',k:'bag',lbl:'under the desk',x:30,y:78,w:8},{id:'t2',k:'bag',lbl:'on the chair',x:68,y:57,w:8},{id:'t3',k:'apple',lbl:'on the desk',x:23,y:53,w:6},
-     {id:'t4',k:'ball',lbl:'under the chair',x:68,y:87,w:6},{id:'t5',k:'flower',lbl:'next to the board',x:80,y:26,w:7},{id:'t6',k:'star',lbl:'on the board',x:60,y:22,w:7}],
+   things:[{id:'t1',k:'bag',lbl:'under the desk',x:29,y:80,w:8},{id:'t2',k:'bag',lbl:'on the chair',x:70,y:56,w:8},{id:'t3',k:'apple',lbl:'on the desk',x:29,y:49,w:6},
+     {id:'t4',k:'ball',lbl:'under the chair',x:70,y:86,w:6},{id:'t5',k:'flower',lbl:'next to the board',x:87,y:26,w:7},{id:'t6',k:'star',lbl:'on the board',x:50,y:24,w:7}],
    steps:[{say:'The bag under the desk is blue.',s:'t1',c:'blue'},{say:'Colour the bag on the chair orange.',s:'t2',c:'orange'},
      {say:'Can you see the apple on the desk? Make it red.',s:'t3',c:'red'},{say:'Find the ball under the chair. Colour it green.',s:'t4',c:'green'},
      {say:'Now colour the flower next to the board pink.',s:'t5',c:'pink'},{say:"And there's a star on the board. Colour it yellow.",s:'t6',c:'yellow'}]},
-  {type:'scolour', title:'Colours at the beach', icon:'🏖️', bg:'beach', v:5,
+  {type:'scolour', title:'Colours at the beach', icon:'🏖️', bg:'beach', v:5, photo:'photos/scene/beach.jpg',
    items:[{e:'☀️',x:88,y:14,s:8},{e:'⛱️',x:30,y:62,s:18},{e:'🏰',x:72,y:72,s:14},{e:'🚤',x:55,y:46,s:10}],
-   things:[{id:'t1',k:'kite',lbl:'in the sky',x:48,y:16,w:9},{id:'t2',k:'fish',lbl:'in the sea',x:18,y:50,w:9},{id:'t3',k:'fish',lbl:'next to the boat',x:41,y:47,w:8},
-     {id:'t4',k:'ball',lbl:'under the umbrella',x:30,y:80,w:7},{id:'t5',k:'ball',lbl:'next to the sandcastle',x:89,y:80,w:7},{id:'t6',k:'hat',lbl:'on the sandcastle',x:72,y:56,w:8}],
+   things:[{id:'t1',k:'kite',lbl:'in the sky',x:50,y:13,w:9},{id:'t2',k:'fish',lbl:'in the sea',x:82,y:42,w:9},{id:'t3',k:'fish',lbl:'next to the boat',x:50,y:40,w:8},
+     {id:'t4',k:'ball',lbl:'under the umbrella',x:17,y:73,w:7},{id:'t5',k:'ball',lbl:'next to the sandcastle',x:56,y:78,w:7},{id:'t6',k:'hat',lbl:'on the sandcastle',x:80,y:52,w:8}],
    steps:[{say:"Look at the kite in the sky. It's red.",s:'t1',c:'red'},{say:'Can you see the fish in the sea? Colour it orange.',s:'t2',c:'orange'},
      {say:"There's a fish next to the boat too. Make that fish purple.",s:'t3',c:'purple'},{say:'Now find the ball under the umbrella. Colour it yellow.',s:'t4',c:'yellow'},
      {say:'Colour the ball next to the sandcastle green.',s:'t5',c:'green'},{say:'And the hat on the sandcastle is blue.',s:'t6',c:'blue'}]},
   // Words, colours and prepositions (set 3)
-  {type:'scolour', title:'Colours at the party', icon:'🎈', bg:'party', v:6,
+  {type:'scolour', title:'Colours at the party', icon:'🎈', bg:'party', v:6, photo:'photos/scene/party.jpg',
    items:[{k:'table',x:50,y:72,w:30},{e:'🎂',x:42,y:53,s:8},{e:'🎁',x:85,y:79,s:10},{k:'window',x:80,y:22,w:12},{e:'🪑',x:15,y:74,s:12}],
-   things:[{id:'t1',k:'balloon',lbl:'next to the window',x:64,y:22,w:6},{id:'t2',k:'balloon',lbl:'on the chair',x:15,y:58,w:6},{id:'t3',k:'hat',lbl:'on the table',x:59,y:52,w:8},
-     {id:'t4',k:'hat',lbl:'under the table',x:50,y:79,w:8},{id:'t5',k:'star',lbl:'next to the present',x:72,y:83,w:6},{id:'t6',k:'ball',lbl:'on the present',x:85,y:66,w:6}],
+   things:[{id:'t1',k:'balloon',lbl:'next to the window',x:70,y:20,w:6},{id:'t2',k:'balloon',lbl:'on the chair',x:12,y:54,w:6},{id:'t3',k:'hat',lbl:'on the table',x:30,y:44,w:8},
+     {id:'t4',k:'hat',lbl:'under the table',x:47,y:78,w:8},{id:'t5',k:'star',lbl:'next to the present',x:69,y:82,w:6},{id:'t6',k:'ball',lbl:'on the present',x:83,y:62,w:6}],
    steps:[{say:"Look at the balloon next to the window. It's pink.",s:'t1',c:'pink'},{say:'Now colour the balloon on the chair yellow.',s:'t2',c:'yellow'},
      {say:'Can you see the hat on the table? Make it purple.',s:'t3',c:'purple'},{say:"There's a hat under the table too. Colour that hat green.",s:'t4',c:'green'},
      {say:'Colour the star next to the present orange.',s:'t5',c:'orange'},{say:'And the ball on the present is blue.',s:'t6',c:'blue'}]},
-  {type:'scolour', title:'Colours in the street', icon:'🚌', bg:'street', v:6,
+  {type:'scolour', title:'Colours in the street', icon:'🚌', bg:'street', v:6, photo:'photos/scene/street.jpg',
    items:[{e:'🏠',x:20,y:52,s:24},{e:'🚌',x:62,y:70,s:18},{e:'🌳',x:90,y:52,s:22},{e:'☀️',x:50,y:14,s:7}],
-   things:[{id:'t1',k:'kite',lbl:'on the house',x:20,y:23,w:8},{id:'t2',k:'kite',lbl:'in the tree',x:90,y:40,w:8},{id:'t3',k:'car',lbl:'next to the house',x:40,y:74,w:10},
-     {id:'t4',k:'car',lbl:'under the tree',x:91,y:82,w:9},{id:'t5',k:'ball',lbl:'next to the bus',x:46,y:86,w:6},{id:'t6',k:'flower',lbl:'next to the tree',x:77,y:58,w:6}],
+   things:[{id:'t1',k:'kite',lbl:'on the house',x:13,y:30,w:8},{id:'t2',k:'kite',lbl:'in the tree',x:85,y:20,w:8},{id:'t3',k:'car',lbl:'next to the house',x:30,y:80,w:10},
+     {id:'t4',k:'car',lbl:'under the tree',x:84,y:86,w:9},{id:'t5',k:'ball',lbl:'next to the bus',x:68,y:82,w:6},{id:'t6',k:'flower',lbl:'next to the tree',x:72,y:56,w:6}],
    steps:[{say:"Look at the kite on the house. It's blue.",s:'t1',c:'blue'},{say:'Colour the kite in the tree red.',s:'t2',c:'red'},
      {say:'Can you see the car next to the house? Make it yellow.',s:'t3',c:'yellow'},{say:"There's a car under the tree too. Colour that car purple.",s:'t4',c:'purple'},
      {say:'Now find the ball next to the bus. Colour it orange.',s:'t5',c:'orange'},{say:'And the flower next to the tree is pink.',s:'t6',c:'pink'}]},
-  {type:'scolour', title:'Colours at the picnic', icon:'🧺', bg:'park', v:6,
+  {type:'scolour', title:'Colours at the picnic', icon:'🧺', bg:'park', v:6, photo:'photos/scene/picnic.jpg',
    items:[{e:'🌳',x:18,y:48,s:30},{k:'bench',x:60,y:74,w:24},{e:'🧺',x:86,y:80,s:11},{e:'☀️',x:86,y:14,s:8}],
-   things:[{id:'t1',k:'apple',lbl:'in the basket',x:86,y:73,w:6},{id:'t2',k:'apple',lbl:'on the bench',x:54,y:58,w:6},{id:'t3',k:'bag',lbl:'under the bench',x:60,y:84,w:7},
-     {id:'t4',k:'bag',lbl:'next to the tree',x:36,y:76,w:7},{id:'t5',k:'kite',lbl:'in the tree',x:16,y:30,w:8},{id:'t6',k:'shoe',lbl:'under the tree',x:22,y:86,w:7}],
+   things:[{id:'t1',k:'apple',lbl:'in the basket',x:75,y:74,w:6},{id:'t2',k:'apple',lbl:'on the bench',x:45,y:50,w:6},{id:'t3',k:'bag',lbl:'under the bench',x:47,y:82,w:7},
+     {id:'t4',k:'bag',lbl:'next to the tree',x:22,y:70,w:7},{id:'t5',k:'kite',lbl:'in the tree',x:18,y:22,w:8},{id:'t6',k:'shoe',lbl:'under the tree',x:9,y:82,w:7}],
    steps:[{say:'The apple in the basket is red.',s:'t1',c:'red'},{say:'Look at the apple on the bench. Colour it green.',s:'t2',c:'green'},
      {say:'Can you see the bag under the bench? Make it orange.',s:'t3',c:'orange'},{say:"There's a bag next to the tree too. Colour that bag blue.",s:'t4',c:'blue'},
      {say:'Now colour the kite in the tree yellow.',s:'t5',c:'yellow'},{say:'And the shoe under the tree is brown.',s:'t6',c:'brown'}]},
   // Words, colours and prepositions (set 4)
-  {type:'scolour', title:'Colours in the bathroom', icon:'🛁', bg:'bathroom', v:7,
+  {type:'scolour', title:'Colours in the bathroom', icon:'🛁', bg:'bathroom', v:7, photo:'photos/scene/bathroom.jpg',
    items:[{e:'🛁',x:28,y:66,s:24},{e:'🚽',x:72,y:70,s:14},{k:'window',x:50,y:22,w:12}],
-   things:[{id:'t1',k:'fish',lbl:'in the bath',x:26,y:57,w:8},{id:'t2',k:'fish',lbl:'next to the bath',x:50,y:84,w:8},{id:'t3',k:'sock',lbl:'on the toilet',x:72,y:57,w:6},
-     {id:'t4',k:'sock',lbl:'under the window',x:50,y:44,w:6},{id:'t5',k:'ball',lbl:'next to the toilet',x:88,y:84,w:6},{id:'t6',k:'star',lbl:'on the window',x:50,y:20,w:6}],
+   things:[{id:'t1',k:'fish',lbl:'in the bath',x:20,y:62,w:8},{id:'t2',k:'fish',lbl:'next to the bath',x:48,y:84,w:8},{id:'t3',k:'sock',lbl:'on the toilet',x:78,y:38,w:6},
+     {id:'t4',k:'sock',lbl:'under the window',x:50,y:56,w:6},{id:'t5',k:'ball',lbl:'next to the toilet',x:92,y:82,w:6},{id:'t6',k:'star',lbl:'on the window',x:50,y:20,w:6}],
    steps:[{say:"Look at the fish in the bath. It's orange.",s:'t1',c:'orange'},{say:"There's a fish next to the bath too. Colour it blue.",s:'t2',c:'blue'},
      {say:"Can you see the sock on the toilet? That's funny! Colour it green.",s:'t3',c:'green'},{say:'Now find the sock under the window. Make it red.',s:'t4',c:'red'},
      {say:'Colour the ball next to the toilet yellow.',s:'t5',c:'yellow'},{say:'And the star on the window is purple.',s:'t6',c:'purple'}]},
-  {type:'scolour', title:'Colours on the farm', icon:'🐄', bg:'park', v:7,
-   items:[{e:'🌳',x:20,y:48,s:30},{e:'🏠',x:78,y:52,s:22},{k:'pond',x:46,y:85,w:22},{e:'🐄',x:50,y:62,s:10},{e:'☀️',x:50,y:14,s:7}],
-   things:[{id:'t1',k:'apple',lbl:'in the tree',x:24,y:33,w:6},{id:'t2',k:'apple',lbl:'under the tree',x:28,y:85,w:6},{id:'t3',k:'fish',lbl:'in the pond',x:46,y:83,w:8},
-     {id:'t4',k:'hat',lbl:'on the house',x:78,y:26,w:8},{id:'t5',k:'hat',lbl:'next to the cow',x:62,y:64,w:7},{id:'t6',k:'flower',lbl:'next to the house',x:95,y:74,w:6}],
+  {type:'scolour', title:'Colours on the farm', icon:'🚜', bg:'park', v:7, photo:'photos/scene/farm.jpg',
+   items:[{e:'🌳',x:20,y:48,s:30},{e:'🏠',x:78,y:52,s:22},{k:'pond',x:46,y:85,w:22},{e:'🚜',x:50,y:62,s:10},{e:'☀️',x:50,y:14,s:7}],
+   things:[{id:'t1',k:'apple',lbl:'in the tree',x:14,y:22,w:6},{id:'t2',k:'apple',lbl:'under the tree',x:16,y:64,w:6},{id:'t3',k:'fish',lbl:'in the pond',x:45,y:86,w:8},
+     {id:'t4',k:'hat',lbl:'on the barn',x:85,y:12,w:8},{id:'t5',k:'hat',lbl:'next to the tractor',x:66,y:64,w:7},{id:'t6',k:'flower',lbl:'next to the barn',x:93,y:74,w:6}],
    steps:[{say:'The apple in the tree is red.',s:'t1',c:'red'},{say:'Look at the apple under the tree. Colour it yellow.',s:'t2',c:'yellow'},
-     {say:'Can you see the fish in the pond? Make it orange.',s:'t3',c:'orange'},{say:"There's a hat on the house! Colour that hat brown.",s:'t4',c:'brown'},
-     {say:"And there's a hat next to the cow. Colour it blue.",s:'t5',c:'blue'},{say:'Now colour the flower next to the house pink.',s:'t6',c:'pink'}]},
-  {type:'scolour', title:'Colours in the toy shop', icon:'🧸', bg:'room', v:7,
+     {say:'Can you see the fish in the pond? Make it orange.',s:'t3',c:'orange'},{say:"There's a hat on the barn! Colour that hat brown.",s:'t4',c:'brown'},
+     {say:"And there's a hat next to the tractor. Colour it blue.",s:'t5',c:'blue'},{say:'Now colour the flower next to the barn pink.',s:'t6',c:'pink'}]},
+  {type:'scolour', title:'Colours in the toy shop', icon:'🧸', bg:'room', v:7, photo:'photos/scene/toyshop.jpg',
    items:[{k:'shelf',x:28,y:32,w:30},{k:'shelf',x:28,y:58,w:30},{k:'table',x:68,y:72,w:24},{e:'📦',x:92,y:80,s:9},{k:'window',x:82,y:22,w:11}],
-   things:[{id:'t1',k:'car',lbl:'on the top shelf',x:22,y:25,w:8},{id:'t2',k:'car',lbl:'on the bottom shelf',x:34,y:51,w:8},{id:'t3',k:'ball',lbl:'on the table',x:64,y:54,w:6},
-     {id:'t4',k:'ball',lbl:'under the table',x:72,y:79,w:6},{id:'t5',k:'kite',lbl:'next to the window',x:64,y:21,w:7},{id:'t6',k:'star',lbl:'in the box',x:92,y:75,w:5}],
+   things:[{id:'t1',k:'car',lbl:'on the top shelf',x:17,y:15,w:8},{id:'t2',k:'car',lbl:'on the bottom shelf',x:17,y:32,w:8},{id:'t3',k:'ball',lbl:'on the table',x:66,y:45,w:6},
+     {id:'t4',k:'ball',lbl:'under the table',x:66,y:80,w:6},{id:'t5',k:'kite',lbl:'next to the window',x:66,y:18,w:7},{id:'t6',k:'star',lbl:'in the box',x:93,y:66,w:5}],
    steps:[{say:"Look at the car on the top shelf. It's green.",s:'t1',c:'green'},{say:'Now find the car on the bottom shelf. Colour it red.',s:'t2',c:'red'},
      {say:'Can you see the ball on the table? Make it blue.',s:'t3',c:'blue'},{say:"There's a ball under the table too. Colour that ball yellow.",s:'t4',c:'yellow'},
      {say:'Colour the kite next to the window orange.',s:'t5',c:'orange'},{say:'And the star in the box is purple.',s:'t6',c:'purple'}]},
   // Words, colours and prepositions (set 5)
-  {type:'scolour', title:'Colours at the zoo', icon:'🐘', bg:'park', v:8,
+  {type:'scolour', title:'Colours at the zoo', icon:'🎟️', bg:'park', v:8, photo:'photos/scene/zoo.jpg',
    items:[{e:'🐘',x:24,y:60,s:20},{e:'🌳',x:52,y:48,s:22},{e:'🦒',x:78,y:50,s:24},{e:'☀️',x:90,y:12,s:7}],
-   things:[{id:'t1',k:'hat',lbl:'on the elephant',x:22,y:42,w:7},{id:'t2',k:'hat',lbl:'under the tree',x:54,y:77,w:7},{id:'t3',k:'balloon',lbl:'in the tree',x:49,y:37,w:5},
-     {id:'t4',k:'balloon',lbl:'next to the giraffe',x:94,y:38,w:6},{id:'t5',k:'ball',lbl:'next to the elephant',x:39,y:77,w:6},{id:'t6',k:'flower',lbl:'under the giraffe',x:79,y:82,w:6}],
-   steps:[{say:"Look at the hat on the elephant. It's brown.",s:'t1',c:'brown'},{say:"There's a hat under the tree too. Colour it green.",s:'t2',c:'green'},
-     {say:'Can you see the balloon in the tree? Make it red.',s:'t3',c:'red'},{say:'Now colour the balloon next to the giraffe yellow.',s:'t4',c:'yellow'},
-     {say:'Find the ball next to the elephant. Colour it blue.',s:'t5',c:'blue'},{say:'And the flower under the giraffe is pink.',s:'t6',c:'pink'}]},
-  {type:'scolour', title:'Colours at the swimming pool', icon:'🏊', bg:'pool', v:8,
+   things:[{id:'t1',k:'hat',lbl:'on the gate',x:22,y:14,w:7},{id:'t2',k:'hat',lbl:'under the tree',x:55,y:80,w:7},{id:'t3',k:'balloon',lbl:'in the tree',x:52,y:24,w:5},
+     {id:'t4',k:'balloon',lbl:'next to the hut',x:73,y:56,w:6},{id:'t5',k:'ball',lbl:'next to the gate',x:44,y:68,w:6},{id:'t6',k:'flower',lbl:'in front of the hut',x:90,y:82,w:6}],
+   steps:[{say:"Look at the hat on the gate. It's brown.",s:'t1',c:'brown'},{say:"There's a hat under the tree too. Colour it green.",s:'t2',c:'green'},
+     {say:'Can you see the balloon in the tree? Make it red.',s:'t3',c:'red'},{say:'Now colour the balloon next to the hut yellow.',s:'t4',c:'yellow'},
+     {say:'Find the ball next to the gate. Colour it blue.',s:'t5',c:'blue'},{say:'And the flower in front of the hut is pink.',s:'t6',c:'pink'}]},
+  {type:'scolour', title:'Colours at the swimming pool', icon:'🏊', bg:'pool', v:8, photo:'photos/scene/pool.jpg',
    items:[{k:'window',x:20,y:18,w:12},{e:'🕰️',x:80,y:18,s:7},{e:'🏊',x:38,y:58,s:11},{e:'🪑',x:86,y:82,s:10}],
-   things:[{id:'t1',k:'ball',lbl:'in the water',x:62,y:57,w:6},{id:'t2',k:'ball',lbl:'next to the chair',x:72,y:89,w:6},{id:'t3',k:'hat',lbl:'on the chair',x:86,y:71,w:7},
-     {id:'t4',k:'hat',lbl:'under the window',x:20,y:36,w:7},{id:'t5',k:'star',lbl:'next to the window',x:36,y:18,w:6},{id:'t6',k:'bag',lbl:'under the chair',x:94,y:92,w:5}],
+   things:[{id:'t1',k:'ball',lbl:'in the water',x:42,y:76,w:6},{id:'t2',k:'ball',lbl:'next to the chair',x:72,y:78,w:6},{id:'t3',k:'hat',lbl:'on the chair',x:87,y:50,w:7},
+     {id:'t4',k:'hat',lbl:'under the window',x:14,y:54,w:7},{id:'t5',k:'star',lbl:'next to the window',x:41,y:24,w:6},{id:'t6',k:'bag',lbl:'under the chair',x:89,y:82,w:5}],
    steps:[{say:"Look at the ball in the water. It's red.",s:'t1',c:'red'},{say:"There's a ball next to the chair too. Colour it yellow.",s:'t2',c:'yellow'},
      {say:'Can you see the hat on the chair? Make it blue.',s:'t3',c:'blue'},{say:'Now find the hat under the window. Colour it green.',s:'t4',c:'green'},
      {say:'Colour the star next to the window orange.',s:'t5',c:'orange'},{say:'And the bag under the chair is purple.',s:'t6',c:'purple'}]},
-  {type:'scolour', title:'Colours in the playground', icon:'🚲', bg:'park', v:8,
+  {type:'scolour', title:'Colours in the playground', icon:'🚲', bg:'park', v:8, photo:'photos/scene/playground.jpg',
    items:[{k:'bench',x:28,y:74,w:24},{e:'🚲',x:55,y:72,s:12},{e:'🌳',x:82,y:48,s:28},{e:'☀️',x:10,y:12,s:7}],
-   things:[{id:'t1',k:'kite',lbl:'in the tree',x:80,y:32,w:8},{id:'t2',k:'kite',lbl:'in the sky',x:42,y:18,w:8},{id:'t3',k:'bag',lbl:'on the bench',x:24,y:59,w:7},
-     {id:'t4',k:'bag',lbl:'next to the bike',x:67,y:79,w:7},{id:'t5',k:'ball',lbl:'under the bench',x:28,y:85,w:6},{id:'t6',k:'ball',lbl:'under the tree',x:88,y:84,w:6}],
+   things:[{id:'t1',k:'kite',lbl:'in the tree',x:86,y:20,w:8},{id:'t2',k:'kite',lbl:'in the sky',x:45,y:14,w:8},{id:'t3',k:'bag',lbl:'on the bench',x:10,y:56,w:7},
+     {id:'t4',k:'bag',lbl:'next to the bike',x:62,y:82,w:7},{id:'t5',k:'ball',lbl:'under the bench',x:12,y:84,w:6},{id:'t6',k:'ball',lbl:'under the tree',x:88,y:84,w:6}],
    steps:[{say:'The kite in the tree is pink.',s:'t1',c:'pink'},{say:'Look at the kite in the sky. Colour it red.',s:'t2',c:'red'},
      {say:'Can you see the bag on the bench? Make it purple.',s:'t3',c:'purple'},{say:"There's a bag next to the bike too. Colour that bag orange.",s:'t4',c:'orange'},
      {say:'Now find the ball under the bench. Colour it blue.',s:'t5',c:'blue'},{say:'And the ball under the tree is yellow.',s:'t6',c:'yellow'}]},
@@ -4642,24 +4646,24 @@ const LEX = [
      {say:"Where's the dog? It's under the tree.",n:'dog',to:'under-tree'},{say:'The duck is in the water.',n:'duck',to:'in-water'},
      {say:'And the frog is next to the house.',n:'frog',to:'next-house'}]},
   // Words, colours and prepositions: the same thing appears in different places — colour the right one.
-  {type:'scolour', title:'Colours in the garden', icon:'🌷', bg:'park', v:2,
+  {type:'scolour', title:'Colours in the garden', icon:'🌷', bg:'park', v:2, photo:'photos/move/room_park.jpg',
    items:[{e:'🌳',x:22,y:48,s:34},{k:'bench',x:60,y:74,w:24},{k:'pond',x:87,y:82,w:22},{e:'☀️',x:88,y:14,s:8}],
-   things:[{id:'t1',k:'kite',lbl:'in the tree',x:20,y:30,w:9},{id:'t2',k:'kite',lbl:'in the sky',x:58,y:22,w:9},{id:'t3',k:'ball',lbl:'under the tree',x:31,y:84,w:7},
-     {id:'t4',k:'ball',lbl:'on the bench',x:60,y:58,w:7},{id:'t5',k:'fish',lbl:'in the water',x:87,y:80,w:9},{id:'t6',k:'flower',lbl:'next to the bench',x:42,y:74,w:8}],
+   things:[{id:'t1',k:'kite',lbl:'in the tree',x:16,y:20,w:9},{id:'t2',k:'kite',lbl:'in the sky',x:55,y:14,w:9},{id:'t3',k:'ball',lbl:'under the tree',x:20,y:76,w:7},
+     {id:'t4',k:'ball',lbl:'on the bench',x:44,y:49,w:7},{id:'t5',k:'fish',lbl:'in the water',x:80,y:88,w:9},{id:'t6',k:'flower',lbl:'next to the bench',x:62,y:62,w:8}],
    steps:[{say:"Look at the kite in the tree. It's red.",s:'t1',c:'red'},{say:'Can you see the kite in the sky? Colour it yellow.',s:'t2',c:'yellow'},
      {say:'Now find the ball under the tree. Colour it blue.',s:'t3',c:'blue'},{say:'There is a ball on the bench too. Make that ball green.',s:'t4',c:'green'},
      {say:'Colour the fish in the water orange.',s:'t5',c:'orange'},{say:'And the flower next to the bench is pink.',s:'t6',c:'pink'}]},
-  {type:'scolour', title:'Colours in the bedroom', icon:'🧦', bg:'bedroom', v:2,
+  {type:'scolour', title:'Colours in the bedroom', icon:'🧦', bg:'bedroom', v:2, photo:'photos/move/room_bed.jpg',
    items:[{e:'🛏️',x:24,y:62,s:26},{k:'shelf',x:74,y:34,w:24},{e:'🪑',x:57,y:70,s:14},{e:'🎒',x:87,y:76,s:11},{k:'window',x:30,y:20,w:12}],
-   things:[{id:'t1',k:'hat',lbl:'on the shelf',x:70,y:24,w:9},{id:'t2',k:'hat',lbl:'on the chair',x:57,y:55,w:8},{id:'t3',k:'sock',lbl:'on the bed',x:30,y:58,w:7},
-     {id:'t4',k:'sock',lbl:'under the chair',x:57,y:86,w:6},{id:'t5',k:'shoe',lbl:'next to the bed',x:43,y:82,w:8},{id:'t6',k:'ball',lbl:'in the bag',x:87,y:68,w:6}],
+   things:[{id:'t1',k:'hat',lbl:'on the shelf',x:84,y:7,w:9},{id:'t2',k:'hat',lbl:'on the chair',x:52,y:54,w:8},{id:'t3',k:'sock',lbl:'on the bed',x:20,y:44,w:7},
+     {id:'t4',k:'sock',lbl:'under the chair',x:52,y:84,w:6},{id:'t5',k:'shoe',lbl:'next to the bed',x:36,y:86,w:8},{id:'t6',k:'ball',lbl:'in the bag',x:86,y:56,w:6}],
    steps:[{say:"Look at the hat on the shelf. It's brown.",s:'t1',c:'brown'},{say:'Colour the hat on the chair purple.',s:'t2',c:'purple'},
      {say:'Find the sock on the bed. Colour it red.',s:'t3',c:'red'},{say:'The sock under the chair is green.',s:'t4',c:'green'},
      {say:'Can you see the shoe next to the bed? Colour it blue.',s:'t5',c:'blue'},{say:"And there's a ball in the bag. Make it orange.",s:'t6',c:'orange'}]},
-  {type:'scolour', title:'Colours in the kitchen', icon:'🍏', bg:'kitchen', v:2,
+  {type:'scolour', title:'Colours in the kitchen', icon:'🍏', bg:'kitchen', v:2, photo:'photos/move/room_kitchen.jpg',
    items:[{k:'table',x:40,y:70,w:30},{e:'🥣',x:30,y:53,s:9},{e:'🧺',x:84,y:78,s:12},{k:'window',x:78,y:24,w:13},{e:'🕰️',x:14,y:22,s:8}],
-   things:[{id:'t1',k:'apple',lbl:'in the bowl',x:30,y:45,w:6},{id:'t2',k:'apple',lbl:'in the basket',x:84,y:70,w:7},{id:'t3',k:'apple',lbl:'under the table',x:40,y:77,w:7},
-     {id:'t4',k:'car',lbl:'on the table',x:50,y:49,w:10},{id:'t5',k:'balloon',lbl:'next to the window',x:93,y:26,w:7},{id:'t6',k:'fish',lbl:'next to the basket',x:66,y:85,w:9}],
+   things:[{id:'t1',k:'apple',lbl:'in the bowl',x:46,y:42,w:6},{id:'t2',k:'apple',lbl:'in the basket',x:91,y:66,w:7},{id:'t3',k:'apple',lbl:'under the table',x:50,y:82,w:7},
+     {id:'t4',k:'car',lbl:'on the table',x:63,y:43,w:10},{id:'t5',k:'balloon',lbl:'next to the window',x:78,y:22,w:7},{id:'t6',k:'fish',lbl:'next to the basket',x:78,y:86,w:9}],
    steps:[{say:'The apple in the bowl is green.',s:'t1',c:'green'},{say:'Colour the apple in the basket red.',s:'t2',c:'red'},
      {say:'Now the apple under the table. Colour it yellow.',s:'t3',c:'yellow'},{say:"There's a car on the table. Colour the car blue.",s:'t4',c:'blue'},
      {say:'Colour the balloon next to the window pink.',s:'t5',c:'pink'},{say:'And the fish next to the basket is orange.',s:'t6',c:'orange'}]},
@@ -4726,6 +4730,7 @@ function lsTextHTML(ex) {
 const WNUM = {zero:0, one:1, two:2, three:3, four:4, five:5, six:6, seven:7, eight:8, nine:9, ten:10, eleven:11, twelve:12, thirteen:13, fourteen:14, fifteen:15, sixteen:16, seventeen:17, eighteen:18, nineteen:19, twenty:20};
 const wNorm = v => { v = String(v || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]/g, ''); /* café = cafe */ return WNUM[v] !== undefined ? String(WNUM[v]) : v; };
 const wOk = (q, v) => !!wNorm(v) && [q.a, ...(q.alt || [])].some(x => wNorm(x) === wNorm(v));   // numbers can be written as 8 or eight
+const CHIP = {}; ['apple','flower','ball','kite','balloon','fish','star','car','tshirt','hat','sock','dress','bag','shoe'].forEach(k => CHIP[k] = 'photos/chips/' + k + '.jpg');   // white real objects: the colour is laid over them
 const SHAPE_NAME = {apple:'apple', flower:'flower', ball:'ball', kite:'kite', balloon:'balloon', fish:'fish', star:'star', car:'car', tshirt:'T-shirt', hat:'hat', sock:'sock', dress:'dress', bag:'bag', shoe:'shoe'};
 
 /* ---- state ---- */
@@ -5045,8 +5050,9 @@ function lsActInner(ex, s, g) {
   }
   if (isSc(ex.type)) {
     return `<div class="lpal">${Object.keys(CLR).filter(c => c !== 'grey').map(c => `<button class="lsw ${s.brush === c ? 'sel' : ''}" data-c="${c}" style="background:${CLR[c]}" title="${c}"><span>${c}</span></button>`).join('')}</div>
-      <div class="lstage bg-${ex.bg}" style="margin-top:28px">${ex.items.map(pieceHTML).join('')}
+      <div class="lstage bg-${ex.bg}${ex.photo ? ' photo' : ''}" style="margin-top:28px${ex.photo ? `;background-image:url('${esc(ex.photo)}')` : ''}">${ex.photo ? '' : ex.items.map(pieceHTML).join('')}
         ${ex.things.map(th => { const c = s.colours[th.id], i = stepOf('s', th.id);
+          if (ex.photo) return `<button class="lthing pch ${i === 0 ? 'ex' : ''}" data-s="${th.id}" title="${esc(SHAPE_NAME[th.k] + ' ' + th.lbl)}" style="left:${th.x}%;top:${th.y}%;width:${Math.max(th.w * 1.3, 7)}%"><span class="pchip"><img src="${esc(CHIP[th.k])}" alt="${esc(SHAPE_NAME[th.k])}" draggable="false">${c ? `<i style="--c:${CLR[c]}"></i>` : ''}</span>${i > 0 && c ? mark(i) : ''}</button>`;
           return `<button class="lthing ${i === 0 ? 'ex' : ''}" data-s="${th.id}" title="${esc(SHAPE_NAME[th.k] + ' ' + th.lbl)}" style="left:${th.x}%;top:${th.y}%;width:${th.w}%"><svg viewBox="0 0 100 100">${SHAPES[th.k](c ? CLR[c] : '#fff')}</svg>${i > 0 && c ? mark(i) : ''}</button>`; }).join('')}
         ${(ex.spots || []).map(sp => { const who = Object.keys(s.placed).find(k => s.placed[k] === sp.id), o = who && (ex.draws || []).find(d => d.id === who), i = who ? ex.steps.findIndex(st => st.o === who) : -1;
           return `<button class="dspot ${o ? 'filled' : ''}" data-z="${sp.id}" style="left:${sp.x}%;top:${sp.y}%" title="${esc(zoneLabel(sp.id))}">${o ? `<span class="dse">${o.e}</span>${i > 0 ? mark(i) : ''}` : ''}</button>`; }).join('')}
@@ -5225,12 +5231,12 @@ function maslowSort(list, full) {
 function setNeeds(list) { list.forEach(e => { if (!e.need && MASLOW_RANK[e.title]) e.need = MASLOW_RANK[e.title].need; }); return list; }
 function defaultListen() { return maslowSort(setNeeds(JSON.parse(JSON.stringify(LEX)).sort((a, b) => (a.v || 1) - (b.v || 1)).map(ex => ({id: uid(), group: LS_GROUP, ...ex}))), true); }
 const LISTEN_V = 63;   // bump when new default exercises are added, so existing courses get them too
-const PHOTO_V = 9;   // (v9: five drag-and-drop room exercises become photo rooms with photo objects; v8: nine picture-card exercises become photo grids; v7: nine more people-scene photos; v6: seaside + market photos remade without dogs)   // bump when more listening pictures are changed to photos
+const PHOTO_V = 10;   // (v10: fifteen "Colours in..." exercises become photo scenes with white photo objects that take the colour; v9: five drag-and-drop room exercises become photo rooms with photo objects; v8: nine picture-card exercises become photo grids; v7: nine more people-scene photos; v6: seaside + market photos remade without dogs)   // bump when more listening pictures are changed to photos
 const PHOTO_REDO = ['People at the seaside', 'People at the Saturday market'];   // photos remade (no dogs): replace the old photo too
 function upgradeListen() { const v = state.listen.v || 1; let ch = false;
   if (v < LISTEN_V) { state.listen.exercises.push(...defaultListen().filter(e => (e.v || 1) > v)); state.listen.v = LISTEN_V; ch = true; }
   if ((state.listen.pv || 0) < PHOTO_V) {   // exercises that already exist get their photo (same id, so scores stay)
-    LEX.filter(p => p.photo).forEach(p => { const ex = state.listen.exercises.find(e => e.title === p.title && e.type === p.type && (!e.photo || (PHOTO_REDO.includes(p.title) && e.photo !== p.photo))); if (ex) Object.assign(ex, JSON.parse(JSON.stringify({photo: p.photo, items: p.items || [], people: p.people, steps: p.steps, names: p.names, ...(p.type === 'move' ? {zones: p.zones, objects: p.objects} : {})}))); });
+    LEX.filter(p => p.photo).forEach(p => { const ex = state.listen.exercises.find(e => e.title === p.title && e.type === p.type && (!e.photo || (PHOTO_REDO.includes(p.title) && e.photo !== p.photo))); if (ex) Object.assign(ex, JSON.parse(JSON.stringify({photo: p.photo, items: p.items || [], people: p.people, steps: p.steps, names: p.names, ...(p.type === 'move' ? {zones: p.zones, objects: p.objects} : {}), ...(p.things ? {things: p.things} : {})}))); });
     state.listen.pv = PHOTO_V; ch = true; }
   return ch; }
 const ZTHING = {pond: 'water', tv: 'TV'};
