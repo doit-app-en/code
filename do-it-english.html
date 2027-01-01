@@ -363,6 +363,10 @@ audio{width:100%;margin-bottom:16px}
 .lshape svg{width:100%;height:auto;display:block}
 .lshape svg *{stroke:#2b2b2b;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
 .lshape.ex{cursor:default;border-style:dashed}
+.lshape .pchip{display:block;position:relative;width:82%;margin:0 auto 6px;aspect-ratio:1;border-radius:50%;overflow:hidden;background:#fff;box-shadow:0 0 0 3px rgba(29,43,83,.35),0 2px 8px rgba(0,0,0,.25)}
+.lshape .pchip img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.lshape .pchip i{position:absolute;inset:0;background:var(--c);mix-blend-mode:multiply}
+.lshape .pl{display:block}
 .lnums{display:flex;gap:10px;justify-content:center;margin-bottom:16px}
 .lnb{width:54px;height:54px;border-radius:50%;border:3px solid var(--line);background:#fff;font:800 24px 'Poppins';color:var(--navy);cursor:pointer}
 .lnb.used{background:#eef4ff;border-color:#9dbcff}.lnb.sel{background:var(--sun);border-color:#d99500;transform:scale(1.1)}
@@ -2962,12 +2966,12 @@ const LEX = [
      {say:'Dad is cooking dinner in the kitchen.',o:['👨🚗','👨📰','👨‍🍳🍳'],a:2},
      {say:'My sister is riding her bike.',o:['👧🚲','👧🛴','👧🏊'],a:0},
      {say:'The children are playing football.',o:['🧒🏀🧒','🧒⚽🧒','🧒🎾🧒'],a:1}]},
-  {type:'colour', title:'Colour the toys', icon:'🧸',
+  {type:'colour', title:'Colour the toys', icon:'🧸', photo:'chips',
    shapes:['star','ball','kite','fish','balloon','car'],
    steps:[{say:'Can you see the star? Colour it yellow.',s:'star',c:'yellow'},{say:'Colour the ball red.',s:'ball',c:'red'},
      {say:'Now the kite. Make the kite blue.',s:'kite',c:'blue'},{say:'The fish is orange. Colour the fish orange.',s:'fish',c:'orange'},
      {say:'And colour the balloon green.',s:'balloon',c:'green'}]},
-  {type:'colour', title:'Colour the clothes', icon:'👕',
+  {type:'colour', title:'Colour the clothes', icon:'👕', photo:'chips',
    shapes:['hat','tshirt','sock','dress','bag','shoe'],
    steps:[{say:"Look at the hat. It's brown.",s:'hat',c:'brown'},{say:'Colour the T-shirt green.',s:'tshirt',c:'green'},
      {say:'The sock is purple.',s:'sock',c:'purple'},{say:'Colour the dress pink, please.',s:'dress',c:'pink'},
@@ -5049,6 +5053,7 @@ function lsActInner(ex, s, g) {
   if (ex.type === 'colour') {
     return `<div class="lpal">${Object.keys(CLR).filter(c => c !== 'grey').map(c => `<button class="lsw ${s.brush === c ? 'sel' : ''}" data-c="${c}" style="background:${CLR[c]}" title="${c}"><span>${c}</span></button>`).join('')}</div>
       <div class="lshapes">${ex.shapes.map(k => { const c = s.colours[k], i = stepOf('s', k);
+        if (ex.photo && CHIP[k]) return `<button class="lshape ${i === 0 ? 'ex' : ''}" data-s="${k}"><span class="pchip"><img src="${esc(CHIP[k])}" alt="${esc(SHAPE_NAME[k])}" draggable="false">${c ? `<i style="--c:${CLR[c]}"></i>` : ''}</span><span class="pl">${SHAPE_NAME[k]}</span>${i > 0 && c ? mark(i) : ''}</button>`;
         return `<button class="lshape ${i === 0 ? 'ex' : ''}" data-s="${k}"><svg viewBox="0 0 100 100">${SHAPES[k](c ? CLR[c] : '#fff')}</svg><span>${SHAPE_NAME[k]}</span>${i > 0 && c ? mark(i) : ''}</button>`; }).join('')}</div>`;
   }
   if (isSc(ex.type)) {
@@ -5234,7 +5239,7 @@ function maslowSort(list, full) {
 function setNeeds(list) { list.forEach(e => { if (!e.need && MASLOW_RANK[e.title]) e.need = MASLOW_RANK[e.title].need; }); return list; }
 function defaultListen() { return maslowSort(setNeeds(JSON.parse(JSON.stringify(LEX)).sort((a, b) => (a.v || 1) - (b.v || 1)).map(ex => ({id: uid(), group: LS_GROUP, ...ex}))), true); }
 const LISTEN_V = 63;   // bump when new default exercises are added, so existing courses get them too
-const PHOTO_V = 11;   // (v11: six "Colour and draw" exercises become photo scenes with photo things to draw; v10: fifteen "Colours in..." exercises become photo scenes with white photo objects that take the colour; v9: five drag-and-drop room exercises become photo rooms with photo objects; v8: nine picture-card exercises become photo grids; v7: nine more people-scene photos; v6: seaside + market photos remade without dogs)   // bump when more listening pictures are changed to photos
+const PHOTO_V = 12;   // (v12: "Colour the toys" and "Colour the clothes" show photo objects; v11: six "Colour and draw" exercises become photo scenes with photo things to draw; v10: fifteen "Colours in..." exercises become photo scenes with white photo objects that take the colour; v9: five drag-and-drop room exercises become photo rooms with photo objects; v8: nine picture-card exercises become photo grids; v7: nine more people-scene photos; v6: seaside + market photos remade without dogs)   // bump when more listening pictures are changed to photos
 const PHOTO_REDO = ['People at the seaside', 'People at the Saturday market'];   // photos remade (no dogs): replace the old photo too
 function upgradeListen() { const v = state.listen.v || 1; let ch = false;
   if (v < LISTEN_V) { state.listen.exercises.push(...defaultListen().filter(e => (e.v || 1) > v)); state.listen.v = LISTEN_V; ch = true; }
