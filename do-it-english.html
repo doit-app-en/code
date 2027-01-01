@@ -4954,7 +4954,22 @@ const LSCENE = {   // one real photo at the top of a tick / write exercise (matc
   "B1 Test 12 · Part 2: Rachel's puppet shows": 'photos/listen/b1t12p2.jpg',
   'B1 Test 12 · Part 3: the evening language course': 'photos/listen/b1t12p3.jpg',
   'B1 Test 12 · Part 4: the summer camping trip': 'photos/listen/b1t12p4.jpg',
-  'B1 Test 13 · Part 1: seven short recordings': 'photos/listen/b1t13p1.jpg'
+  'B1 Test 13 · Part 1: seven short recordings': 'photos/listen/b1t13p1.jpg',
+  'B1 Test 13 · Part 2: a trip across the desert': 'photos/listen/b1t13p2.jpg',
+  'B1 Test 13 · Part 3: hot-air balloon flights': 'photos/listen/b1t13p3.jpg',
+  "B1 Test 13 · Part 4: Ella's holidays": 'photos/listen/b1t13p4.jpg',
+  'How many?': 'photos/listen/f1_howmany.jpg',
+  'What are they doing?': 'photos/listen/f1_doing.jpg',
+  'Joining the sports club': 'photos/listen/f1_sports.jpg',
+  'All about Leo': 'photos/listen/f1_leo.jpg',
+  "At the doctor's": 'photos/listen/f1_doctor.jpg',
+  "Kim's week": 'photos/listen/f1_kimweek.jpg',
+  "Pat's busy day": 'photos/listen/f1_pat.jpg',
+  "Ben's big brother": 'photos/listen/f1_benbro.jpg',
+  'Jill and Ben at school': 'photos/listen/f1_jillben.jpg',
+  "Kim's comic": 'photos/listen/f1_kimcomic.jpg',
+  "Fred's evening": 'photos/listen/f1_fred.jpg',
+  'My sister Kate': 'photos/listen/f1_kate.jpg'
 };
 function lsSceneHTML(ex) { const p = LSCENE[ex.title]; return p ? `<div class="lscene" role="img" aria-label="${esc(ex.title)}" style="background-image:url('${esc(p)}')"></div>` : ''; }
 function lsActHTML(ex, s, g) { return (ex.type === 'tick' || ex.type === 'write' ? lsSceneHTML(ex) : '') + lsActInner(ex, s, g); }
