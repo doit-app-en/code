@@ -4864,7 +4864,22 @@ const LSCENE = {   // one real photo at the top of a tick / write exercise (matc
   'Conversations 21: books, sport and plans': 'photos/listen/a1conv21.jpg',
   'Conversations 22: family and outings': 'photos/listen/a1conv22.jpg',
   'Conversations 23: feeling ill and photos': 'photos/listen/a1conv23.jpg',
-  'Conversations 24: pets, games and days': 'photos/listen/a1conv24.jpg'
+  'Conversations 24: pets, games and days': 'photos/listen/a1conv24.jpg',
+  'Conversations 4: feeling ill and weekends': 'photos/listen/a2conv4.jpg',
+  'Conversations 5: school and the zoo': 'photos/listen/a2conv5.jpg',
+  'Conversations 6: at home': 'photos/listen/a2conv6.jpg',
+  'Conversations 7: birthdays and parties': 'photos/listen/a2conv7.jpg',
+  'Conversations 8: home and school': 'photos/listen/a2conv8.jpg',
+  'Conversations 9: weather, places and people': 'photos/listen/a2conv9.jpg',
+  'Conversations 10: family days': 'photos/listen/a2conv10.jpg',
+  'Conversations 11: lost and found': 'photos/listen/a2conv11.jpg',
+  'Conversations 12: out and about': 'photos/listen/a2conv12.jpg',
+  'Conversations 13: costumes, pets and school': 'photos/listen/a2conv13.jpg',
+  'Conversations 14: dreams and presents': 'photos/listen/a2conv14.jpg',
+  'Conversations 15: home and the school bus': 'photos/listen/a2conv15.jpg',
+  'Names and spelling 1: Hannah': 'photos/listen/a1names1.jpg',
+  'Names and spelling 2: Rosa': 'photos/listen/a1names2.jpg',
+  'Names and spelling 3: Tom': 'photos/listen/a1names3.jpg'
 };
 function lsSceneHTML(ex) { const p = LSCENE[ex.title]; return p ? `<div class="lscene" role="img" aria-label="${esc(ex.title)}" style="background-image:url('${esc(p)}')"></div>` : ''; }
 function lsActHTML(ex, s, g) { return (ex.type === 'tick' || ex.type === 'write' ? lsSceneHTML(ex) : '') + lsActInner(ex, s, g); }
