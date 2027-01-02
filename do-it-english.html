@@ -383,6 +383,8 @@ audio{width:100%;margin-bottom:16px}
 .lpic.ex{border-style:dashed;cursor:default}
 .lnbadge{position:absolute;top:8px;left:8px;width:34px;height:34px;border-radius:50%;background:var(--navy);color:#fff;font:800 20px/34px 'Poppins';text-align:center}
 .wqs{display:grid;gap:10px}
+.lictimer{position:sticky;top:8px;z-index:6;width:max-content;margin:0 auto 14px;padding:8px 18px;border-radius:999px;background:#5f3dc4;color:#fff;font:800 20px/1.2 'Poppins',sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.lictimer.low{background:#c92a2a}.lictimer.done{background:#0a8f6a}
 .wqh{font:800 20px 'Poppins';color:var(--navy);margin-top:6px}
 .wq{display:grid;grid-template-columns:34px 1fr auto 30px;gap:12px;align-items:center;background:#f8f9fd;border:3px solid transparent;border-radius:16px;padding:12px 14px;position:relative}
 .wq.ex{background:#f1f3f8;opacity:.85}
@@ -906,8 +908,8 @@ const LEVELS = [
 // Practice Tests: not a level, but it uses the same exercise pages (stored in state.levels.px; only grammar, reading and listening)
 const PX = {id: 'px', name: 'Practice Tests', tag: 'Practice', icon: '📋', color: '#ff8a00', desc: 'Grammar, reading and listening practice'};
 const PX_SKILLS = ['grammar', 'reading', 'listening'];
-const LV = id => LEVELS.find(l => l.id === id) || (id === 'px' ? PX : id === 'step' ? STEP : id === 'hdw1' ? HDW : id === 'hdw2' ? HDW2 : id === 'health' ? HEALTH : id === 'ev2' ? EV2 : id === 'ev1' ? EV1 : undefined);
-const lvHref = lid => lid === 'px' ? '#/practice' : lid === 'step' ? '#/step' : lid === 'hdw1' ? '#/headway' : lid === 'hdw2' ? '#/headway2' : lid === 'health' ? '#/health' : lid === 'ev2' ? '#/evolve2' : lid === 'ev1' ? '#/evolve1' : '#/level/' + lid;
+const LV = id => LEVELS.find(l => l.id === id) || (id === 'px' ? PX : id === 'step' ? STEP : id === 'hdw1' ? HDW : id === 'hdw2' ? HDW2 : id === 'health' ? HEALTH : id === 'ev2' ? EV2 : id === 'ev1' ? EV1 : id === 'lic' ? LIC : undefined);
+const lvHref = lid => lid === 'px' ? '#/practice' : lid === 'step' ? '#/step' : lid === 'hdw1' ? '#/headway' : lid === 'hdw2' ? '#/headway2' : lid === 'health' ? '#/health' : lid === 'ev2' ? '#/evolve2' : lid === 'ev1' ? '#/evolve1' : lid === 'lic' ? '#/license' : '#/level/' + lid;
 
 /* ================= storage (IndexedDB, with in-memory fallback) ================= */
 const mem = {kv:{}, media:{}};
@@ -1166,6 +1168,7 @@ function render(keepScroll) {
   if (p[0] === 'health') return renderHealth();
   if (p[0] === 'evolve1') return renderEvolve1();
   if (p[0] === 'evolve2') return renderEvolve2();
+  if (p[0] === 'license') return renderLicense();
   if (p[0] === 'ex') { const f = findSet(decodeURIComponent(p[1] || '')); if (f) return location.replace(f.href); toast('That exercise is not on this page any more.'); return go('#/'); }   // links in reminder emails
   if (p[0] === 'speaking') return renderSpeaking(p.slice(1).join('/'));
   if (p[0] === 'progress') return renderProgress();
@@ -1245,6 +1248,10 @@ function renderHome() {
   <section class="ptest hdwb" style="--img:url(photos/level-b1.jpg)">
     <div class="row" style="gap:18px"><div class="big">🚀</div><div><h2>🚀 EVOLVE 2</h2><p>Questions for Evolve 2, units 1 to 8.</p></div></div>
     <a class="btn sun" href="#/evolve2">Open EVOLVE 2 →</a>
+  </section>
+  <section class="ptest hdwb" style="--img:url(photos/level-b2.jpg)">
+    <div class="row" style="gap:18px"><div class="big">🎓</div><div><h2>🎓 Professional License</h2><p>Professional License exam questions, by year (1434 to 1445).</p></div></div>
+    <a class="btn sun" href="#/license">Open Professional License →</a>
   </section>
   </aside><div class="home-main">
   <div class="sec-h" id="levels"><h2>Choose your level</h2></div>
@@ -5628,8 +5635,8 @@ async function fetchHomework() {
   } catch (e) { /* offline: keep the saved list */ }
 }
 function findSet(id) {   // where an exercise is: {lid, sk, n, set, where, href}
-  ensurePX(); ensureStep(); ensureHdw(); ensureHdw2(); ensureHealth(); ensureEv1(); ensureEv2();
-  for (const lid of [...SK_LEVELS, 'px', 'step', 'hdw1', 'hdw2', 'health', 'ev1', 'ev2']) { const L = state.levels[lid]; if (!L || !L.skills) continue;
+  ensurePX(); ensureStep(); ensureHdw(); ensureHdw2(); ensureHealth(); ensureEv1(); ensureEv2(); ensureLic();
+  for (const lid of [...SK_LEVELS, 'px', 'step', 'hdw1', 'hdw2', 'health', 'ev1', 'ev2', 'lic']) { const L = state.levels[lid]; if (!L || !L.skills) continue;
     for (const s of skillsFor(lid)) { const a = L.skills[s.id] || [], i = a.findIndex(x => x.id === id);
       if (i >= 0) return {lid, sk: s.id, n: i + 1, set: a[i], where: `${LV(lid).name} › ${s.name}`, href: `#/skill/${lid}/${s.id}/${i + 1}`}; } }
   return null;
@@ -5765,7 +5772,7 @@ function renderStudents() {
   const late = rows.filter(r => r.needs), shown = stFilter === 'late' ? late : rows;
   const mail = r => `mailto:${encodeURIComponent(r.email)}?subject=${encodeURIComponent(r.missing.length ? '📌 English homework to do' : 'Time to practise English! 🎧')}&body=${encodeURIComponent(reminderText(r, r.missing))}`;
   const wa = r => { const n = waNumber(r.phone); return n ? `https://wa.me/${n}?text=${encodeURIComponent(reminderText(r, r.missing))}` : ''; };
-  ensureStep(); ensureHdw(); ensureHdw2(); ensureHealth(); ensureEv1(); ensureEv2(); const groups = [...SK_LEVELS, 'px', 'step', 'hdw1', 'hdw2', 'health', 'ev1', 'ev2'].flatMap(lid => (state.levels[lid] && state.levels[lid].skills ? skillsFor(lid) : []).map(s => ({label: `${LV(lid).name} › ${s.name}`, sets: (state.levels[lid].skills[s.id] || [])})).filter(g => g.sets.length));
+  ensureStep(); ensureHdw(); ensureHdw2(); ensureHealth(); ensureEv1(); ensureEv2(); ensureLic(); const groups = [...SK_LEVELS, 'px', 'step', 'hdw1', 'hdw2', 'health', 'ev1', 'ev2', 'lic'].flatMap(lid => (state.levels[lid] && state.levels[lid].skills ? skillsFor(lid) : []).map(s => ({label: `${LV(lid).name} › ${s.name}`, sets: (state.levels[lid].skills[s.id] || [])})).filter(g => g.sets.length));
   const inHw = new Set(hw.map(h => h.id)), nextWeek = ymd(new Date(Date.now() + 7 * DAY));
   const hwCount = h => rows.filter(r => r.here ? hwDone(h) : (r.done || []).includes(h.id)).length;
   // teacher dashboard: a quick look at the whole class
@@ -7894,7 +7901,7 @@ function PX_GRAMMAR() {   // from the teacher's questions.docx: one exam for eac
     KSET('Future Perfect', 'pick', [KP('By the end of this year, I ___ my degree.', 'will have finished', 'will finish', 'finish', 'will be finish'), KP('By the time you get home, I ___ dinner.', 'will have cooked', 'cook', 'will cooking', 'have cooked'), KP('I ___ the report by Monday – I need two more days.', 'won\'t have finished', 'won\'t finish have', 'don\'t finish', 'haven\'t finished'), KP('___ you ___ the book by next week?', 'Will / have read', 'Have / read', 'Will / read have', 'Do / read'), KP('By 2030, the company ___ 500 new jobs.', 'will have created', 'creates', 'will be create', 'has created'), KP('I will have finished the project ___ Friday.', 'by', 'until', 'since', 'for'), KP('I\'ll call you after I ___ my homework.', 'have finished', 'will have finished', 'will finish', 'had finished'), KP('By next June, my parents ___ married for thirty years.', 'will have been', 'are', 'were', 'will be being'), KP('Don\'t phone at 8 – the meeting ___ by then.', 'won\'t have finished', 'doesn\'t finish', 'won\'t finishing', 'hasn\'t finished'), KP('By the time the guests arrive, we ___ the whole house.', 'will have cleaned', 'will clean', 'cleaned', 'will be cleaned'), KP('At 9 p.m. I ___ dinner, so I can\'t talk. But by 10 p.m. I ___, so call me then.', 'will be having / will have finished', 'will have had / will be finishing', 'will have / finish', 'am having / will finish'), KP('How many countries ___ you ___ by the end of your trip?', 'will / have visited', 'will / visit have', 'have / visited', 'do / visit')], {how: 'Choose the correct answer.'})];
 }
 // ===== Practice Tests (Home, left column): Grammar, Reading, Listening. The teacher uploads multiple-choice questions. =====
-const skillsFor = lid => lid === 'px' ? PX_SKILLS.map(id => SKILLS.find(s => s.id === id)).filter(Boolean) : lid === 'step' ? STEP_SKILLS : lid === 'hdw1' ? hdwSkills() : lid === 'hdw2' ? hdw2Skills() : lid === 'health' ? healthSkills() : lid === 'ev2' ? ev2Skills() : lid === 'ev1' ? ev1Skills() : SKILLS;
+const skillsFor = lid => lid === 'px' ? PX_SKILLS.map(id => SKILLS.find(s => s.id === id)).filter(Boolean) : lid === 'step' ? STEP_SKILLS : lid === 'hdw1' ? hdwSkills() : lid === 'hdw2' ? hdw2Skills() : lid === 'health' ? healthSkills() : lid === 'ev2' ? ev2Skills() : lid === 'ev1' ? ev1Skills() : lid === 'lic' ? licSkills() : SKILLS;
 function ensurePX() {   // true when something was added (then save)
   let ch = false; if (!state.levels.px) { state.levels.px = {lessons: [], skills: {}}; ch = true; }
   const L = state.levels.px; if (!Array.isArray(L.lessons)) { L.lessons = []; ch = true; } if (!L.skills) { L.skills = {}; ch = true; }
@@ -10549,6 +10556,759 @@ function renderEvolve2() {
       <small>${a.length ? `${a.length} test${a.length === 1 ? '' : 's'} · ${q} question${q === 1 ? '' : 's'} · ${d} done` : 'Coming soon'}</small><span class="btn sm" style="background:${s.color}">Open →</span></a>`; }).join('');
   app.innerHTML = `<div class="crumbs"><a href="#/">Home</a> › EVOLVE 2</div>
   <div class="banner photo slim" style="--ac:${EV2.color};--img:url(photos/lessons.jpg)"><div class="bi">🚀</div><div><h1>EVOLVE 2</h1><p>Choose a unit, then a test.</p></div></div>
+  <div class="pxtiles">${tiles}</div>`;
+}
+// ===== Professional License: the exam questions of the teacher licence test, one section for each year (Hijri). =====
+// #year|part|question numbers, then one question on each line: question|right answer|wrong answers…  The page mixes the options.
+const LIC_DATA = String.raw`
+#1434|1|1-20
+In an English language classroom, how do you explain to your students a new aspect of foreign culture?|I start explaining the familiar aspects of the local culture then move towards the unfamiliar ones of the foreign culture.|I start explain the unfamiliar aspects of the local culture then proceed to discuss the familiar ones of the foreign culture.|I avoid explain everything about the foreign culture|I start explaining the unfamiliar aspects of foreign culture
+A student who is developing proficiency in English is called a/an ...... Language learner.|Foreign|Original|Native|Arabic
+A run on sentence is :|a sentence which can be broken into two or more clauses|a sentence which carries a declarative statement|a sentence which ends with a full stop|a sentence which has conjunction
+The structural view, one of the possible theoretical positions about the nature of language, looks at language as a :|system of structurally related elements for the transmission of meaning.|means for establishing and maintaining interpersonal relationships.|medium for performing social transmission between individuals.|vehicle for the expression of functions.
+Total physical Response ( TPR ) requires students :|to respond to commands|to expect oral participation|to communicate with the teacher|to use the target language only in class
+Design, conduct and analyze are the steps of for language learners.|need analysis|examination pattern|lesson planning|report writing
+Choral drilling is a feature of the :|Audio-lingual method of language teaching|Direct method of language teaching|Situational method of language teaching|Grammar-Translation method of language teaching
+At the end of a listening class, and as a reward, the teacher plays part of a feel- good short story the students enjoyed yesterday, what kind of listening activity is it?|Appreciative listening|comprehensive listening|Critical listening|Therapeutic
+When students combine what they already know with the new materials in the text to activate their prior knowledge about the topic based on surrounding context clues, they are:|predicting|reflecting|synthesizing|remembering
+When a teacher asks his students to read other texts written by the same author or texts with a common theme, style or content, he wants them to ...........................|make text-to-text connections|use the extensive reading strategy|use the intensive reading strategy|make text-to-world connections
+Shy students my feel more motivated if they are engaged in ......... Activities.|group-based|different|challenging|warming up
+The word "unbreakable" consists of syllables.|4|2|4|5
+Changing the stress patterns in words such as "present" changes the ______ of the word|meaning and pronunciation|spelling|meaning|pronunciation
+_________ should be analyzed by teachers to identify inappropriate transfer of first language habits.|Errors|Words|Styles|Attitudes
+The words a learner understands either orally or in print are called .................... vocabulary.|receptive|productive|writing|reading
+A utterance that is intended to be taken as conveying the opposite of its literal meaning is called..........|antonym|metonymy|synonym|homonym
+One way of discovering the strengths and weaknesses of a textbook is to try it out in classroom setting. What mechanism is this called?|piloting of the book|analysis of the book|consultation about the book|opinion gathering about the book
+Which of the following question should take precedence for a teacher when planning a lesson?|what will I achieve?|what might go wrong?|who are the students?|how would it work?
+Which of the following is the most common sources of new words in English?|borrowing|compounding|blending|clipping
+The more a word is ........... encountered, the faster it will be remembered by students.|frequently|scientifically|difficulty|academic
+#1434|2|21-40
+A teacher should act as a ........ in the classroom.|a facilitator|source of information|passive observer|supervisor
+Code switching is the ability to:|alternate between two languages|use different accents of a language|use two language simultaneously|use two varieties of a language
+An Utterance is :|a spoken word or sentence|a grammatical notion|a written word or phrase sentence|a reading paragraph sentence
+Deciding how closely teachers should work with students is a matter of .....|proximity|contact|movement|appropriacy
+the police said it was a strange ............|occurrence|occurred|occurring|occurrences
+Games that involve rhyming, syllabifying, and segmenting are popular and helpful strategies in teaching ................|phonological awareness|reading|phonetics|structure of the language
+It has been suggested that language development is related to ...... development.|cognitive|emotional|physical|creative
+Words with the same meaning are called ..........|synonyms|homophones|allophones|antonyms
+A persuasive/argumentative essay makes a claim or takes a position and backs it up with:|statistics, facts, or expert opinions|stating arguments in a sequence of events|similarities and differences between two topics|explaining the what, why, how, when, and where of a topic
+When two or more sounds do not occur in the same sound environment are called:|Complimentary distribution|Minimal pairs|minimal sets|Allophone
+When a word is pronounced in two different ways such as either - /alðə/ or\ni:ðə\nare called:|Free variation|Complementary distribution|Minimal pairs|Minimal sets
+The prefix ante in the word ante meridiem means:|before|together|against|by oneself
+...... refers to the actions of the organs of speech in the producing the sound of speech.|Articulation|Acoustics|Phonetics|Phonics
+To look quickly through a reading passage to find something is called :|scanning|skimming|silent reading|comprehension
+The smallest meaningful unit in language structure is called:|morpheme|phoneme|allophone|allomorph
+able in the word portable is called:|a suffix|an affix|a prefix|an infix
+Identify the voiceless sound among the following:|/p/|/b/|/d/|/z/
+Which of the following words has a different vowel sound?|foot|food|boom|bloom
+The sounds /t/ and /d/ are:|alveolar|velar|bilabial|pharyngeal
+A compound word is:|a combination of two or more words that functions as a single word|a word that contains a predicate|one word that functions a single word|a combination of phrase that functions as a single word
+#1434|3|41-60
+You had better stop for petrol. There is no gas station for the next 40 km. the purpose of this utterance is:|advising|warning|threatening|complaining
+In the phrase 'the blue car', 'the' is a/an .......|article|adjective|pronoun|noun
+Reading is a ......... process.|receptive|productive|inactive
+All of the following are benefits of using instructional technology in the classroom EXCEPT :|Taking over the teacher's role|Encouraging students' participation|Helping to explain abstract concepts|Presenting material in an attractive way
+Writing is a ............ process.|productive|receptive|inactive
+Which of the following refers to the sound produced by the movement of air from the lungs?|Acoustic phonetics|Articulatory phonetics|Auditory phonetics|Phonology
+The study of the internal structure of words is called :|Morphology|Phonology|Syntax|Semantics
+Which of the following is an example of an open-ended question?|What do you think about the story?|Do you like English?|Is he a teacher?|Have you finished your homework?
+Which of the following is a characteristic of a good language learner?|Seeking opportunities to practice the language|Memorizing grammar rules|Avoiding mistakes at all costs|Translating every word into their native language
+The word "education" has ............. syllables.|4|2|3|5
+Which of the following is NOT a component of communicative competence?|Mathematical competence|Grammatical competence|Sociolinguistic competence|Strategic competence
+The term "pedagogy" refers to the :|Theory and practice of teaching|Study of language|Development of curriculum|Assessment of students
+A formative assessment is used to :|Monitor student learning and provide ongoing feedback|Evaluate student learning at the end of an instructional unit|Compare students' performance against a national norm|Determine a student's final grade
+Which of the following is a receptive skill?|Listening|Writing|Speaking|Translating
+The smallest unit of sound that can distinguish meaning is called a :|Phoneme|Morpheme|Syllable|Word
+(He didn't comply with the rules and regulations). The word comply is closest in meaning to:|obey|ignore|testify|consult
+Language is a/an ............ system of vocal symbols.|arbitrary|rational|logical|small
+My new mobile was confiscated by customs upon my arrival. The word confiscated is closest in meaning to:|taken away for good|examined for forgery|searched|stolen
+Language variation is:|an inherent part of language|not systematic|not socially and linguistically constrained|a clear indicator of speakers' nationalities
+Pictures from journals and magazines are used to stimulate:|speaking and writing|listening and speaking|writing and listening|reading and writing
+#1435|1|1-20
+In primary school, EFL children progress from writing isolated words and phrases to short paragraphs. It is necessary for a teacher to:|not comment on every error to avoid discouraging the student|highlight every error so they improve and know their mistakes|give them mandatory dictation in every class|allow as much group work as possible
+Specific learning objectives should be .|observable and measurable|observable but not necessary measurable|focused on the instructor's teaching strategies|focused on the student's behavior over a period of time
+In lesson planning , goals are .........than objectives.|more general|longer|shorter|more specific
+When planning a lesson's materials, it should be least important to consider:|class control|student's learning styles|student's cultural background|lesson objective
+Which one of the following lesson-plans is the correct order :|lead in-activity-feed back|lead in-feedback-activity|peer check-lead in-activity|activity-lead in-peer check
+Co-constructing rubrics with learners allows them to :|view assessment as an effective educational tool|set the easiest possible standards to achieve high grades|feel confident in their language abilities|feel insurance
+portfolios and projects are examples of assessment.|performance -based|summative|formative|interim
+Testing has an impact on teaching and learning whether negative or positive which is revered as :|washback|implementation|summation|reflection
+for the student to continue learning a language they should be :|independent learners|critical learners|guided learners|dependent learners
+The conventional views of syllabus curriculum building have tended to be :|formal and quantitative|informal and quantitative|informal and qualitative|formal and qualitative
+Teaching that relates to students feelings, and beliefs make them .|more effective|less effective|less productive|more traditional
+In a class, modelling performance can lead to linguistic :|confidence|failure|anxiety|embarrassment
+Competency-based language teaching focuses on what students _ .|can do in a language|think in a language|know in a language|believe in a language
+Odd one out activity is usually used in teaching :|vocabulary|listening|reading|writing
+A formative evaluation takes place .|during the learning process|at the beginning then at the end of the learning process|at the beginning of the learning process|at the end of the learning process
+A well-prepared exam should be :|reliable and valid|valid and editable|creative and reliable|interchangeable and creative
+Three examples of tests used in evaluation include:|proficiency, placement, and achievement|records, systems, and production|record analysis, proficiency and case students|case studies, behaviour, and interactional analyses
+The aim of placement tests is to create groups that are _______ in level .|homogeneous|varied|diverse|heterogeneous
+Careful consideration of course objectives procedures, and content helps to determine the course's :|validity|reliability|acceptance|competitiveness
+Feedback provides information to|students and teachers|_ : A) students only|teachers only|parents and principals
+#1435|2|21-40
+when you give your students feedback for their writing , it is proper to use the remark :|you should explain this in a simple way|This is meaningless|This is too complicated|what a stupid expression
+Integrative test items have only one set of correct responses and therefore :|could be scored reliably and rapidly|could be scored reliably and slowly|could be scored unreliably and slowly|could be scored unreliably and rapidly
+which one of the underlined words or phrases is INCORRECT? The pupils you and [me] [saw] last night [were doing] exercises [to] get ready for the final tournament.|me|to|saw|were doing
+Which one of the underlined words or phrases is INCORRECT? [Our] teacher [encourages] students [to write] [free].|free|our|to write|encourages
+if the student comprehends and speaks conversational English without apparent difficulty, but understands and speaks academic English with some hesitancy, the proficiency level of that student would be:|intermediate|advanced intermediate|fully proficient|beginner
+Adults might use different strategies in acquiring a second language, and they usually|don't reach a native like grammatical competence|reach a native-like grammatical competence.|mix grammatical competence and performance.|separate grammatical competence and performance.
+A teenage learner’s difficulty in pronouncing certain sounds of a foreign language is most likely attributed to:|self-consciousness|physical difficulties|learning disabilities|stress
+.......... development is the emergence of various mental abilities and skills that make up the human intellect.|cognitive|linguistic|semantic|lexical
+Which of the following statements is true of Spanish, Portuguese and Italian?|They belong to the Romance family of languages|They are related to English|They are only spoken in Europe|They are notoriously difficult to learn
+The set of signals by which we communicate is known as|language|syntax|linguistics|morphology
+The actual knowledge of a language is called|competence|linguistic ability|implementation|performance
+How many indefinite articles does the English language have?|2|1|3|4
+In the sentence "I saw a small brown hat on the desk yesterday", which of the following does NOT appear:|conjunction|adverb|adjective|preposition
+The English language has very few of which of the following linguistic markings:|case|tense|suffixes|prefixes
+Which sentence has the correct word order in general English statement?|Subject-Verb-Object-Adverb|Verb-Object-Subject-Adverb|Subject-Object-Verb-Adverb|Object-Subject-Verb-Adverb
+Critical learning moments happen when :|Lessons impact students|teachers are giving best effort|Students are working together|Students are happy
+A skeleton work plan has|general information|specific information|detailed information|complete information
+In a second language classrooms, teachers should:|expect their students to use their native language|not expect their students to use their native language|use part of the native language as a model|compare the native language and the target language to find weakness
+during the silent period at the beginning of the learning process, teachers should plan to :|do most of the work themselves|divide the work in half between themselves and the students|motivate their students to do most of the works|get some help from other instructors
+By becoming active participants in the learning process, learners can become .......... in their approach to learning|efficient|deficient|distanced|dependent
+#1435|3|41-60
+is a teaching strategy where teacher assists learners with variables in the form of a ladder where he can add or remove some variables, so that learners gain confidence in their learning abilities.|scaffolding|Role play|Lecturing|Cooperative learning
+_________ Is a graphic organizer used to show steps of a process or a project|flow chart|venn diagram|cyclical chart|matrix
+Students can be engaged in a lesson through learning by __________|doing|noticing|Listening|watching
+The use of authentic materials will help students|learn English in real-life|pass exams|finish their homework|concentrate the class
+Speech that is characterized by the use of a few content words without functional words or certain grammatical markers is known as:|telegraphic speech|cooing and babbling|one word utterance|developed crying style
+The claim that the deep structure of language may be common to all languages is referred to as:|universal grammar|monitor model|input hypothesis|output hypothesis
+Which of the following is NOT a listening strategy?|Previewing information|Taking notes|Drawing inferences|Predicting information
+What ESL listening strategy encourages learner to accept that some audible information may be unclear or unknown :|Toleration of ambiguity|Summarizing|Self-evaluation|Self-monitoring
+The listening comprehension strategy where students are asked to listen to a paragraph as it's read aloud and summarize it in their own words, is a task.|semi-guided|pre-listening|unstructured|selective listening
+The strategy where students form a best guess using evidence or context clues is often referred to as:|inferring|analyzing|visualizing|synthesizing
+To look quickly through a reading passage to find something is called|scanning|synthesizing|visualizing|skimming
+To group ideas into meaningful clusters is known :|semantic mapping|skimming|scanning|summarizing
+One of the very first stages of writing is:|brainstorming|summarizing|drafting|editing prewriting/brainstorming Drafting Revisiting Editing Publishing
+When students are asked to........ the text, it is helpful to provide them with a list of most common writing errors in English.|revise and rewrite|scan and skim|brainstorm and mind map|summarize and paraphrase
+An important part of a paragraph is the......in which the main idea of paragraph is restated.|Closing sentence|Topic sentence|heading|Draft
+in ......., students are the main focus in the learning process|learner-centered instruction|teacher-centered instruction|content-Based learning|task-based learning
+An approach to teaching English that uses subject matter as the basis for classroom activities and language learning is called the :|content-based instruction method|learner-centered method|grammar translation method|total physical respond method
+If the students in the classroom all come from an Arabic speaking background, it would be generally safe to assume that:|they exhibit similar developmental sequences and errors in L2 acquisition|they individually exhibit varying developmental sequence and errors|they all experience L2 acquisition the exact same way.|they would all feel alienated by the L2 culture.
+The affective filter hypothesis acknowledges that learner's........... can affect their abilities to learn|self-confidence|nationality|appearance|voice-control
+helps the learners by drawing their attention to features of the target language|Consciousness-raising|Language awareness|Focus on form|Sensitization
+#1435|4|61-62
+For secondary school students, a less stressful alternative to traditional essay writing is to have......:|them keep a journal|them keep a portfolio of article clippings|a composition quiz frequently|only one essay per term
+An effective way to correct speaking mistakes is to :|praise the comment and repeat the utterance correctly|wait for the student to finish speaking and then list all of the student's errors .|stop the student mid-sentence and correct the error immediately .|simply not mention it so as not to embarrass the student
+#1436|1|1-20
+Activities which elicit physical action from the students are known as...|imperative drills|pair-work activities|group-work activities|conversational dialogues
+Pictionary is an activity that can be used in language learning classes to teach|vocabulary|writing|grammar|listening
+A clear statement that describes competences that students should possess at the end of instruction is referred to as.....|an objective|a syllabus|a portfolio|a contingency plan
+Setting up a situation in which a student role plays speaking to a friend and then speaking to the minister of education achieves which goal?|Using different register|Changing up class routine|Engaging student interest|checking student pronunciation
+An activity that best helps practice skimming is.....|overviewing a chapter|summarizing|comparing two text|reporting on an article
+when using a textbook that contains a speaking activity that centers around a scenario foreign to Saudi students what should the teacher do?|Modify the activity to suit class needs and students background|Use the given activity regardless|Delete the activity as unsuitable for students|Use a different activity even if it has different learning goals
+........ have an interest element of competition. This is another way to motivate students in the classroom.|Games|Flashcards|Small group work|Speaking activities
+A test that aims to assign language learners to their suitable program is called....... test|a placement|a diagnostic|a proficiency|an achievement
+A test that predicts a person's future success in learning a foreign/ second language is called.... test.|an aptitude|a diagnostic|a placement
+The assessment that monitors students learning and provides ongoing feedback is called...............|a formative assessment|a summative evaluation|an aptitude assessment|a placement evaluation
+A method of assessment that evaluates student knowledge at the end of a lesson is called....... test.|a summative|a formative|a placement|an admission
+A document that includes dimensions in which performance is rated according to a rating scale is called a......|rubric|test|syllabus|portfolio
+If language instructors want to identify students' strengths and weaknesses, they need to design test......|a diagnostic|a summative|a placement|aptitude
+If language instructors want to measure students' understanding of the course material, during that course, they should design...... test.|a progress|an aptitude|a formative|a summative
+When students are asked to hand in a report on an assigned newspaper article they practice several language skills. This skills include.....|reading, summarizing, and writing|speaking, reading, and writing|listening, speaking, and writing|summarizing, speaking, and writing
+It is very useful for students to be self-reliant when it comes to using learning resources. To achieve this, we need to teach students several skill sets, which of the following skills are least effective towards that end?|How to use wikipedia as a primary source|How to effectively search online|Basic computer skills|Basic internet skills
+Which of the following be considered a kinesthetic activity?|Arrange cut-out, jumbled words into sentences|Write a short essay|Complete a Gap Fill exercise|Watch a Power Point presentation
+Teaching students to reflect and develop self awareness will help them become ......|independent learners.|dependent learners|accurate learners|fluent learners
+Students can learn a foreign second language using a specific software like.....|Rosetta Stone|Atlas|Mac Os|Adobe Photoshop
+Effective teachers encourage long term achievement. This is accomplished through a focus on.......|self-evaluation|grades|class attendance|assignment performance
+#1436|2|21-42
+Why is designing a lesson that revolves around simply having fun with learning insufficient? Because.....|learning objectives would be difficult to measure.|learning should not always be fun|it would compromise the teachers authority|it is difficult to judge what learners would consider fun
+The instructional environment in which the focus is the language itself. The only goal for the teacher is to make sure that students are taught vocabulary and grammar.|structure-based|communicative|content-based|task-based
+Silent reading techniques are used for rapid reading comprehension. At what level of reading should such techniques not be taught?|Beginning|Advanced|Intermediate|Upper intermediate
+When teachers set high yet realistic expectations for all students, this result in ...............|motivating students to do their best|frustrating students|filtering out low achieving students|more homework and stronger assessment criteria
+In a typical Saudi EFL classroom, it would be ill-advised to introduce a reading selection that includes promiscuous behavior, why?|Social and/or religious conventions would make it difficult for students to participate accordingly|Fear of punishment would scare students|The text would not be taken seriously enough|Students would find the reading selection difficult to understand due to the foreign notion of the topic
+An intensive reading text should be :|short and simple|long and easy|long and detailed|short and complicated
+Student motivation and achievement can be enhanced by .................|actively involving students in the learning process|actively involving teachers in the learning process|creating a limited range of instructional activities|using the same instructional methods with every student
+One of the internal factors that motivates student language learning is .................|arousal of curiosity|cultural norms|the local educational system|the size of classes and schools
+Developing critical thinking and problem solving skills can be done through.................|cooperative learning|translation|memorization|recalling information
+......... was the leading figure of Behaviorism in which language learning was thought of in terms of operant conditioning through imitation and reinforcement|B.F. Skinner|Jean Piaget|Lev Vygotsky|Noam Chomsky
+A teacher gave his/ her students the following sentence: "I went to the ____ Last night and bought some clothes." The previous sentence is used to test the students' understanding of.................|Vocabulary and context|listening and speaking|L2 speaking
+According to the....... theory of language acquisition, L2 input is enough to stimulate language acquisition. No teaching is required|innatist|cognitive|behaviorist|connectionist
+When a language learner is aware of the grammatical rule for the 3rd person singular in English, yet utters the following sentence, "He run fast!", we say that the learner :|has competence, but lacks performance|has performance, but lack competence|has both performance and competence|lacks both performance and competence
+Language is a very complex entity and difficult to be defined concisely. Of the following, which is the LEAST accurate in terms of language identification?|It is verbal|Language is a system|It is used for communication|It is a set of symbols and referents
+Teacher (to students): please read the text on page 55. When you're done, write a thorough evaluation about it. The preview scenario exemplifies a teaching strategy known as:|Critical|Scanning|Skimming|Note Taking
+(Please empty your bag.) The underlined word is .................|a verb|a noun|an adjective|A preposition
+(Sara waited for the plane, but the plane was late.) The previous statement is classified as a/an ................. sentence|a compound|simple|a complex|a compound complex
+(She arrived by plane) The underlined constitutes as .......... phrase.|a prepositional|a verb|a noun|an adverbial
+The lexical relation that occurs between (declare) and (announce) is ........................|synonymy|polysemy|antonymy|homonymy
+Vowels are characterized by ..........|free flow of air in the oral cavity|very slight friction in the voicebox|one fixed tongue for all vowels|stoppage in the oral cavity
+#1436|3|43-52
+Teacher: who has a vehicle that can carry twenty people at once? Hint, many of you rode in one today. Students: A bus driver! The previous scenario is an example of a teaching strategy used in listening and speaking classes. It is known as ........................|inferring|selecting|elaborating|anticipating
+When the acoustic and articulatory phenomena is studied. This constitutes part of ..........|phonetics|speech sounds|speech acts|phonology
+To increase reading comprehension and retention for learners, it is best to:|identify the purpose of reading the chosen text|give very short passages|read aloud for the students|provide a text with very simple language
+The audio lingual approach of language teaching employs a target language in this order..........|Listening, speaking, reading then writing|Speaking, listening, reading then writing|Writing, reading, listening then speaking|reading, writing, listening then speaking
+Composing a concise statement on the main idea of a passage is a reading strategy referred to as:|Summarizing|analyzing|evaluating|structuring
+"Students will understand the concept of plot." The preview statement was written in a teacher's lesson plan. It should be stated under:|learning goals|ice breaker|learning activities|Warm up activities
+If a student wants to study a specialty taught in English. It is best to make sure that his English is good enough by giving him..........|a proficiency test|a progress test|a diagnostic test|a attainment test
+The activity where language instructors have students listen to a lengthy audio passage is known as:|extensive listening|intensive listening|listening for context|listening for information
+The main purpose of teaching speaking is to teach students efficient..........|communication|grammar|enunciation|pronunciation
+Teacher: If it's hot, I will go swimming. Student: If it's hot, I will go swimming. The previous conversation is an example of a teaching (used in speaking classes) which is known as:|drilling|brainstorming|self-learning|gamification
+#1437|1|1-20
+An English teacher plans to the following holistic scoring to correct his students' writing. The teacher selects four criteria (e.g., organization, clarity, grammar, and mechanics) the teacher assigns a core of 1 to 5 for each of the criteria. An important limitation of using this kind of assessment regularly is that it:|Does not provide explicit feedback on specific areas of writing performance|Is not based on generally accepted, objective performance criteria|Does not produce results that are straightforward and easy to understand|Does not provide students with an overall sense of whether their written work is improving.
+Teacher (to students): all your writing assignments, including drafts, revised drafts and assessments should be collected throughout the semester and put in one file. The teacher here is using as assignment known as a writing..........|Portfolio|Flipbook
+It is preferable for L2 teachers to use............ in their instruction.|A combination of textbooks and electronic resources.|Textbooks only|Electronic resources only|Mobile applicable resources only
+"Simon Says" is an activity used to improve students' listening based on the theory of..........|Total physical response|Communicative language learning|Grammar translation method|The Silent Way
+Summaries, letters and reports are writing genres that best serves the purpose of ............ writing.|Informative|Narrative|Descriptive|Persuasive
+Learning objectives that mainly focus on building knowledge L2 learner's known as ........................... objectives.|Cognitive|Affective|Psychomotor|Interpersonal
+No matter how good the textbook used for class is, it will never be perfect for each teacher or learning objective. Therefore, a teacher must........|Use the textbook as given without adaptation|Use other better sources instead of the book|Modify and supplement according to each lesson|Adjust the lesson's learning to the textbook content
+Which activity best incorporates all four language skills?|Self-introduction (students are given questions before hand and asked to answer them and present them to the class and answer any questions from the audience.|Impromptu dialogue (students) are paired and engaged in spontaneous speech|Blogging (students publish a blog article on a choice of topics provided by the teacher)|Reporting (students are given 20 minutes to review current events on an area of interest and are asked to give an oral report to the class)
+A learning .................................... should be observable and measurable.|Objective|Module|Session|Lesson
+"The students will develop a critical approach towards the causal correlations between factors and learning success". The above statement is an example of a\nan ........................ objective.|Attitudinal|Conceptual|Procedural|Activity
+Teacher to students: please read the text on page 55 when you are done, write a thorough evaluation about it. The previous scenario exemplifies a teaching strategy know as:|Critical reading|Scanning|Skimming|Note taking
+Which of the following choices is the best example of a semantic cueing system?|Rami is reading a chapter in his comic book. The hero wins in a battle with his enemy and says, "Your attempts to thwart me are useless." Rami guesses based on a picture, the earlier storyline, and the character's statement that "thwart" means "to defeat"|Najla is learning English as a foreign language. Her teacher often reminds her that in English, she should not forget to use articles such as "a, an and the."|Ali is learning to read words that begin with the "fl-" blend when he is reading aloud.|Jamal tells his teacher on Monday, "I rided my bike to the park on Saturday." His teacher repeats Jamal's sentence and asks him if it sounds correct. He responds, "I rode my bike to the park on Saturday."
+Suffixes, such as –er in teacher, which involve a change of word class, are called ......................................... morphemes.|Derivational|Inflectional|Free morpheme|Bound morpheme
+Thinking critically in a language learning classroom can occur when students ...........................|Evaluate various prepositions|Memorize new words|Simply learn grammatical rules|Copy written materials from the blackboard.
+Motivation that arises as a result of the students' desire to gain a social or an economic reward is referred to as ................................... Motivation.|Instrumental|Intrinsic|Integrative|Psychological
+The importance of communicating learning goals clearly to students is that it.............|Helps students direct their learning towards meeting their goals.|Makes lessons less challenging|Shows students that the teacher is prepared|Makes it clear so the teacher can only discuss those goals listed
+Teacher: I will tell you about the names of different containers to store water like buckets, wells, canisters and lorries. The appropriate object for this aim will "by the end of the lesson, students will be able to ................................................"|Identify the different forms of vessels for carrying water.|Complete given sentences by using the structure "I use water to ........."|Listen to a text on the importance of water match the right picture|Form true sentences about water supports word cards.
+The underlined words in the following sentence form ........................... clause. Although he tried a lot, he couldn't win the race.|An adverb|An adjective|A relative|A noun
+We worked hard on the cup- cake sale . (To raise money for the class trip ) Students in an early- advanced English class frequently make mistakes in their writing similar to the one between brackets above. The first step the teacher should take in addressing this problem is to find materials that could help the students learn how to ...........................|Distinguish between phrase fragments and complete sentences|Distinguish between prepositional phrases and infinitive phrases|Distinguish between coordinating conjunctions and correlative conjunctions|Distinguish between gerund phrases acting as subjects and those acting as direct objects.
+Teachers primarily use the Blackboard learning management system as a ...........................|Virtual learning environment|Social networking site|Translation software|Spell checker
+#1437|2|21-41
+......................................... view the role of feedback in language learning process as important for effective reasons, but non- influential in terms of modifying or altering the sequence of linguistic development.|Behaviorists|Nativists|Cognitivists|Interactionists
+When learners learn a second language because they are interested in the people and culture represented by the target language group , they are described as being :|Interactively motivated|Intrinsically motivated|Extrinsically motivated|Instrumentally motivated
+We swimmed in the ocean last week. Teacher : Do you know where your mistake is ? Student : No. The student's mistake here is linked to his\nher linguistic ...........................|Competence|Strategy|Psychology|performance
+A ........................... is a general organizer that shows a central idea with its corresponding characteristics .|Concept map|Flow chart steps -processes|Venn diagram|Pictorial diagram - physics
+Which phase of writing involves defining a topic or brainstorming?|planning|drafting|revising|editing
+An essay which learners try to inform or explain ideas is knows as .............writing .|expository|comparative|persuasive|narrative
+The stage in which L2 learners incorporate peer suggestion is known as ...........................|Drafting|Pre-writing|Publishing|Revising
+In lesson planning ........................... must have an objective.|Every activity|Uncommon activities|Some activities|New activities
+Activities that require students to categorize cases , elements or events using established criteria are used to measure a learning objective known as ...........................|Classifying|Critiquing|Assessing|Recalling
+Activities that require students to use procedures to solve tasks are used to measure a learning objective which is called .............|Application|Evaluation|Designing|Analyzing
+Activities that require students to define , name , and list items are used to measure a learning objective known as ...................................|Recalling|Classifying|Summarizing|Differentiating
+The method in which a language is taught by using it as a medium to teach a subject like science or social studies is known as ...................................|Grammar translation method|Direct method|Content – based instruction|Audio-lingual method
+Students are given a list of words with the following instruction: "Find a word that rhymes with 'red' and write its synonym." This activity is most likely designed to build students' ...................................|Reading and vocabulary skills|Grammar and syntax skills|Spelling and pronunciation skills|Speaking and listening skills
+Formative assessment can be best defined as ...................................|An ongoing process of gathering information to improve student learning.|A method of measuring student achievement at the end of a unit.|A way to assign grades to students based on their performance.|A standardized test used for accountability purposes.
+Which of the following is NOT an advantage of using authentic materials in an L2 classroom?|They are always easier to understand than graded materials.|They expose students to real-world language use.|They can increase student motivation and engagement.|They provide opportunities for students to learn about the target culture.
+A teacher asks students to look at a picture and write a short story about what they think is happening. This activity is an example of ...................................|Free writing|Guided writing|Controlled writing|Dictation
+Scaffolding is a teaching technique that involves ...................................|Providing temporary support to help students complete a task they cannot yet do on their own.|Providing students with all the answers to a task.|Giving students tasks that are too difficult for them to complete.|Assessing students' learning at the end of a lesson.
+Which of the following is an example of a "receptive" language skill?|Listening|Speaking|Writing|Translating
+It is known as ............ when L2 learners apply the knowledge from their first language to their second language.|Transfer|Association|Connection|Movement
+Information regarding customs of greeting, habitation and clothing of the target language should be presented through ............ materials.|Authentic|Paper-based|Scientific|Digital
+#1437|3|42-62
+The view of an ideal English teacher is evolving, today, determining the quality of an ESL teacher is based on ............|Linguistic and intercultural competence|Entertainment ability|Being entrenched in L2 culture|Being a native speaker of English
+Two or more words that often go together are called........................|Collocations|Comparatives|Conjunctions|Antonyms
+[Repeated Numbering] ........................are different words that have the same or similar meaning|Synonyms|Hyponyms|Antonyms|Polysems
+In using language in social interaction and the effects language has on other participants in the set of communication|Pragmatic competence|Linguistic competence|Interpersonal competence|Intrapersonal competence
+A student, whose L1 Arabic and L2 in English, producing an utterance such as: 'the cat jumped over the fence' the influence of the Arabic structure (is an example of|Positive transfer|Intralanguage|Interlanguage|Negative transfer
+Which of the following would be a characteristic feature of the Audio-lingual method:|Focus on vocabulary through drills and repetition|Use of dialogues with picture strips|Prioritizes explicit grammar teaching|Focus on grammar via inductive instructions
+The morpheme in the fingerprint is|Compounding|Clipping|Blending|Borrowing
+What is the underlined sound of the word Head_ed|/id/|/ed/|/d/|/t/
+TESOL is an acronym which stands for................|Teaching English to Speakers of Other Languages|Teaching English to Students in Other Levels|Testing of English as a Second or Other Languages|Testing of English to Speakers of Other Languages
+One noticeable change in the purpose of teaching English is the shift towards learning for the purpose of ................|using English as a medium for further education|becoming a native speaker|fitting in the international community|passing a mandatory English class in school
+Interactive listening is ............................|Listening responding and giving feedback|Listening for details moods and attitude|Listening identifying word stress and linking|Listening to perform interactional pattern analysis (IPA)
+A native language speakers have a large repertoire set of forms and phrases that can be used in any number of settings. In an English speaking class, teaching forms like "let me think about it" "it does not matter" and "as I was saying " are classified under ............................|Conversational routines|Styles of speaking|Speech interaction|Functions of speaking
+Teacher: "listen to the Saudi national anthem and summarize its contents". The teacher is using a/a .................... task|Semi-guided|Pre-Listening|Unstructured|selective listening
+Listening comprehension strategy where students recognize prefixes, roots and suffixes is called .................... strategy|Bottom up|Top down
+Age, personality and experience are considered ............ factors that influence L2 learners' acquisition|Individual|Socio-cultural|Psychomotor|Affective
+Fluency, accuracy and competence production when L2 learners do communicative tasks are called .................... factors|Cognitive|Psycholinguistic|Sociolinguistic|Affective
+Writing that lays out a logical argument is known as ........................................ writing.|Persuasive|Descriptive|Expository|Narrative
+Process-oriented writing instructs more emphasis on the ........................................ Producing a piece of writing|Stages that writers go through|Knowledge that writers employ|Experience that writers have|Time that writers spend.
+Teacher: look through this passage then answer this question "what is the ....... blue book? The teacher is focusing on a reading known as ....................|Scanning|Inferring|Analyzing|Skimming
+Portfolios are best used to evaluate programs with ............................ outcomes.|Flexible|Quantitative|Fixed|Standardized
+#1437|4|63-84
+Summative assessment implies ............................|Giving a test at the end of a progress|An ongoing process|Monitoring teaching process|Giving a series of tests
+Age, personality, and experience are considered ............................ factors that can influence L2 learners' acquisition of English.|individual|socio-cultural|psychomotor|affective
+When conducting a one-on-one interview to assess learners listening and speaking ability, we should focus primarily on ............................|Correct content|Tone and pitch|Body language|Well structured response
+Which of the following is an ideal way of monitoring and keeping track of student progress over a period of time.|A Portfolio|A cloze test|Presentations|Frequent standard testing
+Prezi is a cloud-based virtual software that teachers can use to create ............................|Slide-based presentations|Online tests|Games|Infographics
+An educational software that language learners can use by themselves to develop their own language learning abilities is software referred to as ............................ software.|Self-learning|Games|Video conferencing|Mind mapping
+The first step in designing a curriculum is to:|Set clear objectives|Know the number of learners|Use various recourses|Select the textbooks
+Learning objectives should be written by the|Teacher|School principal|Student|Social Advisor
+Common error made by Arabic native speakers when using English is to write or say (five years before rather than five years ago). This is an example of:|Negative transfer|Feature merging|Positive transfer|Equivalence
+Educational games can be used with students in ________ levels.|All|low|Advanced|Intermediate
+Teachers can adapt the curriculum in order to suit learners' abilities through ________.|Implementation of various teaching strategies|Requirement of extra assignments|Giving more quizzes|Replacement of the curriculum
+When writing a strong argumentative essay, the thesis statement ________ the introductory paragraph.|Appears at the end of|Appears in the middle of|Appears at the beginning of|Appears before the beginning of
+L2 learners would be more confident when they speak about ________ topics.|familiar|controversial|restricted|new
+"listen and do" activities are based on ________ theory.|Total physical response|Communicative language learning|Grammar-translation method|The silent way
+In order to improve students' listening comprehension, the input should be ________.|Meaningful|Complex|general|diverse
+Teacher (to students): I need you to take a quick look at the text and provide me with the main idea of the passage. The previous instruction is an example of a reading strategy known as ________.|Skimming|Scanning|Analyzing|Evaluating
+Maps, graphs, and pictures are often used to improve L2 learners' ________ comprehension of a text.|Pictorial|Critical|Referential|Informational
+In a journal writing in which L2 learners write a response to experiences, feelings, or ideas is an example of ________ writing.|reflective|descriptive|persuasive|narrative
+When learners focus on the linguistic signals of a text (morphemes, discourse markers, grammatical cues... etc) they are employing a ________ strategy.|Bottom-up|Field-dependent|Concept-driven|Top-down
+In the following sentence "he ruminated over the issue before answering," one would analysis (ruminate) as a verb and that estimates the meaning of the word to mean (think about) the process is known as ________.|Syntactic bootstrapping|Semantic bootstrapping|Meaning abstraction|Structure mapping
+#1437|5|85-104
+Metalinguistic awareness begins to develop in the ............ years.|Preschool|Adolescent|Early adult|Early school
+Some academics believe that ........ is the fifth language skill that is crucial in learning language.|Culture|Semantics|Linguistics|Literature
+Teachers use ........ reading so L2 learners can focus on linguistic and semantic details of a text.|intensive|referential|extensive|critical
+Writing without worrying about good grammar, or spelling is a process known as ............ .|Drafting|Brainstorming|Free writing|Clustering
+During the last decade, one of the most fundamental changed in the area of second language learning is shifting the focus from .......... .|The teacher to the student|The student to the teacher|The teacher to the curriculum|The student to the assessment
+Learners need to be given ............. in order to motivate them.|Feedback|Assignments|Worksheets|Textbooks
+A communication activity which requires students to act out the part of different characters and use the appropriate dialogue for each character called ............ .|Role playing|Icebreaker|Team reading|Total physical response
+The four English languages skills are greatly served by Internet-based activities. Which one of the following that LEAST serves as instructional purpose?|Publish a short article on a blog|Searching for information on a given topic|Chat with native speakers of L2 in a supervised environment|Providing a report, in the target language, on three websites using students' native language
+The knowledge and skills students acquired by the end of a lesson are articulated through forming ........|Objectives|Assessments|Contingency plans|Instructional strategies
+Learning goal statements should begin with|Action verbs|Adverbs|Adjectives|Prepositions
+An example of a measurable learning objectives is .|Student will learn how to pronounce (p) and (b)|I will teach students how to pronounce (p) and (b)|Students will be familiar with sounds|I will teach students how to pronounce two sounds
+Explaining learning objectives to students at the beginning of the semester serves many purposes. However, it is not for the purpose of ................ .|Implying that the curriculum is fixed and students' suggestions will be ignored|Assuring students that everyone has equal access to the curriculum|Motivating students to take initiative and self-learn|Having students be clear on what is expected of them in class
+............ Intelligence can be stimulated by activities related to word games, storytelling and cross word puzzles.|Linguistic|Interpersonal|Intrapersonal|Visual
+Lexical semantics shows its usefulness in a word like (risk management) through:|Interpreting the meaning of compound nouns|Forming new vocabulary|Interpreting the part of speech of each word|Determining the grammatical function of compound nouns
+The linguistic theory which suggests that all languages share a model of principles and basic properties is called ............ .|Universal Grammar|Systemic Grammar|Input Hypothesis|Competition Model
+The cognitive stage that involves changing or altering existing knowledge structures in light of new information is known as ............ .|accommodation|assimilation|activation|insertion
+Majority of the most common English words are ............ .|Germanic|Latin|Greek|French
+The system of linguistic knowledge possessed by speakers of a language is called ............ .|competence|Mastery|Performance|Proficiency
+When ............................ ,the words that most accurately convey the thoughts must be used. writing spelling and punctuation should not be the focus|Freewriting|Editing|Revising|Drafting
+The thesis statement shows ............ about the essay|One idea|All possible ideas|Three ideas|Two ideas
+#1437|6|105-110
+Using reflective questions checklists are examples of .................... assessment.|Self|Peer|Parent|Teacher
+Write the transition words for the following paragraph. There were three reasons why I was studying English .................... English is an international language The previous question is a n example of ....................|guided|Free|Unrestricted|Semi-controlled
+Which task best demonstrate communicative competence of language? (roles provided for students|Role play|Performing a play|Presentations|Show and tell
+............................ is an example of a metacognitive strategy used in reading|Making inferences based on a text|Understanding what is being read|Understanding meaning from context|Recognizing that the text is not understood.
+Brainstorming normally occurs at ............................ stage of writing|Pre-writing|Drafting|Revising|Editing
+Surveys and questionnaires are examples of ............................ assessment.|Needs|Norm-referenced|Summative|Formative
+#1438|1|1-20
+The current dominant approach in TESOL is the ......... which states that conveying meaning is the primary purpose of language................|communicative method|direct method|audio lingual method|grammar-translation method
+...... if student's written work contains errors in multiple grammatical areas, it is best to.......|mark all the mistakes and ask the student to correct them|give the student a different and easier task to write|ask the student to write the task again and be more careful|mark one grammatical area and ask the student to make corrections
+How does using translational expressions like "however, although, moreover" affect a paragraph........|improve coherence|provide grammatical structure|imply language fluency|distract the reader
+The writing process can be achieved by following the recursive phase of ......, editing and publishing|pre-writing, drafting, revising|drafting, pre-writing, revising|pre-writing, revising, drafting|drafting, revising, pre-writing
+When a teacher instructs students to write down all of the ideas they can think of related to a topic, this is known as.........|brain-storming|outlining|clustering|note-taking
+Which of the following suggestions would you provide to your fellow teachers wanting to encourage learner autonomy in their English classes.....................|Train students to use reference resources to help them study successfully on their own|Put students into new groups for different activities|Listen to student feedback using a class 'suggestion box' or a short questionnaire|Think about how you tell students about their progress. How can you praise or encourage them instead of just giving marks
+"Think-Pair-Share" activities can be used to promote..................... in class|discussion|motivation|competition|comprehension
+Cooperative learning has been proven to foster respect, friendship, and learning among students of various ages. Which of the following activities best achieves this objective.....|Pair work|Quizzes|Conversation|Take-home exam
+Learning objectives that mainly focus on building L2 learners' knowledge is known as ........................ objectives.|cognitive|affective|psychomotor|interpersonal
+"The underlined word in the following sentence is .." Ouch ! that hurts|an interjection|a conjunction|an intensifier|a prepositions
+The underlined words in the following sentence form ............ clause (although he tried a lot, he couldn't win the race)|an adverb|an adjective|a relative|a noun
+(Related to the passage) The previous question is an example of ............ writing|controlled|Free|unrestricted|semi-guided
+A learning ............ should be observable and measurable|objective|module|session|lesson
+Which of the following would be a characteristic feature of the Audiolingual method..................|Focus on vocabulary through drills and Repetition|Use of dialogues with picture strips|Prioritizes explicit grammar teaching|Focus on grammar via inductive instructions
+When L2 learners apply the knowledge of their first language to a second is a what..................... situation called|Transfer|Association|Connection|Movement
+To make language learning more relevant and engaging to young generation, trends in TESOL is|The gamification of lessons|Using L1 for instruction|Encouraging journal writing|Using classical literature
+The direct approach implies emphasis on ............|speaking and listening|listening and reading|writing and speaking|reading and writing
+Learning objectives in language learning classes should be ............ centered|Student|Classroom|Teacher|Purpose
+Teaching productive skills means teaching|Speaking and writing|Listening and speaking|Listening and reading|Reading and writing
+Generating language and organizing it into a short monologue is a strategy used by language instructors to teach ............|Speaking|Listening|Reading|Writing
+#1438|2|21-35
+The second language acquisition theory that compares the target language to the learner's native language is referred to as|Contrastive analysis|Interlanguage|Error analysis|Automaticity
+L2 learners often apply knowledge from their native language to the language they are learning. This attempt is often referred to|Language transfer|Translation|Metalanguage|Mixed language
+The notion that the ability to acquire language is biologically linked to age is linked to:|The critical period hypothesis|Steven Krishan theory|Multilingualism|Interlanguage
+("How many sister do you have?") (She name is Sara) The previous examples are formed by a student whose L1 is Arabic. The errors can be explained by relating them to student's:|Interlanguage|Translation|Code switching|Communicative competence
+Oral drills and pattern practice are techniques used by EFL instructors who implement a teaching style referred to as the ________.|Audio lingual|Communicative language|Total physical response|Grammar translation
+Providing students with an example of well-structured essay and then analyzing it with them is an example of ________.|Modeling|Outlining|Summarizing|Paraphrasing .
+Teacher to students: "I want you to look through this travel brochure and tell me: How many islands are there in New Zealand?" The previous instruction is an example of a reading strategy known as ________.|scanning|guessing|skimming|inferencing
+For long lengths of speech, it is helpful to teach students selective listening skills, for example ________.|taking notes of main ideas and time references|providing a summary of speech|participating in discussion about what was heard|Determining who is right or wrong in an arguments dialogue
+A student wrote "I was looking to my lost wallet and the plane took away." This student needs help with:|Phrasal verbs|Adverbs|Prepositions|Transactional verbs
+Many methodologies have been applied to teaching English as a second/foreign language. Of the following methods, which one is still dominant today?|Communicative|Direct|Audiolingual|Grammar Translation
+Which of the following suggestions would you provide to your fellow teachers wanting to encourage learner autonomy in their English classes?|Train students to use reference resources to help them study successfully on their own.|Put students into new groups for different activities.|Listen to student feedback using a class 'suggestion box' or a short questionnaire.|Think about how you tell students about their progress.
+Teacher to students: "please read the text on page 55 and write a thorough evaluation about it." The previous scenario exemplifies a teaching strategy known as:|Critical reading|Scanning|Skimming|Note taking
+When the teacher requires students to read a passage quickly and then gives it an appropriate title, this is known as reading ________.|For the gist|For details|For knowledge|For comprehension
+Techniques are used for rapid comprehension. At what level of reading should such techniques not be taught?|Beginning|Advanced|Intermediate|Upper intermediate
+An intensive reading is ________.|Short and complicated|Long and easy|Long and detailed|Short and simple
+#1439|1|1-27
+In an EFL listening lesson, asking learners to guess the meaning of new words using the context is one way of training them on:|inferring meaning|listening for gist|predicting meaning|listening for details
+Students wrote a composition according to given guidelines about content and organization. This type of writing is called ..........|guided writing|writing for fluency|writing for training|writing for communication
+ESL students have just read a story in which the final sentence is, "They all lived happily ever after." One student comment, "After everything that happened in the story, this ending is unrealistic!" At which level of meaning is this comment?|Evaluative|Literal|Inferential|Interpretive
+Which of the following terms is best described as connecting background knowledge with clues in the text to come up with an idea that is not explicitly stated by the author|Inferring|Visualizing|Predicting|Summarizing
+When teaching listening comprehension, which of the following strategies is most effective for beginner EFL learners?|Incorporating visual aids to support understanding.|using lengthy, complex dialogues to challenge students.|Encouraging note-taking during first-time listening.|Focusing solely on accent and pronunciation.
+Checking your written work for language mistakes is called ......|proofreading|paraphrasing|drafting|planning
+The teacher asks students what information they can tell him/her about the topic before starting to listen to the text. Here, the teacher is ......|activating students' prior knowledge|focusing on language accuracy|using the bottom-up model|dealing with connected speech
+Which of the following refers to providing students with an overview of the subject before going into specific details?|whole-to-part sequencing|unknown-to-known sequencing|known-to-unknown sequencing|part-to-whole sequencing
+Structures representing knowledge in memory are known as:|schemata|sentences|contexts|scripts
+A listening process in which listeners infer meaning from contextual clues and links between the spoken message and prior knowledge they possess is called a/an ........ process.|top-down|active|passive|bottom-up
+Ms. Aysha gave her students a passage on gender equality across cultures. After reading, the students discussed how gender equality was approached nationally. This is an example of.....|contextualizing|previewing|summarizing|paraphrasing
+They give further information that explains and expands the topic of the paragraph. They are referred to as:|supporting sentences|main ideas|controlling ideas|unrelated sentences
+The teacher plays a clip from YouTube in English to her students. Then, she pauses after every few sentences and asks students to think about what is going to happen or what the speaker might say next." The teacher here is training students on...|predicting content|detecting signposts|guessing the meaning|listening for gist
+Which of the following refers to listening to something without the intention of responding to it?|Passive listening|a Interactive listening|b Dynamic listening|d Active listening
+An activity that the language teacher can use in the pre-listening phase of an EFL listening lesson is:\na answering comprehension questions\nb. activating prior knowledge\nc. giving her opinion on the topic\nd. asking about main ideas\n20 An ESL teacher gives students a task in which they have to decide on the general meaning of the text. The teacher's objective of this task is making students practise ......|listening for gist|listening for specific information|listening for details|deducing the meaning from context
+Training students to read between the lines means training them on getting ...|inferred meaning|literal meaning|general meaning|obvious meaning
+means that a paragraph focuses on one single idea.|Unity|Voice|Cohesion|Narration
+Which of the following is used to preview information before focusing on a more in-depth reading?|Skimming|Scanning|Guessing|Questioning
+The learner's ability to write the gist of a given piece of reading material in their own words is known as...|summarizing|extracting|discussing|predicting
+When English learners are asked to read a text silently, they should be instructed:|to guess the meaning of new words from the context and read with comprehension|to pay special attention to grammar items used in the passage|to read fast even if they don't comprehend the meaning|to stop reading whenever they encounter a difficult word or phrase
+#1439|2|28-53
+An ESL teacher observes his/her ELLs (English language learners) struggling to comprehend reading passages, Which of the following strategies will best help the ELLs increase their comprehension of a text?|Building ELLs' background knowledge before presenting a new passage|Asking the ELLs to write notes as they read a new passage|Assigning ELLs reading passages for homework as additional practice|Having the ELLs answer multiple-choice questions after reading a new passage
+When a reader integrates both linguistic knowledge and contextual cues to interpret written language, often shifting between focusing on individual words and the overall meaning, this hybrid strategy is best described as a/an ........ processing.|Interactive|sequential|top-down|bottom-up
+According to the top-down model of listening, what plays the biggest role in understanding a spoken message?|b Prior knowledge and expectations of the listener|a Decoding individual words and grammar|The speaker's tone, pitch, and non-verbal cues|The structure and organization of the message
+Which statement is MOST consistent with the bottom-up model of listening?|b Understanding builds gradually as individual words and sounds are combined|a Comprehension primarily relies on identifying the speaker's emotional state|Prior knowledge and expectations significantly influence interpretation|d Meaning emerges instantly upon hearing the first few words of a message
+Which of the following activities is NOT appropriate for developing writing skills in an EFL class?|Asking students to write essays with strict structure requirements.|a Having students to edit and revise their written work.|b Providing students with sentence starters and writing prompts.|d Encouraging students write free journal entries about their daily lives
+Process oriented writing instruction places more emphasis on the ...s... in producing a piece of writing.|a stages that writers go through|b knowledge that writers employ|c experience that writers have|time that writers spend
+When teaching students how to disagree politely, we are here focusing on which aspect of speaking skill?|appropriacy|a accuracy|connected speech|discourse markers
+Which of the following statements is MOST characteristic of the product approach to teaching writing?|c Emphasis on grammar, mechanics, and established conventions in the final text|a Students spend extensive time brainstorming and outlining before writing|b The primary focus is on understanding the audience and purpose of the writing|d Feedback emphasizes revising content and organization to enhance communication
+A.............. is an idea or a feeling that word suggests, which is more than just its literal meaning.|connotation|denotation|collocation|modification
+Which of the following writing techniques is used to visually demonstrate relationships between concepts and ideas?|d Mind mapping|Clustering|b Journaling|Free writing
+In ......writing activities, the students are provided with an outline, words, and grammatical patterns|controlled|free|open|guided
+In teaching English as a second language, when focusing on helping students understand how native speakers often combine or alter sounds in natural conversation, which aspect of speaking skill are we primarily addressing?|a Pronunciation accuracy|Language appropriacy|Connected speech|Use of discourse markers
+Which of these is NOT a recommended criterion for assessing EFL writing skills?|Length of the written text.|Coherence and organization.|Grammatical and lexical accuracy.|Ability to express ideas effectively
+Mrs. Hend is planning a lesson on news articles and wants to create an activity that aligns with the evaluation level of Bloom's Taxonomy, Which of these objectives should she include?|Students will support or oppose views in the news articles|a Students will recall the titles of the news article|Students will identify the main points of each news article|Students will read news articles aloud, focusing on pronunciation and intonation
+When constructing learning objectives, verbs like 'realize, enjoy and know' should be avoided because............|they are difficult to measure.|they are easy to achieve.|they focus on student-centred learning.|they focus on what the teacher will do.
+Which of the following error correction techniques is most likely to encourage fluency during a speaking activity?|Note down frequent errors and present them at the end of the activity.|Correct errors as they are made.|Ask students to correct each other's mistakes as they hear them.|Focus on the errors related to language accuracy
+During a speaking activity, one of the learners says," There are two childs eating ice cream." The learner's mistake is an example of .........|overgeneralization|L1 transfer|simplification|mixed language
+"At the end of the lesson students will be able to design an advertisement," Which level of Bloom's Taxonomy does this objective refer to?|c Synthesis|a Comprehension|b Analysis|d Evaluation
+Which of the following statement shows a clear learning objective?|Students will be able to analyze short stories.|Students will able to explore various stories.|Students will able to understand how to read|Students will able to strengthen their reading skills.
+Which of the following is given at the beginning of the lesson and is used by teachers to get students attention and prepare them for the lesson?|the anticipatory set|the practice activity|the learning objective|the lesson presentation
+#1439|3|54-73
+Which of the following refers to the ability to break down material into its component parts so that its organizational structure may be understood?|Analysis|Creation|Synthesis|Production
+What is typically done in the 'Practice' phase of the PPP model?|The class reviews the objectives and content of the lesson.|The teacher gives a lecture on the new language topic.|Students work on controlled exercises using the new language.|Students engage in an open discussion using the new language
+level of Bloom's taxonomy is concerned with ability to recall previously learned material.|Knowledge|Comprehension|Application|Synthesis
+Which activity is most appropriate for the closure stage of an EFL lesson?|Reviewing the key points of the lesson.|Introducing a new topic for the next class.|Conducting a detailed grammar explanation.|Beginning a new practice activity.
+What is a key benefit of using guided activities in ESL classes?|They offer structured support while allowing some student autonomy.|They focus exclusively on language accuracy.|They eliminate the need for any classroom management.|They foster student self-independence, reducing teacher involvement.
+is a technique to stimulate students to talk in the classroom when a teacher gets them to give information rather than giving it to them. It helps promote students' involvement in the lesson.|Elicitation|Drilling|Modelling|Feedback
+Which of the following sets of reading activities are incorporated and practiced in a KWI strategy?|Activating prior knowledge, generating questions, and recording newly learned information|Recording information, reading text, and predicting outcomes|Learning new vocabulary and structural word-analysis skills|Surveying, questioning, reading, reciting, and reviewing new text in newly learned information
+A learning stage where teachers capture students' attention by providing context for what is about to be learned is known as;|opening|discussion|practice|closure
+The process whereby instructional content is selected and organized is called:|syllabus design|curriculum analysis
+Portfolios are best ........,outcomes.|fixed|flexible|syllabus evaluation|curriculum assessment used to evaluate programs with
+When developing a test, which of the following is the most important to consider?|It should be based on the learning objectives of the taught subject|The test should be easy enough to allow all to succeed to promote motivation|It should be easy to grade so as to provide speedy feedback to leaners|The learners should know exactly what will be on the test
+Task-based instruction, theme-based instruction, content based instruction are examples of:|integrative teaching|teacher-centred approach|autonomous learning|student-centred approach
+Using adjacency pairs, register, and discourse markers is most useful in...... skill.|speaking|listening|7.writing|reading
+A test with questions that cover the knowledge or skills a teacher seeks to evaluate can be best described as having...........|content validity|internal validity|predictive validity|consequential validity
+From a teaching point of view, students' grammar errors such as rided and goed..........|mean that the student is learning|must be eradicated|hinder a student's progress|are a failure to learn correct English
+The relationship between linguistic form and meaning is............|arbitrary|non-directional|informative|onomatopoeic
+The ability of human language to refer to things not present in the immediate environment is called ....|displacement|discreteness|diversity|duality
+The word "reopened" consists of.......... morphemes.|three|one|two|four
+........, tests are tests that have answer keys we can use to mark students' responses to questions. The answer is either correct or incorrect and human scorer doesn't need to make their own judgement.|Objective|Closed|Subjective|Predictive
+Which of the following help language teachers assess complicated tasks such as speaking and writing?|Rubrics|Surveys|Answer keys|Questionnaires
+#1439|4|73-91
+is a measurement scale that is used to evaluate a student's performance.|rubric|task|quiz|summary
+What a speaker assumes is true or known by a listener can be described as:|presupposition|entailment|coherence|cohesion
+is known as the systematic process of determining the merit, value and worth of student learning based on a predefined set of standards or criteria.|Evaluation|Peflection|Application|Implementation
+Teachers can adapt the curriculum in order to suit learner's abilities through......|implementation of various teaching strategies|requirement of extra assignments|b giving more quizzes|replacement of the curriculum
+The main goal of the communicative language teaching approach is to:|increase interaction in the classroom|a focus on the writing skills|b gain access to classical literature|cater for the different learning styles
+A teacher presents a case (or story) to the class without a conclusion. Using prepared questions,the teacher then leads students through a discussion, allowing them to construct a conclusion for the case. The previous method develops the students'....... skills.|critical thinking|classification|summarization|memorization
+Which of the following is the primary advantage of using small group and pair work in ESL classrooms?|So ELLS can practice using language in a low-anxiety setting|So one ELL can make sure the others have the right answer for the teacher|So the teacher can quickly and easily assess ELLs language proficiency|So ELLs can work together to build background knowledge
+What is the primary role of English as a lingua franca?|Enabling communication between speakers of different native languages.|a Serving as a predominant language in literature.|Acting as a standard language in academic and scholarly contexts|Being the exclusive language used in technological fields.
+The term 'World Englishes' generally refers to:|The diverse forms of English spoken worldwide|English spoken only in the United Kingdom and the United States.|The standardized form of English used globally.|Old and Middle English.
+Which of the following words ends with\na voiceless sound?|Looks|Please|Badge|Cab
+Which of the following instructional materials is most appropriate to incorporate into a lesson that uses communicative language teaching (CLT)?|Photocopies of advertisements from English magazines|A textbook exercise about verb conjugation|A graphic organizer that features a semantic map|Bilingual dictionaries that contain visual references
+Virtual reality (VR) in language teaching can be particularly effective for:|Simulating real-world environments.|Increasing reliance on textbooks.|Reducing student interaction.|Limiting access to diverse learning materials.
+Which of the following is NOT a benefit of using games and activities in an EFL class for developing language skills?|They distract students from language learning.|They enhance efficient language skills acquisition.|They boost student engagement and motivation.|They provide opportunities for personalized learning.
+In........... language is presented through interesting topics which help increase leaners knowledge of the world as well as provided rich context for language learning.|content-based instruction|grammar translation method|competency-based teaching|deductive approach
+In Khalid's speaking classes, students always talk to each other and to the teacher in English. They always laugh and have a pleasant time in learning. The teacher always gives a chance to everyone to speak voluntarily. Oral errors get implicitly corrected by the teacher. It can be inferred that.........|the classroom's environment is affectively healthy and full of psychological security|the teacher does not have enough skills in correcting students' oral errors|such environment is appropriate in teaching kids but not university students|the teacher is not as strict as he is supposed to do in teaching a new language
+phonetics focuses on how sounds are heard and perceived by the listener (It is the study of sound perception)|Auditory|Acoustic|Functional|Articulatory
+The app/website Quizlet mainly helps language teachers in Improving learners.............|vocabulary|writing|listening|speaking
+#1440|1|1-21
+the words stake and steak are:|homophones|antonyms|hyponyms|homograph
+The vowel in the word "fight" is:|diphthong|aphthong|triphthong|monophong
+bottom-up listening strategies include ......:|recognizing words|making predictions|drawing inferences|forming hypothesis
+The understanding of the function of the spoken utterance in a given situation is known as .............:|pragmatic competence|linguistic competence|strategic competence|discourse competence
+While teaching listening, which of the following includes technique a language instructor might use to implement top-down strategies?|Listening for the main idea|Recognizing cognates|listening for specific|Recognizing word-order patterns
+Which skills associated with the Broca Area in the brain?|speaking|writing|reading|listening
+....... are real objects used to help EFL students better understand the meaning of new vocabulary?|realia|T-chart|drawings|scaling
+Which of the following stages of a lesson encourages students to use their preexisting knowledge?|warm up|production|Evaluation|practice
+Which question is most relevant to identifying the desired results of a lesson?|what should my students have learned by the end of this lesson?|how can the teacher engage the students throughout the lesson?|what prior knowledge and skills do my students have before this lesson?|how much time do I spend on each activity during the lesson?
+Sounds made with the tongue touching the front teeth. Such as the English /θ/ and /ð/ are ..... :|dental|velar|palatal|bilabial
+Which of the conversational maxims does the speaker seem to be particularly careful about in this sentences “I may be mistaken, but I thought I saw him smoking yesterday”?|quality|manner|relation|quantity
+ELL beginners in Saudi Arabia and other Arab countries tend to use the [b] sound instead of [p] when pronouncing the word ‘protocol’ which of the following types of negative L1 transfer could be used to describe this phenomenon?|underdifferentiation|hypercorrection|underproduction|misinterpretation
+closed-ended questions are designed to:|ensure objectivity|encourage creativity|discuss arguments|express opinions
+By Noam Chomsky _______ is an ability in linguistics, knowing meaning of word even if not hear before.|competence|Performance|cognitive|native speakership
+Which of the following is NOT an example of authentic printed materials?|song lyrics|restaurant menu|Postcard picture|sports report
+which of the following is a general learning outcome?|students will be able to write academically.|students will be able to write descriptive essay.|students will be able to write personal stories.|students will be able to write E-mails to classmates.
+In academic writing, what is the part of a research paper that typically gives the reader brief idea about the whole paper including research methodologies used and main findings?|Abstract|Literature Review|Table of contents|Introduction
+"each other is a ......... pronoun.|reciprocal|personal|reflexive|possessive
+which one is a sub-clausal negation:|that is impossible|they never try to win|Nothing happened
+In which reading strategy do students identify and fix problems with their understanding of the text?|monitoring|predicting|Elaborating|highlighting
+#1440|2|22-41
+Sally Shaywitz talked about two neural pathways for reading in the brain. In which side of the brain do these pathways reside?|left|front|right|back
+Which of the following steps begins the process of teaching fluency in reading?|guided modeling|collaborative learning|independent practice|direct instruction
+The ability to produce a cohesive coherent text out of a series of utterances is known as ..... competence.|discourse|grammatical|sociolinguistic|communicative
+Which of the following language teaching methods is most closely aligned to the behaviorist theory?|the Audio-lingual method|the natural method|the silent way method|the communicative method
+The direct method places emphasis on:|the target language|translation|memorization|the first language
+The ................ gives students the chance to have conversation where they receive meaningful input from teachers and other students. Which will in turn lead to acquisition of the grammatical rules and vocabulary of the second language.|interactionist theory|scaffolding theory|behaviorist theory|theory of comprehensible input
+In the early stages of language learning Arab learners may produce sentences such as: She has a smile beautiful instead of she has a beautiful smile. This can be explained as .....:|negative transfer|overextension|positive transfer|overgeneralization
+The type of language that a foreign learner creates based on his first language in the target language is known as:|interlanguage|intralanguage|crosslanguage|translanguage
+"The silent way" is a method used in teaching English as a second language. Using "The Silent way" means that..................|students speak more than their teachers.|teachers speak more than their students|students learn only through body language|teachers are not allowed to speak in the classroom.
+What do we call language that were originally pidgins, but over time have become the first language of many people|creoles|pidgins|dialects|vernaculars
+one downside of the web-based learning resources is that ...|they can be affected by technical problems|they overcome physical distance|they can be updated quickly and easily|they offer flexibility in time and location
+The combination of both on-line and face-to-face education is known as ............. :|blended learning|flipped classroom|mobile classroom|conventional learning
+Frank wants to give his intermediate school students homework to improve their vocabulary about Solar System. Which of the following is most likely to motivate students to do this assignment?|Going to the public library|using YouTube videos|listening to the radio|reading a book
+What type of learning objective is this? [by the end of this course, the student will be able to name three manners of articulation.|knowledge|Evaluation|application|comprehension
+Which of the following is the most adequate behavioral objective for a grammar lesson about the past simple tense? by the end of the lesson, students .............|will be able to use the past simple correctly|will be able to understand the past simple tense|will know when to use the past simple tense|will realize the importance of past simple tense
+The only approach that doesn't take students' unique abilities into consideration is ............. :|the grammar-translation method|cooperative learning|multisensory teaching|project-based assessment
+Which of the following teaching strategies promotes student engagement?|making learning real.|allowing less wait time|using the same activities|increasing teacher talk time
+To identify students' unique academic abilities teacher should:|conduct a diagnostic test|conduct progress test|ask students about their abilities|ask other teacher about students.
+Which of the following questions encourages students' critical thinking?|what is an alternative conclusion for Great Expectations?|when was Great Expectation published|who is the author of Great Expectations?|What are the major themes of Great Expectations
+Which teaching style encourages students to engage in self-directed learning experiences?|Facilitator|Expert|Delegator|Formal authority
+#1440|3|42-62
+............. test measures how much the students have learned of the recently taught material|progress|aptitude|placement|diagnostic
+Before planning a lesson, it is important to consider a number of factors. One of these factors is ....|understanding the educational and cultural background of the students|deciding the time allocated to each lesson|setting a proper grading system for each activity|designing task that can measure students’ understanding for the lesson
+Which of the following is Not considered a good practice of teaching grammar?|using non-contextualized grammar drills worksheets|accepting students’ “nonstandard” or “developmental” grammar|Focusing on how we combine words to make meaning|giving students a chance to practice grammar to internalize it
+Which of the following teaching theories is based on the coordination of language and bodily movements to motivate students to react to verbal input?|total physical response|the monitor model|the natural approach|dogme language teaching
+Teacher use ......... assessment at the end of a lesson to ensure that objectives are met:|formative|summative|diagnostic|indicative
+Which of the following topics can be written about in a “process” paragraph?|How to make a milkshake|your best summer vacation|sports games you don’t like|a person who changed history
+......... is a kind of an assessment where students collect samples of their works to track their progress during an academic year.|portfolio assessment|performance assessment|task based assessment|self-assessment
+In an ........., the students performance is compared to the set standard and analyzed to find out the quality of performance taking place.|evaluation|examination|assessment|observation
+During which of the following writing processes do students review and amend their writing?|editing|prewriting|publishing|drafting
+The skill of re-writing a text by maintaining the same idea, but with significantly different wording is known as.....;|paraphrasing|summarizing|outlining|quoting
+Which of the following is a subject-oriented writing style that is used when explaining how to do processes?|expository|descriptive|persuasive|narrative
+One of the general principles of course design is orientation. It entails.........;|brainstorming with colleagues and selecting course materials|checking whether the needs of the target group have been met.|evaluating materials in the light of accreditation standards.|monitoring lessons and selecting suitable teaching techniques.
+Allen adopts Audio Lingual Method [ALM] in his English classes. Thus, in his classes,......:|explicit grammatical rules are not provided|students’ language errors are tolerated.|students take multiple classes in a semester and each have unique structures, requirements, policies and expectations. This can result in an initial overwhelming feeling as students acclimate to their courses. However, there are many options available to help students feel more comfortable, in the task of building a clear, concise and welcoming course orientation.
+According to Krashen, what kind of input necessarily leads to the acquisition of a second language?|comprehensible|conversational|entertainable|instructional
+Historical linguistics is defined as the study of ....:|How language develops over time|How language is used in society|language in its cognitive function|language as it relates to the mind
+According to Noam Chomsky, .......... is a person’s underlying (subconscious) linguistic ability to create and understand sentences, including sentences they have never heard before?|competence|native speakership|performance|cognition
+Which of the following terms means that grammars of all language change over time?|Mutability|generality|Universality|interchangeability
+Which of the following applications can be good resource for documentaries?|YouTube|Sound cloud|Flashcard|WhatsApp
+The clause in the sentences “Noura is working on her homework” is....................:|declarative|interrogative|exclamative|imperative
+The reading teacher introduced his students to a short story where a wealthy boy was robbed by a poor man in Italy. Which of the following questions helps the students think critically?|How did the police catch the poor man at the end?|How did the mother react.|How plausible is the poor man’s story?|How did the boy feel about the robbery?
+#1440|4|63-81
+Which of the following theories argues that language learning is a process of linguistic imitation and habit formation?|The Behaviorist Theory|The Innatist Theory|The Cognitivist Theory|The Sociocultural Theory
+Which of the following learning activities would achieve the above aim (Aim: to give controlled practice of grammatical structures)?|completing a gap-fill grammar exercise in a workbook|exchanging workbook and checking their partner's work|discussing grammatical differences between Arabic and English.|playing a puzzle game based on grammar technical terms.
+Learning goals need to be SMART goals... Which of these five principles did Sami miss when he gave the following assignment instructions to his students? (You need to give a presentation on British spelling vs. American spelling, prepare three to four slides on that topic including 8 examples (each has half a point), use photos and videos if you like, and use Microsoft PowerPoint to produce on electronic file)|timely|Attainable|Realistic|Specific
+In which of the following teaching methods is the class taught in Arabic with little active use of English?|the grammar translation method|the informal method|the inductive method|the communicative method
+What type of learner has a preference for physical activity and information that is best encountered in tactile ways and through application in real-world activity?|kinesthetic|visual|auditory|Read/write
+Written lesson plans have many advantages for the teachers. Which of the following is NOT one of these advantages?|they can serve as formal evidence in case teachers are to be observed.|they can give teachers an idea about students' motivation and performance.|they can be used as a record or reminder of what has been taught.|they can help teachers improve their teaching for next semesters.
+Which of the following refers to how assessment measure what it is supposed to measure?|Validity|Usability|Reliability|Objectivity
+The extent to which the assessment task consistency yields the same results:|Reliability|Validity|Intensity|variability
+The teacher who starts with the presentation of a rule followed by examples in which the rule is applied resorts to... approach:|deductive|formal|declarative|inductive
+To look quickly through a reading passage to find something is called:|scanning|skimming|silent reading|comprehension
+The direct method places emphasis on...|Target language|Translation.|Memorization.|First language
+Role playing using for which activity?|Speaking|reading|listening|writing
+Nonlinguistic knowledge...|Context|Pragmatics|Semantic|Phonetics
+Amanda is going to take the train (early tomorrow):|adverb|preposition|adjective|noun
+The performance of language is known as:|Interactive knowledge|procedural knowledge|Declarative knowledge|Interpersonal knowledge
+All the following high thinking skills in Bloom taxonomy except:|List|Assess|Design|Plan
+Amal.......dinner by the time we arrived.|had prepared|Is preparing|prepare|has prepare
+Joining the initial part of word with the final part of another word to produce a new word:|Blending|Compound|Borrowing
+Which of the following applications can be best used in writing class?|Google translation|Snapchat|Instgram|Twitter
+#1441|1|1-20
+A term used to describe the possible harmful effects to the second language on the first language which usually results in a decrease of language proficiency from what was previously acquired. This term is language|attrition|shift|retention|acquisition
+Haitham, a Saudi boy, is learning English as a second language. Sometimes he says something like "pen blue or car white". This linguistic phenomenon is known as:|first language interference|grammar incompetency|ineffective grammar teaching|ineffective learning strategies
+A learner of English language approaches his teacher and says "give me a piece of paper". The learner's statement is best characterized as an error in:|register|article usage|conjugation|word order
+Which of the following is an indirect method of assessment:|course evaluation|final examination|class assignment|research project
+An assessment that is needed a prior to instruction is known as....... assessment.|diagnostic|formative|summative|norm-referenced
+When any assessment task fails to measure what it is set for, it lacks ....................|validity|reliability|regularity|consistency
+The extent to which the assessment task consistently yield the same result:|reliability|validity|intensity|variability
+....................is an activity where students collectively share their ideas before considering some of them more carefully:|brainstorming|summarizing|evaluation|planning
+A curriculum is considered.............. when it is organized around predetermined outcomes that learners will obtain as a result of instruction:|product-oriented|research-oriented|process-oriented|task-oriented
+Which of the following refers to providing students with an overview of the subject before going into specific details:|whole-to-part sequencing|unknown-to-known sequencing|known-to-unknown sequencing|part-to-whole sequencing
+a writing teacher asks the students to write about transportation problem in Riyadh. One student starts a sketch organizing all related ideas and information about the topic in a visual manner. What's this strategy called?|concept mapping|outlining|paraphrasing|summarizing idea
+when planning lesson activities, the time spent on each should be:|estimated|fixed|extended|unlimited
+Which type of writing is focused on exploration, reflection, and redrafting as its key aspects?|process writing|product writing|classical writing|new rhetoric writing
+What is the semantic relation between the two words 'male' and 'female':|antonymy|polysemy|metonymy|hyponyme
+Writing to learn" is a strategy to teach students how to................... :|represent their understanding|solve others' problems|communicate with the readers|accomplish the given task or assignment
+EFL teacher can increase their students' vocabulary and syntactical abilities through focusing on teaching:|affixes|synonyms|antonyms|homonyms
+the words like "commit a suicide", "little boy", "make a mistake" are:|collocations|lexical set|lexical words|compound words
+An important skill language teaching refers to the use of background information to understand reading passages:|schema activation|phonological processing|vocabulary recognition|syntactic processing
+In teaching listening, top-down strategies start with:|listening for the main idea|understanding every word|listening for specific details|recognizing word-order patterns
+Which of the following concepts refers to the scientific study of language and its structure:|linguistics|rhetoric|semantic|pragmatics
+#1441|2|21-36
+As language teachers, we cannot evaluate Computer Assisted Language Learning (CALL) software without also thinking of how this software will be:|used in the language learning and teaching process|used another language classroom in another context|used by CALL materials developers|used in designing other software
+Learning goals need to be SMART goals, (special, measurable, attainable, realistic, and timely). Which of these five principles did Mike miss when he gave the following assignment instructions to his students? (by tomorrow morning, you need to write five-pages report about five recent resume article on the history of English as a foreign language. You must visit the library and make use internet. Use illustrations if you like. Use Microsoft word to type the report. It must be your work, you may not copy from internet. Each page of the report = 2marks)|realistic|measurable|specific|timely
+Anxiety and self-restriction have an influence on learner's oral proficiency, these can be categorized as.......... Factors.|affective|cognitive|linguistic|social
+Saud designed a quiz to test his students' to fill in the most appropriate word to make a meaningful paragraph. He deleted random words from the paragraph and let the students provide their own. What type of test is this?|close test|word choice test|antonyms test|puzzle test
+Ali sometimes spends few minutes modeling on brief listening exercise which usually take a few minutes, but offer focused, concentrated practice:|intensive|extensive|informal|formal
+on of the theories of second language hypothesis argue that there is an age when learning a second language become more difficult. The specific term for this is known as the:|critical period|acquisition age|output period|input age
+........is a simplified form of speech formed out of one or more existing languages and used as a lingua franca by people who have no other language in common. Also known as an auxiliary language.|pidgin|slang|isogloss|creole
+........ is the relationship between parts of language and things outside the language (in the world)|reference|proposition|sense|utterance
+....... is a line on a map that marks the boundary between areas where language feathers are different.|Isogloss|style|accent|dialect
+........ is a type of natural language that developed historically from a pidgin and came into existence at a fairly precise point in time.|creole|slang|isogloss|Accent
+........ it means the degree to which a piece of discourse makes sense to readers & writer through the relevance and accessibility of its configuration of concepts, idea and theories:|coherence|cohesion= ties and connections that exist within texts|reference|ellipsis
+...... ways of inflecting words or deriving one word from another:|morphological processes|allomorph|morphemes|coalescence
+the word "misunderstanding" consists of morpheme(s):|4|2|3|5
+..........refers to what speakers know about the world. For example, what background knowledge is shared by the speakers is part of your epistemic knowledge:|social context|physical context|epistemic context|linguistics context
+Rubrics are used by the teachers to communicate assessment standards. They can be defined as:|a table that makes clear to students criteria against which their works will be assessment|a quick summary task in which students are asked to summarize important lesson or concepts.
+When students are in the early stages of writing, it is sensible that teachers emphasize that students should:|pay attention to fluency more than accuracy|pay attention to accuracy more than fluency|avoid exceeding the time allocated|avoid using very short sentences
+#1443|1|1-20
+It is most likely to notice gaps in L2 production, when learners .......|talk to others|watch TV|read a book|listen to music
+The communicative teaching method works best with students.|extroverted|anxious|nervous|introverted
+Which of the following topics can be written about in a "process" paragraph?|How to make a milkshake|Your best summer vacations|Sports games you don't like|A person who changed history
+Sherlock Holmes: Don't you ever read the Times, Watson? I've often advised you to (do so) if you want to know something. The phrase between brackets is called:|Substitution|ellipse|Repetition|Conjunction
+Which group of words below is auxiliaries?|may, can, should|this, that, me|very, too, maybe|before, inside, from
+To connect one piece of speech to another or to help a listener organizes and gives meaning to what is being said. This is called:|Discourse markers|process Elision|pairs Adjacency|Deictic expression
+Which of the following is an inflectional morpheme?|er in "taller"|or in "visitor"|less in "hopeless"|ment in "government"
+To assess language competence, the teacher can give his students a ................ assessment:|diagnostic|proficiency|placement|achievement
+Scaffolding can make language input more:|comprehensible|difficult|challenging|complicated
+The verbs (write, list, identify and name) are used to when used test learner's ----.|Knowledge level|Comprehension level|Application level|Synthesis level
+In a grammar class, the topic of the lesson is "temperature". The teacher discusses the different temperature Scales: Celsius and Fahrenheit. She shows a map of different cities around the world with their estimated temperature degrees in September. Students are supposed to practice the simple present tense.\n11. Which of the following is the methodology applied in the classroom?|Task-based approach|Audiolingual method|Content-based approach|Grammar-translation method
+In a writing lesson, students are asked to write a process essay. The teacher distributes worksheets with empty ............... to be used in the outline phase.|cycle graphs|Venn diagrams|mind maps|T-chart
+L2 learners with dyslexia need to ............... in order to understand a text.|Improve word recognition|read aloud|use a dictionary|skip difficult words
+In teaching reading, comprehension strategies are employed to allow L2 learners to use their logic.|interpretive|literal|applied|affective
+Current communicative and task-based approaches to teaching L2 speaking have been modified to integrate fluency and .........|accuracy|vocabulary|speed of production|native-like pronunciation
+In essays, introductions should be ....|engaging|detailed|irritating|confusing
+What is the mistake in listing the following as a learning outcome? “Students will be aware of the importance of proper grammar.”|There is no way to measure this knowledge|It is too specific and does not challenge students.|It is too long and cannot be attained in one course|The objective does not meet the needs of the students
+Which of the following is LEAST relevant when choosing videos to teach students|length and complexity|Authentication of material|Cultural appropriateness|values English of Prototypical
+Which of the following is best used to expand EFL learners’ vocabulary size in a reading class:|English-English dictionary|rhythm dictionary|phonetic dictionary|English-Arabic dictionary
+Assessment is used at the end of a term, a semester, or a year to assess how much has been achieved by students. It is usually carried out by using more formal tests.|Summative|Needs|Formative|Diagnostic
+#1443|2|21-40
+Which of the following types of competence refers to knowing what to say and how to say it appropriately based on the situation?|Communicative|Phonetic|Phonological|Morphological
+The learning ...... is a clear statement of what the students are expected to learn.|objective|technique|strategy|design
+An L2 learner may experience (..................) in which incorrect language becomes a habit and cannot be easily corrected.|fossilization|laziness|a plateau|loss of interest
+How many lexemes in following list of words: (wolf-wolves- grill- grilling - shade)|3|5|4|6
+Miss Sara has a few blind students and wants to convert a printed book into an editable document to be read by Braille. She needs a/an|Optical Character Recognition|Portable Document Format|Text Content Analyzer|Speech Recognition program
+Silent reading strategy is used to improve learners|Imagination|accuracy|fluency|pronunciation
+Teachers can use topics from ...... to make language learners more relevant to their students.|social media|Classical literature|academic journals|technical reports
+Using a minimal pair such as.............can help Arabic learners English recognize the differences between familiar and unfamiliar sound.|Van and Fan|Tin and Tent|Men and ban|Lamb and Lamp
+Teaching critical thinking skills can help the students learn to:|distinguishes between facts and opinions|skim text for main ideas|scans the text for specific information|answer comprehension questions
+Task-based, theme-based and content-based instructions are examples of ....|integrative teaching|autonomous learning|teacher-centered approach|students-centered approach
+L2 listeners can be taught strategies to compensate for incomplete understanding or missed linguistic input. Consistent use of these strategies alongside L2 listening comprehension tasks is more effective than teaching listening skills alone. Which of the following is Not considered a strategy?|listening for Planning|Evaluating comprehension|Listening to non-authentic material|Identifying comprehension difficulties
+I can see the sea from the window in my living room the underlined words are ....|Homophones|Homonyms (Bank)|Allophones|Synonyms
+"previously " meanwhile", and " afterwards" are examples of connectives.|temporal|comparative|causal|listing
+are lexical morphemes.|Verbs|Articles|Prepositions|Conjunctions
+The study of sound production is known as.............. phonetics.|articulatory|auditory|acoustic|Forensic
+In order to increase students' motivation, teachers should......|Engage students in choosing / making goals|Give them an easy assessment|Ask colleagues for help|Plan goals before the beginning of the term
+Clauses that start with since and before are:|subordinate|Independent|comparative
+Which of the following is considered a synchronous tool when teaching online:|Skype|Wiki|Blogs
+Which stage in writing that doesn't need much attention to the accuracy of your writing?|drafting|editing|revising|publishing
+In Krashen's input theory (i+1), the (i) represent:|competence|performance|output|production
+#1443|3|41-61
+Verbs such as assume, judge, approve and support are used to formulate......... learning objectives.|Cognitive|Physical|Affective|Skill
+Flashcards contain .......|prompts or questions on one side and information or answers on the other|very short sentences with highlighted words to focus on new vocabulary|pictures showing an activity with detailed descriptions printed on one section|new word printed in bold text with detailed dictionary definitions & example sentences.
+Utterance is a ........... communication|verbal|physical|aural|logical
+An important part of a paragraph in which the main idea of the paragraph is restated.|closing sentence|topic sentence|heading|draft
+Krashen's famous Monitor Model of Language acquisition includes five hypotheses. One of these hypotheses distinguishes the subconscious process of acquiring a first language in children from the conscious deliberate process of language learning in adults. This hypothesis is the ...........|Acquisition vs. Learning|Input Hypothesis|Natural Order Hypothesis|Affective filter hypothesis
+What is Not true about English and Arabic?|Arabic and English are morphologically the same|Arabic is a Semitic language|English and Arabic are from different language families
+Teaching online classes as well as face to face classes where the teacher and the students must be physically present in the same place is known as:|Blended learning|CALL|MALL|Virtual learning
+What is the main sentence in a paragraph called:|Topic sentence|Thesis statement|Closing sentence
+What are the main components of an essay?|Introduction, body paragraphs, conclusion|Thesis statement, body paragraphs, conclusion|Body paragraphs, supporting sentences, conclusion
+According to Krashen, learners can learn best when they are highly motivated and confident. This is known as................. hypothesis.|affective filter|input monitor|natural order|the acquisition-learning
+What kind of writing is that when the teacher provides the students with an outline, structure, or vocabulary to use in his essay.|Guided|Controlled|Free|Open
+The process whereby the instructional content is selected and organized is called:|Syllabus design|Syllabus evaluation|Curriculum assessment|Curriculum analysis
+Which approach of teaching that focuses on the right of each learner to be taught in a way that is tailored to the individual learning needs?|Differentiated learning|Independent learning|Task-based learning|Project based learning
+............... is known as a systematic process of determining the merit, the value and the worth of a learning process based on a pre-defined set of standards or criteria.|Evaluation|reflection process|implementation|application
+To help students to understand the part of speech ...|words order|syllabic order|letter order|phonetic order
+Which learning theory that claims the brain of the human being is a (blank slate)?|Behaviorism|Cognitivism|Constructivism|Humanism
+............... is a production of actual utterance.|Performance|Competence|Interference|interlanguage
+.... listening allows listener to analyze common messages before accepting or rejecting it.|critical|selective|therapeutic|appreciative
+In EFL listening class, learners are asked to guess the meanings of the new words using the context. This is called:|inferring meaning|listening for gist|listening for detail|predicting meaning
+Speaking can be difficult for beginners, yet repetition can make it easier, which of the following can serve the instructional purpose.|story-retelling|debate|discussion|presentation
+#1443|4|62-74
+In the assessment of ......., students are required to know the meaning of the word, it's pronunciation, spelling, it's part of speech and it's usage.|vocabulary|grammar|speaking|reading
+Communication that is based on speaking interaction places on:|successful verbal interaction|native-like pronunciation|the use of slang and colloquial language|the use of accurate and correct language
+..............is a reading method in which learners say a word and pick up into phonemes:|segmenting|blending|amalgamation|integration
+Which strategy should your students use if you give them the following instruction "Identify the main idea of the reading passage"?|listening for gist|listening for detail|inferring meaning|predicting meaning
+One of the following is used for visual tasks, words or concepts linked to and arranged around a central concept or subject:|mind map|journal|portfolio|case study
+Which of the following tasks can be used to assess listening skills?|listens for pronunciation|spill words correctly|skim for supporting idea|summarizes through speaking and writing
+...........learners usually make lists, organize themselves and try to find the idea or relationship between the puzzles.|logical|verbal|interpersonal|naturalists
+When teachers select resources to supplement their curriculum, the main aspect they should take into consideration is that the material .......|fulfils learning goals|is an electronic format|meets the students' expectations|is fun and entertaining
+For a vocabulary lesson on fruits and vegetables, which of the following is a good learning objective?|By the end of the lesson, the students are expected to use words about fruits and vegetables in sentences.|By the end of the lesson, the students will identify different types of foods?|By the end of the semester, the students are expected to describe international types of fruits.|By the end of the semester, the students are expected to label common fruits and vegetables.
+When the teacher introduces tasks that help the learners take control of their learning, she is helping them develop their:|autonomy (take control)|aptitude|relationship|dependence
+To build more connection with the needs and interests of their students, the teacher can .........|engages students in the goal setting process|chooses easy criteria assessment|plans the lesson before the start to the term|asks other teachers to help in the design language instruction
+When Arabic learners of English produce sentences such as (that is the man whom I met him), this is due to .........|negative transfer|negative error|pragmatic error|positive transfer
+...........is a form of language instruction where learners are formed into small groups to complete tasks together.|cooperative learning|grammar-translation method|communicative approach|direct method
+#1444|1|1-20
+An L2 learner may experience ............ in which incorrect language becomes a habit and cannot be easily corrected|fossilization|laziness|a plateau|loss of interest
+English is a............ language|Germanic|Celtic|Semitic|Hellenic
+The difference between the American language and the British language is ............|vocabulary|writing|reading|grammar
+"Previously, meanwhile and afterwards" are examples of ......... connectives|temporal|listing|casual|comparative
+The Natural Approach to language acquisition developed by............pays little attention to error correction|Stephen Krashen|Dell Homes: states that linguistic competence only is not capable of producing effective communication but there is a need of social context|Lyv Vygotsky|Noam Chomsky
+How many sounds are there in the word "sigh"|2|1|3|4
+A sentence with two subordinate clauses and one independent clause is............|complex|simple|compound|complex-compound
+Which of the following is a lexical morpheme|cat|for|plural -s|past tense ed
+Which of the following is best used to expand EFL learners' vocabulary size in a reading class ........|English-English dictionary|rhythm dictionary|phonetic dictionary|English-Arabic dictionary
+Silent reading strategy is used to improve learners'..|imagination|accuracy
+The verbs (write, list, identify and name) are used to test learner's:|knowledge level|comprehension level|application level|synthesis level
+__________ is a reading method in which learners say a word and pick up phonemes into:|Segmenting|Blending|Amalgamation|Integration
+"The cat is hiding under the table". The phrase "the table" is the __________ of the sentence.|object of preposition|predicate|direct object|adjective clause
+__________ is one of the last steps of the writing process:|proofreading|drafting|free-writing|revising
+Which graphic organizers would be most helpful when comparing and contrasting ideas or objects?|Venn diagram|KWL table 3|Flowchart|Mind map
+A teacher instructed students to draw a map then he asked them to write directions, this (activity or method) is __________:|communicative|repetition|substitution|dynamic
+Objectives should be __________:|Realistic|General|Broad|Perceptual
+EFL Students from collectivist cultures may have troubles with __________:|asking questions|doing research|doing homework|taking exams
+Mr. Adel wants to give an online course to his students. Which program helps in delivering, administering, and track education courses?|Blackboard|Trados|Dueling|Hot Potato
+To encourage learners to become autonomous and responsible learners, they need to __________:|look for resources|work in groups|work in pair|give more presentations
+#1444|2|21-40
+Which group of words below is auxiliaries?|may, can, should|this, that, me|very, too, maybe|before, inside, from
+Adjacency pair and discourse markers are most useful in __________ skill:|speaking|listening|writing|reading
+__________ would help teachers align curricula, teaching methods, learning resources, and assessment methods.|Defining learning objectives|Selecting textbooks|Creating lesson plans|Choosing teaching activities
+The suffix (en) in (children) comes from:|old English language|phonological|grammatical|borrowing from another language
+A compound sentence has at least two...........that are connected by a conjunction|independent clauses|verb phrases|noun phrases|non-finite clauses
+The basis for bottom-up processing in EFL listening lessons is the learners'........... competence.|grammatical|strategic|discourse|sociolinguistic
+Saad made a mistake and corrected it by himself while speaking. This phenomenon is called or explained as ......|meta-linguistic awareness|performance|cultural awareness|lack of competence
+Introducing students to................... can help them make decision about the appropriate tense, vocabulary and register when use writing an essay|text|grammar|sentence types|parts of speech
+Distributing............. helps teachers inform students of the expected outcomes.|syllabus|schedule|textbook|worksheets
+For a vocabulary lesson on fruits and vegetables, which of the following is a good learning objective?|By the end of the lesson students are expected to use words about fruits and vegetables in sentences|By the end of the lesson, students will identify different types of foods.|By the end of the semester the students are expected to describe international types of fruits|By the end of the semester the students expected to label common fruits and vegetables
+............ is a teaching method developed by the Bulgarian psychiatrist Georgi Lozanov.|Suggestopedia|Eclectic Method|Direct Method
+I can see the sea from the window in my living room. The underlined words are ..|homophones|homonyms|allophones|synonyms
+Which of the following topics the teacher can use to ask his students to write a paragraph using future tense?|planning for summer holiday|last weekend party|current events in the country
+Difference between first language and second language can lead to ....................|fossilization|bilingualism|native level of Pronunciation
+The teacher can ............ to build more connection with the needs and interests of their students.|engage students in the goal setting process|plan the lesson before the start to the term|ask other teachers to help in the design language instruction|choose easy assessment criteria
+..........is a production of actual utterance|Performance|Competence|Interference|Interlanguage
+Which of the following is not suitable in teaching practice to enhance L2 'motivation'?|Correcting every mistake for accuracy|Making U-shape seating arrangements|Total use of L1 when the instructions are misunderstood|Engaging pair-group work
+Testing has an impact on teaching and learning whether negative or positive which is referred as...|wash-back|reflection|summative|implementation
+What are the main components of an essay?|Introduction, body paragraphs and conclusion|Thesis statement, body paragraphs and conclusion|body paragraphs, supporting sentences and conclusion
+An application student can use to cooperate and write an assignment:|Google docs|Adobe acrobat|Microsoft publisher
+#1444|3|41-60
+Which test is used to test potential|Aptitude|Placement|Diagnostic|Achievement
+Objectives should be?|Realistic|General|Broad|perceptual
+In reading passage entitled “healthy coffee”, students are asked to write advantages and disadvantages in a table. This refers to ……… skill.|intensive reading|scanning|skim
+………. helps to know the meaning of the word through reading.|Spelling|Syllable|Sense
+…………… is used when a student works with a teacher or more advanced student.|scaffold|alignment
+Pre-writing activities involve…………|free writing|drafting|revising|proofreading
+Teacher gives his students a chart with these words (train-rain-brain) and another chart of these words (glass-class-brass). He tries to develop them in …|phonetics|syntax|semantics|morphology
+In EFL listening class, learners are asked to guess the meanings of the new words using the context. This is called ……… .|inferring meaning|listening for gist|listening for detail|predicting meaning
+Placing emphasis on L2 learners' expression of their opinions in their L2 writing is known as ......|voice tone =|style|genre|mood
+Ahmad is an Arab student who has a problem in differentiating the sounds [b] and [p] in English. This is because [b] and [p] are ……………….in Arabic|not distinctive phonemes|homophones|separate sounds|Orthographically similar
+In which of the following phases do teachers have the opportunity to consider the success of the learning process used and to make modifications to subsequent teaching?|Reflection|preparation|Administration|Implementation
+In a writing lesson, students are asked to write a process essay. The teacher distributes worksheets with empty……………to be used in the outline phase|cycle graph|Venn diagram|mind maps|.D.T- charts
+Which of the following practices discourage students participation in the class?|Giving them immediate criticism|Making participation optional|Giving anonymous feedback|Linking participation to grades
+A teenage learner’s difficulty in pronouncing certain sounds of a foreign language is most likely attributed to ..........................|self-consciousness|physical difficulties|learning disabilities|stress
+What is not suitable in teaching practice to enhance L2 learners’ motivation?|Correcting every mistake for accuracy|Making U-shape seating arrangements|Engaging pair-group work|Total use of L1 when the instructions misunderstood
+One kind of essay where you employ logic and evidence to convince a reader to accept your point of view. This refers to a/an...... essay.|persuasive|narrative|expository|descriptive
+To measure the highest level of critical thinking, you should ......|use the difference between the past tense and the present continuous. "Evaluate"|answer who and what questions|study a rule and then form examples
+Grammarly program is used in .......................... skill.|writing|speaking|listening|reading
+Listening allows the listener to analyze common messages before accepting or rejecting it. This refers to ...... listening.|critical|selective|therapeutic|appreciative
+Which of the following tasks can be used to assess listening skills?|Summarize|Spell words correctly|Listen for pronunciation|Skim for the main idea
+#1444|4|61-63
+Learning objectives of the course should be at .......|at the beginning of the lesson|at the beginning of the course|at the end of the lesson|give them more task
+According to Krashen, learners can learn best when they are highly motivated and confident. This is known as .......................... hypothesis|an affective filter|an input monitor|a natural order|the acquisition of learning
+To help you guess an approximate meaning of unfamiliar words is ..........................|syllable|length|sense|spelling
+#1445|1|14-33
+Teachers usually activate students' background knowledge about a topic through ........... activities.|The warm-up|Collaborative|Problem-solving|Challenging
+In ____ lesson, students practice using "hence," "in addition", and "beside" in their writing.|Transitions word|Essay organization|Outline creation|Creative writing
+In the early stages of language acquisition, what is a characteristic feature commonly observed?|Limited production|Nodding yes or no|Advanced syntactical structures|Fluent conversation
+The main purpose of teaching speaking is to teach students efficient ............. .|Communication|Grammar|Enunciation|Pronunciation
+According to Krashen, learners can learn best when they are highly motivated and confident. This is known as ............. hypothesis|An Affective filter|An input monitor|A natural order|The acquisition of learning
+The linguistic theory which suggests that all languages share a model of principles and basic properties is called....|Universal Grammar|Systemic Grammar|Input Hypothesis|Competition Model
+Cornell method is a ........... technique used in listening classes|Note-taking|Previewing|Summarizing|Paraphrasing
+The combination of both online and face-to-face education is known as .............|Blended learning|Exclusive online learning|Conventional learning|Technological isolation
+Which one of the following is not applicable to communicative competence?|The knowledge of linguistic competence is the same as communicative competence|Effective use of language in social context.|The ability to be appropriate, to know the right thing at the right time|The ability to produce sentences for communicative effect.
+L2 instruction ideally focuses on what:|Teaching the four skills together at different levels|Teaching speaking and listening, then reading and writing|Speaking and writing, then reading|Speaking and reading, then writing
+Within the Communicative Language Teaching approach, ............. competence is not a Communicative competence.|Integrative|Discourse|linguistic|Strategic or sociolinguistic
+........... method overlooked speaking skill?|Grammar Translation Method|Communication method|Direct method|Audiolingual
+Language is a/an ........ system of vocal symbols.|Arbitrary|Rational|Logical|Small
+An activity that best helps practice skimming is ........................|Overviewing a chapter|Summarizing|Comparing two text|Reporting on an article
+Activities which elicit physical action from the students are known as ........................|Imperative drills|Pair-work activities|Group-work activities|Conversational dialogues
+............. Motivation is an inner drive for students to engage in an activity for its own sake because it is interesting and satisfying in itself:|Intrinsic|Extrinsic|Intensive|Exhaustive
+.................... is also known as the natural method. It was developed as a reaction to the grammar-translation method|Direct Method|Silent Way|Communicative Method|Audiolingual Method
+Arab student from another culture does not know the word "fish"; he describes it as "Animal live in the water". he/she uses.............|Strategic competence|Semantic competence|Grammatical competence|Communicative competence
+C-test is used to assist which skill?|Reading|Writing|Speaking|Listening
+Integrative test items have only one set of correct responses and therefore.................|Could be scored reliably and rapidly|Could be scored reliably and slowly|Could be scored unreliably and slowly|Could be scored unreliably and rapidly
+#1445|2|34-53
+Co-constructing rubrics with learners allows them to:|view assessment as an effective educational tool|set the easiest possible standards to...|feel confident in their language abilities.|feel insurance
+Closed-ended questions are designed: ------------|To ensure objectivity|To encourage creativity|To discuss arguments|To express opinions
+............. is a grammatical device used in writing and speech to connect ideas by referring back to something previously mentioned. For example, "the movie had a great plot twist. It really surprised the audience." The pronoun "it" is|anaphoric|cataphoric|inferring|repetition
+In a reading class, a teacher divides a reading passages to his students. Students read their assigned section carefully, taking notes, highlighting key points, and preparing to explain it to others.|jigsaw|gamification|word puzzle|brainstorming
+A teacher asks his students to write in Microsoft Word and to make sure their word spelling is correct. Which tool do they need?|spelling checker|word count|translate|thesaurus
+This activity combines practicing your L2 (second language) with fun and entertainment|role playing|discussion|problem-solving|debate
+Dementia is a general term that represents a group of diseases and illnesses that affect your thinking, memory, reasoning, personality, mood and behavior. The decline in mental function interferes with your daily life and activities. Its estimated that about 50% of people age 85 and older have dementia. Current medications may help slow the mental decline.\nWhat do you think the next paragraph will be about? This question is about which strategies?|anticipating|comprehension|scanning|skimming
+The difference between Arabic and English is that the Arabic language is additive, generalization-oriented, repetitive, while English is nonadditive, text-based, and specific.|cohesion|Grammar|morphology|Orthography
+Students failed in pronouncing of these sounds /f/ and /v/ due to ............|negative transfer|positive transfer|overgeneralization|error avoidance
+A learner writes this sentence "I have teached for two years" the source of the mistake is:|overgeneralization|error avoidance|negative transfer|positive transfer
+The critical thinking skills are compatible with __________ activities.|problem solving|brainstorming|classifying|role play
+Group-based activities and peer work are fantastic ways to enrich students' __________.|interpersonal skills|knowledge|dependence|intrapersonal skills
+Which theory emphasizes the influence of place and local context in writing?|Ecological Theory (Urie Bronfenbrenner)|Cognitive Theory|Sociocultural Theory|Formalist Theory
+The journalist works to achieve success to get a promotion. What kind of motivation is this:|instrumental|intrinsic|extrinsic|integrative
+Which one is the principle of direct method in teaching?|use only the target language|grammar is learned deductively|explicit grammar is used|learning without analysis
+Consonant clusters like (scr-, str-, ...) can be difficult for Arabic learners of English due to __________.|this system does not exist in their L1|they are not pronounced in their language|they haven't practiced the clusters|they don't separate the cluster into individual sounds (s-cr, s-tr)
+Metaphors and figures of speech are used more in __________ writing.|descriptive|reflective|narrative|expository
+"You can come to the party tonight, or you can stay home and relax". This is a __________.|compound sentence|complex sentence|compound-complex sentence|simple sentence
+__________ has less focus in Arabic than in English. That is why Arab students make run-on sentences.|punctuation|grammar|cohesion|orthography
+The teacher first presents students with a variety of sentences and examples then the teacher guides students to identify patterns in the example. This help in figuring out the underlying rule.|inductive way|deductive way|simulation|collaboration
+#1445|3|54-54
+A collection of images charts and minimal texts that gives an understanding overview of a topic in one page:|infographic|PowerPoint|prezi|keynote
+`;
+const LIC = {id: 'lic', name: 'Professional License', tag: 'License', icon: '\u{1F393}', color: '#5f3dc4', desc: 'Professional License exam questions, by year'};
+const LIC_YEARS = [1434, 1435, 1436, 1437, 1438, 1439, 1440, 1441, 1443, 1444, 1445];
+const LIC_COLORS = ['#5f3dc4', '#1769c2', '#0a8f6a', '#c92a2a', '#e8590c', '#d6336c', '#0c8599', '#7b61ff'];
+const licSkills = () => LIC_YEARS.map((y, i) => ({id: 'y' + y, icon: '\u{1F393}', name: String(y), color: LIC_COLORS[i % 8], how: 'Choose the right answer.'}));
+function ensureLic() {   // true when something was added (then save)
+  let ch = false; if (!state.levels.lic) { state.levels.lic = {lessons: [], skills: {}}; ch = true; }
+  const L = state.levels.lic; if (!Array.isArray(L.lessons)) { L.lessons = []; ch = true; } if (!L.skills) { L.skills = {}; ch = true; }
+  LIC_YEARS.forEach(y => { if (!Array.isArray(L.skills['y' + y])) { L.skills['y' + y] = []; ch = true; } });
+  if ((L.v || 0) < 1) {   // v1: added once (the teacher may delete or edit them later); fixed ids, so scores follow the student
+    LIC_DATA.trim().split(/\n(?=#)/).forEach(part => {
+      const [head, ...rows] = part.trim().split('\n'), [y, no, range] = head.slice(1).trim().split('|'), sk = L.skills['y' + y], id = 'lic' + y + 'p' + no;
+      if (!sk || sk.some(s => s.id === id)) return;
+      const items = rows.map(r => { const [q, ...o] = r.trim().split('|'); return KP(q.replace(/\\n/g, '\n'), ...o); });
+      sk.push({id, ...KSET(`Professional License ${y} \u00B7 Part ${no} (questions ${range.trim()})`, 'pick', items, {how: 'Choose the correct answer.'})});
+    });
+    L.v = 1; ch = true;
+  }
+  return ch;
+}
+function renderLicense() {
+  if (ensureLic()) save();
+  const tiles = licSkills().map(s => { const a = state.levels.lic.skills[s.id], d = a.filter(x => skillBest[x.id] !== undefined).length, q = a.reduce((n, x) => n + skCount(x), 0);
+    return `<a class="pxtile" href="#/skill/lic/${s.id}" style="--c:${s.color}"><span class="pxi">${s.icon}</span><b>${s.name}</b>
+      <small>${a.length ? `${a.length} test${a.length === 1 ? '' : 's'} \u00B7 ${q} question${q === 1 ? '' : 's'} \u00B7 ${d} done` : 'Coming soon'}</small><span class="btn sm" style="background:${s.color}">Open \u2192</span></a>`; }).join('');
+  app.innerHTML = `<div class="crumbs"><a href="#/">Home</a> \u203A Professional License</div>
+  <div class="banner photo slim" style="--ac:${LIC.color};--img:url(photos/lessons.jpg)"><div class="bi">\u{1F393}</div><div><h1>Professional License</h1><p>Choose a year, then a test.</p></div></div>
   <div class="pxtiles">${tiles}</div>`;
 }
 // ===== Headway 2: the teacher's worksheets for the course book, one section for each unit. =====
@@ -16882,7 +17642,7 @@ function bindMcqUpload(lid, sk, sets) {
       ${ok.length ? `<button class="btn sun" id="mqAdd">➕ Add ${ok.length} question${ok.length === 1 ? '' : 's'} as a new test${bad.length ? ' (skip the others)' : ''}</button>` : ''}`;
     if ($('#mqAdd')) $('#mqAdd').onclick = async () => {
       const items = ok.map(x => KP(x.q, x.opts[x.right], ...x.opts.filter((_, k) => k !== x.right)));
-      const s = {id: uid(), title: $('#mqTitle').value.trim() || `${/^u\d+$/.test(sk) ? (lid === 'health' ? 'Health Unit ' : lid === 'ev2' ? 'Evolve 2 Unit ' : lid === 'ev1' ? 'Evolve 1 Unit ' : lid === 'hdw2' ? 'Headway 2 Unit ' : 'Headway 1 Unit ') + sk.slice(1) : sk === 'reading' ? 'Reading' : 'Grammar'} test ${sets.length + 1}`, type: 'pick', items};
+      const s = {id: uid(), title: $('#mqTitle').value.trim() || `${/^[uy]\d+$/.test(sk) ? (lid === 'lic' ? 'Professional License ' : lid === 'health' ? 'Health Unit ' : lid === 'ev2' ? 'Evolve 2 Unit ' : lid === 'ev1' ? 'Evolve 1 Unit ' : lid === 'hdw2' ? 'Headway 2 Unit ' : 'Headway 1 Unit ') + sk.slice(1) : sk === 'reading' ? 'Reading' : 'Grammar'} test ${sets.length + 1}`, type: 'pick', items};
       const tx = $('#mqText') ? $('#mqText').value.trim() : ''; if (tx) s.text = tx;
       sets.push(s); await save(); toast(`Added: ${s.title} (${items.length} questions)`); go(`#/skill/${lid}/${sk}/${sets.length}`); }; };
   $('#mqFile').onchange = async e => { const f = e.target.files[0]; if (!f) return;
@@ -16902,8 +17662,9 @@ function renderSkill(lid, sk, n) {
   if (lid === 'health' && ensureHealth()) save();
   if (lid === 'ev1' && ensureEv1()) save();
   if (lid === 'ev2' && ensureEv2()) save();
+  if (lid === 'lic' && ensureLic()) save();
   const L = LV(lid), S0 = skillsFor(lid).find(s => s.id === sk);
-  if (!L || !S0 || !(SK_LEVELS.includes(lid) || lid === 'px' || lid === 'step' || lid === 'hdw1' || lid === 'hdw2' || lid === 'health' || lid === 'ev1' || lid === 'ev2') || !state.levels[lid].skills) return go(lvHref(lid));
+  if (!L || !S0 || !(SK_LEVELS.includes(lid) || lid === 'px' || lid === 'step' || lid === 'hdw1' || lid === 'hdw2' || lid === 'health' || lid === 'ev1' || lid === 'ev2' || lid === 'lic') || !state.levels[lid].skills) return go(lvHref(lid));
   const sets = state.levels[lid].skills[sk] || (state.levels[lid].skills[sk] = []), T = mode === 'teacher';
   if (/^L\d+$/.test(n || '')) return skLessonPage(lid, S0, sets, +n.slice(1));
   if (n === 'body' && lid === 'f1' && sk === 'vocabulary') return skBodyMapPage(lid, S0);
@@ -16911,7 +17672,7 @@ function renderSkill(lid, sk, n) {
   if (n && sets[n - 1]) return skRunSet(lid, S0, sets, n);
   const quick = sets.map((s, i) => [s, i]).filter(([s]) => !s.lesson), ls = skLessons(sets);
   app.innerHTML = `<div class="crumbs"><a href="#/">Home</a> › <a href="${lvHref(lid)}">${L.name}</a> › ${S0.name}</div>
-  <div class="banner photo slim" style="--ac:${S0.color};--img:url(photos/${lid === 'px' || lid === 'step' || lid === 'hdw1' || lid === 'hdw2' || lid === 'health' || lid === 'ev1' || lid === 'ev2' ? 'lessons' : 'level-' + lid}.jpg)"><div class="bi">${S0.icon}</div><div><h1>${S0.name}</h1><p>${L.name} · ${S0.how}</p></div></div>
+  <div class="banner photo slim" style="--ac:${S0.color};--img:url(photos/${lid === 'px' || lid === 'step' || lid === 'hdw1' || lid === 'hdw2' || lid === 'health' || lid === 'ev1' || lid === 'ev2' || lid === 'lic' ? 'lessons' : 'level-' + lid}.jpg)"><div class="bi">${S0.icon}</div><div><h1>${S0.name}</h1><p>${L.name} · ${S0.how}</p></div></div>
   <div class="skbar">${skillsFor(lid).map(s => `<a class="btn sm ${s.id === sk ? '' : 'ghost'}" href="#/skill/${lid}/${s.id}" style="${s.id === sk ? `background:${s.color}` : ''}">${s.icon} ${s.name}</a>`).join('')}</div>
   ${S0 ? `<div class="rsearch" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0"><button class="btn sm ghost" id="rsBtn" aria-label="Search this section" title="Search this section">🔍 Search</button><input class="in" id="rsIn" type="search" placeholder="Search by title or by a word…" aria-label="Search this section" autocomplete="off" style="display:none;flex:1;min-width:200px;max-width:380px"><span class="lbl" id="rsCount"></span></div>` : ''}
   ${isLvSec(lid, sk) ? stepChooser(lid) : ''}
@@ -16921,7 +17682,7 @@ function renderSkill(lid, sk, n) {
       return `<a class="sklesson" href="#/skill/${lid}/${sk}/L${j + 1}" style="--c:${S0.color}${lock ? ';opacity:.55' : ''}"><span class="sklnum">${lock ? '🔒' : isQuiz(t) ? '📝' : esc(x.n || String(j + 1))}</span><div><b>${esc(x.name)}</b><small>${a.length} exercise${a.length === 1 ? '' : 's'} · ${d} done</small>
         <div class="sklbar"><i style="width:${Math.round(d / a.length * 100)}%"></i></div></div></a>`; }).join('')}</div>` : ''}
   ${lid === 'f1' && sk === 'listening' ? skF1ListenHTML() : ''}
-  ${T && (lid === 'px' || lid === 'step' || lid === 'hdw1' || lid === 'hdw2' || lid === 'health' || lid === 'ev1' || lid === 'ev2') && sk !== 'listening' ? mcqUploadHTML(sk) : ''}
+  ${T && (lid === 'px' || lid === 'step' || lid === 'hdw1' || lid === 'hdw2' || lid === 'health' || lid === 'ev1' || lid === 'ev2' || lid === 'lic') && sk !== 'listening' ? mcqUploadHTML(sk) : ''}
   ${T ? skAddToolHTML(sk) : '<div class="note">🧑‍🏫 Teachers: switch to <b>Teacher</b> mode (top right) to add or edit activities.</div>'}`;
   app.querySelectorAll('[data-go]').forEach(el => el.onclick = e => { if (!e.target.closest('button')) go(el.dataset.go); });
   if (isLvSec(lid, sk)) bindStepChooser(() => renderSkill(lid, sk), lid);
@@ -17326,13 +18087,18 @@ function skQuizRun(lid, S0, sets, n, set) {
     if (!s) { clearInterval(iv); finish(true); } }, 500);
   bindMusic(true); bindFxBtn(); Tune.start(); if (T) bindSkEditor(lid, S0, sets, n, set); skDraftSave();
 }
+function licTimerText(set, st) {   // the Professional License timer: time left while you answer, time used after you check
+  const mm = ms => { const s = Math.max(0, Math.round(ms / 1000)); return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); };
+  if (st.checked) return `\u23F1\uFE0F Time used: ${mm((st.tEnd || Date.now()) - (st.t0 || Date.now()))} of ${set.items.length}:00`;
+  return `\u23F1\uFE0F Time left: ${mm(set.items.length * 60000 - (Date.now() - (st.t0 || Date.now())))}`;
+}
 function skRunSet(lid, S0, sets, n) {
   const L = LV(lid), T = mode === 'teacher', set = isLvSec(lid, S0.id) ? stepView(sets[n - 1], lid) : sets[n - 1];
   if (isLvSec(lid, S0.id) && !set.items.length) { app.innerHTML = `<div class="crumbs"><a href="#/">Home</a> › <a href="${lvHref(lid)}">${L.name}</a> › <a href="#/skill/${lid}/${S0.id}">${S0.name}</a></div>${stepChooser(lid)}<div class="note">This test has no ${stepChoice(lid)} questions. Choose another level.</div>`; bindStepChooser(() => skRunSet(lid, S0, sets, n), lid); return; }
   if (SK.key !== set.id || SK.n !== set.items.length || SK.type !== set.type) { SK = skNew(set); SK.n = set.items.length; SK.type = set.type; }
   if (set.lesson) { const j = skLessons(sets).indexOf(set.lesson) + 1, need = lockedBy(lid, S0.id, sets, j); if (need) return skLockedPage(lid, S0, sets, j, need); }
-  const stepReading = (lid === 'step' || lid === 'hdw1') && S0.id === 'reading';   // STEP reading: a normal exam page (the text, then all the questions), not the game
-  if ((lid === 'px' || lid === 'step' || lid === 'hdw1' || lid === 'hdw2' || lid === 'health' || lid === 'ev1' || lid === 'ev2' || isQuiz(set.lesson)) && set.type === 'pick' && !stepReading) return skQuizRun(lid, S0, sets, n, set);   // quizzes and Practice Tests: one question at a time
+  const stepReading = ((lid === 'step' || lid === 'hdw1') && S0.id === 'reading') || lid === 'lic';   // STEP reading and Professional License: a normal exam page (all the questions together), not the game
+  if ((lid === 'px' || lid === 'step' || lid === 'hdw1' || lid === 'hdw2' || lid === 'health' || lid === 'ev1' || lid === 'ev2' || lid === 'lic' || isQuiz(set.lesson)) && set.type === 'pick' && !stepReading) return skQuizRun(lid, S0, sets, n, set);   // quizzes and Practice Tests: one question at a time
   if (set.type === 'say' && set.steps) return skStepsRun(lid, S0, sets, n, set);   // words and sentences to say, one step at a time
   if (set.type === 'pick' && set.flag) return skFlagRun(lid, S0, sets, n, set);   // a quiz that climbs to a flag
   const st = SK, g = st.checked, cards = set.type === 'say' && !!set.cards;
@@ -17345,6 +18111,7 @@ function skRunSet(lid, S0, sets, n) {
   ${rule ? `<details class="grule gmini"><summary>${S0.id === 'vocabulary' ? `🖼 ${esc(lx.name)}: look at the words again` : `📘 ${esc(lx.name)}: ${S0.id === 'writing' ? 'look at the verbs again' : 'remember the rule'}`}</summary>${rule}</details>` : ''}
   <div class="panel">
     <div class="linstr"><span class="ltype big">${SK_TYPES[set.type]}</span><span>${esc(set.how || skHow(set))}</span></div>
+    ${lid === 'lic' ? `<div class="lictimer${g ? ' done' : ''}" id="licTimer">${licTimerText(set, st)}</div>` : ''}
     ${set.parts ? (set.chat ? skChatHTML(set, g) : skPartsHTML(set)) : ''}
     ${skVerbSet(set) || cards ? '<div class="row" style="gap:8px;margin-bottom:12px"><button class="btn sm teal" id="skReadAll">🔊 Listen to all</button><button class="btn sm ghost" id="skReadStop">⏹ Stop</button></div>' : ''}
     ${set.text ? `<div class="skread"><button class="btn sm teal" data-sktext style="float:right;margin:0 0 8px 10px">🔊 Listen</button>${skMarkText(set, set.text).replace(/\n/g, '<br>')}</div>` : ''}
@@ -17368,6 +18135,13 @@ function skRunSet(lid, S0, sets, n) {
   ${T ? skEditorHTML(set) : ''}`;
   const re = () => { const y = window.scrollY; skRunSet(lid, S0, sets, n); window.scrollTo(0, y); };
   st.dok = 1; skDraftSave(); skResumeBar(set, st, re);
+  if (window.__licIv) { clearInterval(window.__licIv); window.__licIv = 0; }
+  if (lid === 'lic' && !g) {   // Professional License: a countdown (one minute for each question); when it reaches zero the answers are checked
+    st.t0 = st.t0 || Date.now();
+    window.__licIv = setInterval(() => { const el = $('#licTimer');
+      if (!el || location.hash.indexOf('/lic/') < 0 || st.checked) { clearInterval(window.__licIv); window.__licIv = 0; return; }
+      el.textContent = licTimerText(set, st); el.classList.toggle('low', set.items.length * 60000 - (Date.now() - st.t0) < 60000);
+      if (Date.now() - st.t0 >= set.items.length * 60000) { clearInterval(window.__licIv); window.__licIv = 0; toast('Time is up!'); const b = $('#skCheck'); if (b) b.click(); } }, 500); }
   app.querySelectorAll('[data-skp]').forEach(b => b.onclick = () => { const it = set.items[+b.dataset.skp]; if (set.chat) { stopAll(); playToken++; app.querySelectorAll('.bub.reading').forEach(x => x.classList.remove('reading')); } say(spellTTS(it.say || (set.type === 'pick' ? it.q : it.v ? skVerbSpeak(it) : it.a)), null, 0.8); });
   app.querySelectorAll('[data-skslow]').forEach(b => b.onclick = () => { stopAll(); playToken++; say(set.items[+b.dataset.skslow].q, null, 0.55); });
   if ($('[data-sktext]')) $('[data-sktext]').onclick = () => say(set.text, null, 0.8);
@@ -17393,7 +18167,7 @@ function skRunSet(lid, S0, sets, n) {
   app.querySelectorAll('[data-orm]').forEach(b => b.onclick = () => { const [i, j] = b.dataset.orm.split(':').map(Number); st.ord[i].splice(j, 1); re(); });
   app.querySelectorAll('[data-skm]').forEach(b => b.onclick = () => skMic(set, st, +b.dataset.skm, re));
   if ($('#skCheck')) $('#skCheck').onclick = async () => {
-    stopAll(); st.checked = true; st.sel = null; skDraftClear(set.id); const r = skResults(set, st), p = Math.round(r.filter(Boolean).length / Math.max(1, r.length) * 100);
+    stopAll(); st.checked = true; st.sel = null; if (lid === 'lic') st.tEnd = Date.now(); skDraftClear(set.id); const r = skResults(set, st), p = Math.round(r.filter(Boolean).length / Math.max(1, r.length) * 100);
     if (skillBest[set.id] === undefined || p > skillBest[set.id]) { skillBest[set.id] = p; await DB.put('kv', 'skillBest', skillBest); }
     onActivity(); re();
     if (stepReading) return;   // STEP reading: a plain exam result, no sound effects, no spoken praise, no automatic reading-aloud
